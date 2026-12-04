@@ -12,6 +12,15 @@
 #include <dt-bindings/soc/ti,sci_pm_domain.h>
 #include "ti/k3-pinctrl.h"
 
+/*
+ * Helper to show loaded overlays under: /proc/device-tree/chosen/overlays/
+ */
+&{/chosen} {
+	overlays {
+		k3-j721e-beagleboneai64-ecap0.kernel = __TIMESTAMP__;
+	};
+};
+
 &main_pmx0 {
 	ecap0_pins_default: ecap0-pins-default {
 		pinctrl-single,pins = <
