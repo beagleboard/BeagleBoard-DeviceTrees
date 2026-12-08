@@ -14,6 +14,15 @@
 #include <dt-bindings/pinctrl/am33xx.h>
 #include <dt-bindings/interrupt-controller/irq.h>
 
+/*
+ * Helper to show loaded overlays under: /proc/device-tree/chosen/overlays/
+ */
+&{/chosen} {
+	overlays {
+		BB-GREEN-HDMI-00A0.kernel = __TIMESTAMP__;
+	};
+};
+
 &{/} {
 	hdmi0: connector-hdmi {
 		compatible = "hdmi-connector";
