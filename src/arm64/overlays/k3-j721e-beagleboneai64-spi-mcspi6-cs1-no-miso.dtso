@@ -17,7 +17,7 @@
 */
 &{/chosen} {
         overlays {
-                k3-j721e-beagleboneai64-spi-mcspi6-cs1.kernel = __TIMESTAMP__;
+                k3-j721e-beagleboneai64-spi-mcspi6-cs1-no-miso.kernel = __TIMESTAMP__;
                 mcspi6.2160000.spi = "k3-j721e-beagleboneai64-spi-mcspi6-cs1.2160000";
         };
 };

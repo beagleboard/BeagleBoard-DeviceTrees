@@ -17,7 +17,7 @@
 */
 &{/chosen} {
 	overlays {
-		k3-am67a-beagley-ai-pwm-epwm1-gpio21.kernel = __TIMESTAMP__;
+		k3-am67a-beagley-ai-pwm-epwm1-gpio21-gpio13.kernel = __TIMESTAMP__;
 		hat-40.23010000.pwm = "k3-am67a-beagley-ai-pwm-epwm1-gpio21.23010000.0.GPIO21";
 		gpio21.23010000.pwm = "k3-am67a-beagley-ai-pwm-epwm1-gpio21.23010000.0.GPIO21";
 		hat-33.23010000.pwm = "k3-am67a-beagley-ai-pwm-epwm1-gpio13.23010000.1.GPIO13";
