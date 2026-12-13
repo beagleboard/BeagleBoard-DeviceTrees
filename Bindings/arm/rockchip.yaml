@@ -84,6 +84,11 @@ properties:
           - const: armsom,cm5
           - const: rockchip,rk3576
 
+      - description: ArmSoM Forge1 board
+        items:
+          - const: armsom,forge1
+          - const: rockchip,rk3506
+
       - description: ArmSoM Sige1 board
         items:
           - const: armsom,sige1
@@ -197,6 +202,11 @@ properties:
               - alientek,dlrv1126
           - const: alientek,clrv1126f
           - const: rockchip,rv1126
+
+      - description: Alientek QuarkPi-CA2 board
+        items:
+          - const: alientek,quarkpi-ca2
+          - const: rockchip,rk3588s
 
       - description: Edgeble Neural Compute Module 2(Neu2) SoM based boards
         items:
@@ -426,6 +436,7 @@ properties:
           - enum:
               - friendlyarm,nanopc-t6
               - friendlyarm,nanopc-t6-lts
+              - friendlyarm,nanopc-t6-plus
           - const: rockchip,rk3588
 
       - description: FriendlyElec CM3588-based boards
@@ -1331,6 +1342,11 @@ properties:
         items:
           - const: sakurapi,rk3308-sakurapi-rk3308b
           - const: rockchip,rk3308
+
+      - description: Seeed Studio reComputer RK3576 Dev Kit
+        items:
+          - const: seeed,recomputer-rk3576-devkit
+          - const: rockchip,rk3576
 
       - description: Sinovoip RK3308 Banana Pi P2 Pro
         items:
