@@ -14,7 +14,7 @@
 
 &{/chosen} {
     overlays {
-        k3-j721e-beagleboneai64-iopins = __TIMESTAMP__;
+        k3-j721e-beagleboneai64-io-pins.kernel = __TIMESTAMP__;
     };
 };
 

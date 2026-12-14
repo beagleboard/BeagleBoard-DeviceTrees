@@ -17,7 +17,7 @@
 
 &{/chosen} {
     overlays {
-        bbai64-eqep-only.kernel = __TIMESTAMP__;
+        k3-j721e-beagleboneai64-eqep0.kernel = __TIMESTAMP__;
     };
 };
 
