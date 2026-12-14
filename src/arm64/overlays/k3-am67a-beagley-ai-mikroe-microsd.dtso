@@ -14,7 +14,7 @@
  */
 &{/chosen} {
 	overlays {
-		k3-am67a-beagley-ai-mikroe-eth.kernel = __TIMESTAMP__;
+		k3-am67a-beagley-ai-mikroe-microsd.kernel = __TIMESTAMP__;
 	};
 };
 
