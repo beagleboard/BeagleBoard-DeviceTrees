@@ -46,15 +46,6 @@ properties:
       - "nvidia,gpu" for the NVIDIA RTX product series
       - "nvidia,jetson-agx-xavier" for the NVIDIA Jetson product series
 
-  pinctrl-0: true
-  pinctrl-1: true
-
-  pinctrl-names:
-    minItems: 1
-    items:
-      - const: default
-      - const: sleep
-
   wakeup-source:
     description: enable IRQ remote wakeup, see power/wakeup-source.txt
     type: boolean
@@ -86,9 +77,6 @@ allOf:
       properties:
         reg:
           const: 0x08
-        pinctrl-0: false
-        pinctrl-1: false
-        pinctrl-names: false
         wakeup-source: false
     else:
       properties:
