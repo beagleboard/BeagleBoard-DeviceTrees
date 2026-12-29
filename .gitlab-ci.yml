@@ -16,6 +16,8 @@ build-arm64:
   parallel:
     matrix:
       - DISTRO_VERSION: ["debian-12", "debian-13", "debian-14", "ubuntu-24.04", "ubuntu-26.04"]
+  # One job at a time per distro, the next one can then use its cache
+  resource_group: dt-bindings-$DISTRO_VERSION
   # Processed Bindings/, make only rebuilds it when Bindings/ or dt-schema changes
   cache:
     key: dt-bindings-$DISTRO_VERSION
@@ -24,14 +26,14 @@ build-arm64:
       - .dt-bindings/processed-schema.json.sum
   script:
     - |
-      if [ "$DISTRO_VERSION" = "debian-14" ]; then
+      if [ "$DISTRO_VERSION" = "debian-14" ] || [ "$DISTRO_VERSION" = "ubuntu-26.04" ]; then
         export PATH="$HOME/.local/bin:$PATH"
         reuse lint-file src/arm/overlays/*
         reuse lint-file src/arm64/overlays/*
       fi
     - make CC=gcc CROSS_COMPILE= all
     - |
-      if [ "$DISTRO_VERSION" = "debian-14" ]; then
+      if [ "$DISTRO_VERSION" = "debian-14" ] || [ "$DISTRO_VERSION" = "ubuntu-26.04" ]; then
         pipx install git+https://forgejo.gfnd.rcn-ee.org:3000/mirror/dt-schema.git@main
         pipx inject dtschema ruamel.yaml.clib
         make CC=gcc CROSS_COMPILE= dtbs_check
