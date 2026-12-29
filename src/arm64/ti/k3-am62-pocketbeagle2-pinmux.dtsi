@@ -14,6 +14,7 @@
 
 / {
 	chosen {
+		base_dtb = "k3-am62-pocketbeagle2.dts";
 		base_dtb_timestamp = __TIMESTAMP__;
 	};
 
