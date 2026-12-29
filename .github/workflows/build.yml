@@ -23,11 +23,18 @@ jobs:
           pipx inject dtschema ruamel.yaml.clib
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      - name: Run Build
+      - name: Check Licenses
         run: |
           reuse lint-file src/arm/overlays/*
           reuse lint-file src/arm64/overlays/*
-          make dt_check_style
+
+      # Shows what 'strict' finds, but only fails on what 'relaxed' finds
+      - name: Check Coding Style (strict)
+        run: |
+          make dt_check_style DT_STYLE_MODE=strict
+
+      - name: Run Build
+        run: |
           make CC=gcc CROSS_COMPILE= all
 
       - name: Get dt-schema version
