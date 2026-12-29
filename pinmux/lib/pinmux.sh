@@ -17,27 +17,39 @@ echo_label_analog () {
 	msg="	/* ${pcbpin} (${ball})  ${label_info} */" ; echo_both ; msg="" ; echo_both
 }
 
-get_name_mode () {
-	#echo "debug-${ball} [cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID}' .pinModeInfo['$number'] .signalName']"
-	#cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID}' .pinModeInfo['$number'] .signalName' | sed 's/\"//g' | sed 's/\[/_/g' | sed 's/\]//g' || true
-	#echo "debug------------------------------------------"
+# Look up one ball of ${package_id} in ${json_file}, with a single jq call.
+#
+# The SysConfig data links everything by id:
+#   .packages[package_id].packagePin[] -> the entry with our "ball", has a devicePinID
+#   .devicePins[devicePinID]           -> name of the pad
+#   .pinCommonInfos[devicePinID]       -> register offset and the list of pin modes
+#
+# Prints one line for the pad, then one line for each pin mode. The fields are
+# separated by the "unit separator" character, as some of them are empty.
+# Any problem is an error, so we never continue with the data of another pin.
+lookup_ball () {
+	jq -r --arg pkg "${package_id}" --arg ball "${ball}" '
+		def need($what): if . == null then error("ball \($ball): no \($what)") else . end;
+		def fields: map(. // "" | tostring) | join("\u001f");
 
-	name=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID}' .pinModeInfo['$number'] .signalName' | sed 's/\"//g' | sed 's/\[/_/g' | sed 's/\]//g' || true)
-	mode=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID}' .pinModeInfo['$number'] .mode' | sed 's/\"//g' || true)
-	ioDir=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID}' .pinModeInfo['$number'] .ioDir' | sed 's/\"//g' || true)
-	#echo "debug: get_name_mode; name=${name}; mode=${mode}; ioDir=${ioDir}"
-}
-
-get_name_mode_a () {
-	name_a=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID_a}' .pinModeInfo['$number_a'] .signalName' | sed 's/\"//g' | sed 's/\[/_/g' | sed 's/\]//g' || true)
-	mode_a=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID_a}' .pinModeInfo['$number_a'] .mode' | sed 's/\"//g' || true)
-	ioDir_a=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID_a}' .pinModeInfo['$number_a'] .ioDir' | sed 's/\"//g' || true)
-}
-
-get_name_mode_b () {
-	name_b=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID_b}' .pinModeInfo['$number_b'] .signalName' | sed 's/\"//g' | sed 's/\[/_/g' | sed 's/\]//g' || true)
-	mode_b=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID_b}' .pinModeInfo['$number_b'] .mode' | sed 's/\"//g' || true)
-	ioDir_b=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID_b}' .pinModeInfo['$number_b'] .ioDir' | sed 's/\"//g' || true)
+		. as $soc
+		| (.packages[$pkg] | need("package \($pkg)")) as $package
+		| [$package.packagePin | to_entries[] | select(.value.ball == $ball)] as $found
+		| if ($found | length) != 1 then
+			error("ball \($ball): found \($found | length) times in package \($pkg) (\($package.name))")
+		  else . end
+		| $found[0].value as $pin
+		| ($soc.devicePins[$pin.devicePinID].name | need("devicePins name")) as $name
+		| ($soc.pinCommonInfos[$pin.devicePinID] | need("pinCommonInfos")) as $info
+		| ($info.pinModeInfo // []) as $modes
+		| ([$found[0].key, $pin.devicePinID, $pin.ball, $pin.powerDomainID, $name,
+		    $info.controlRegisterOffset, $info.pupdStateDuringHHV, $info.pupdStateAfterHHV] | fields),
+		  ($modes[]
+		    | [(.interfaceName | need("interfaceName")),
+		       (.signalName | need("signalName") | gsub("\\["; "_") | gsub("\\]"; "")),
+		       (.mode | need("mode")),
+		       .ioDir] | fields)
+	' "${json_file}"
 }
 
 echo_pwm_prefix () {
@@ -68,59 +80,33 @@ find_pin () {
 	echo "##################" >> ${file}-pins.txt
 	echo "${label}" >> ${file}-pins.txt
 
-	for number in {0..500}
-	do
-		compare=$(cat ${json_file} | jq '.packages .'$package_id' .packagePin['$number'] .ball' | sed 's/\"//g' || true)
-		if [ "x${compare}" = "x${ball}" ] ; then
-			echo "debug-${ball}-${compare}-${number}"
-			echo "debug-${ball}-${compare}-${number}" >> ${file}-pins.txt
+	if ! pin_data=$(lookup_ball) ; then
+		echo "error: ${label}: lookup of ball [${ball}] in ${json_file} failed" >&2
+		exit 1
+	fi
+	mapfile -t pin_lines <<< "${pin_data}"
 
-			found_devicePinID_a=$(cat ${json_file} | jq '.packages .'$package_id' .packagePin['$number'] .devicePinID' | sed 's/\"//g' || true)
-			found_ball_a=$(cat ${json_file} | jq '.packages .'$package_id' .packagePin['$number'] .ball' | sed 's/\"//g' || true)
-			found_powerDomainID_a=$(cat ${json_file} | jq '.packages .'$package_id' .packagePin['$number'] .powerDomainID' | sed 's/\"//g' || true)
-			echo "devicePinID_a=${found_devicePinID_a},ball_a=${found_ball_a},powerDomainID_a=${found_powerDomainID_a}"
-			echo "devicePinID_a=${found_devicePinID_a},ball_a=${found_ball_a},powerDomainID_a=${found_powerDomainID_a}" >> ${file}-pins.txt
-			break;
-		fi
-	done
+	IFS=$'\x1f' read -r number found_devicePinID_a found_ball_a found_powerDomainID_a PinID_a cro_a pupdStateDuringHHV_a pupdStateAfterHHV_a <<< "${pin_lines[0]}"
 
-	PinID_a=$(cat ${json_file} | jq '.devicePins .'${found_devicePinID_a}' .name' | sed 's/\"//g' || true)
+	echo "debug-${ball}-${found_ball_a}-${number}"
+	echo "debug-${ball}-${found_ball_a}-${number}" >> ${file}-pins.txt
+	echo "devicePinID_a=${found_devicePinID_a},ball_a=${found_ball_a},powerDomainID_a=${found_powerDomainID_a}"
+	echo "devicePinID_a=${found_devicePinID_a},ball_a=${found_ball_a},powerDomainID_a=${found_powerDomainID_a}" >> ${file}-pins.txt
 	echo "name_a=${PinID_a}" >> ${file}-pins.txt
-
-	cro_a=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID_a}' .controlRegisterOffset' | sed 's/\"//g' || true)
 	echo "controlRegisterOffset_a=${cro_a}" >> ${file}-pins.txt
-
-	unset pupdStateDuringHHV_a
-	pupdStateDuringHHV_a=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID_a}' .pupdStateDuringHHV' | sed 's/\"//g' || true)
 	if [ ! "x${pupdStateDuringHHV_a}" = "x" ] ; then
 		echo "pupdStateDuringHHV_a=${pupdStateDuringHHV_a}" >> ${file}-pins.txt
 	fi
-
-	unset pupdStateAfterHHV_a
-	pupdStateAfterHHV_a=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID_a}' .pupdStateAfterHHV' | sed 's/\"//g' || true)
 	if [ ! "x${pupdStateAfterHHV_a}" = "x" ] ; then
 		echo "pupdStateAfterHHV_a=${pupdStateAfterHHV_a}" >> ${file}-pins.txt
 	fi
 
-	unset MCU_ADC_a
-	unset got_pruout_a
-	unset got_pruin_a
-	unset got_uart_a
-	unset got_gpio_a
-	unset got_mcan_a
-	unset got_i2c_a
-	unset got_ehrpwm_a
-	unset got_eqep_a
-	unset got_spi_a
-	unset got_dmtimer_a
-	for number_a in {0..14}
+	#used in the comments, replaced by the mode 0 signal when there is one
+	interface=${PinID_a}
+
+	for pin_line in "${pin_lines[@]:1}"
 	do
-		interface_a=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID_a}' .pinModeInfo['$number_a'] .interfaceName' | sed 's/\"//g' || true)
-		compare=$(cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID_a}' .pinModeInfo['$number_a'] .interfaceName' | sed 's/\"//g' || true)
-		get_name_mode_a
-		if [ "x${interface_a}" = "xnull" ] ; then
-			break;
-		fi
+		IFS=$'\x1f' read -r interface_a name_a mode_a ioDir_a <<< "${pin_line}"
 		echo ${label}:${interface_a}:${found_ball_a}:${name_a}:${mode_a}:${ioDir_a}: >> ${file}-pins.txt
 
 		if [ "x${mode_a}" = "x0" ] ; then
@@ -352,6 +338,12 @@ find_pin () {
 		;;
 		esac
 
+		#pads without a pinmux register (USB, DDR, ...) have the offset "NOT FOUND"
+		if [ "x${print_dts}" = "xenable" ] && [ ! "x${type}" = "x" ] && [[ ! "${cro_a}" =~ ^0x[0-9A-Fa-f]+$ ]] ; then
+			echo "error: ${label}: ball [${ball}] ${name_a} has no register offset [${cro_a}]" >&2
+			exit 1
+		fi
+
 		if [ "x${print_dts}" = "xenable" ] ; then
 			echo "${name_a}"
 			labela=$(echo ${label} | sed 's/_/-/g' || true)
@@ -505,5 +497,11 @@ finalize_gpio () {
 
 if [ ! -f ${json_file} ] ; then
 	$(dirname "$0")/lib/get_json_pkg.sh ${json_dir} ${json_file}
+fi
+
+#stop here, before the board script overwrites anything in ./board/
+if ! jq -e --arg pkg "${package_id}" '.packages[$pkg].packagePin | length > 0' "${json_file}" > /dev/null ; then
+	echo "error: ${json_file} is missing, or has no package ${package_id}" >&2
+	exit 1
 fi
 #
