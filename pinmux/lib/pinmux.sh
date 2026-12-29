@@ -17,30 +17,6 @@ echo_label_analog () {
 	msg="	/* ${pcbpin} (${ball})  ${label_info} */" ; echo_both ; msg="" ; echo_both
 }
 
-get_json_pkg () {
-	###Offline: https://www.ti.com/tool/download/SYSCONFIG/1.21.2.3837
-	#dl_file="https://dr-download.ti.com/software-development/ide-configuration-compiler-or-debugger/MD-nsUM6f7Vvb/1.21.2.3837/sysconfig-1.21.2_3837-setup.run"
-	#wfile="sysconfig-1.21.2_3837-setup.run"
-
-	###Offline: https://www.ti.com/tool/download/SYSCONFIG/1.22.0.3893
-	dl_file="https://dr-download.ti.com/software-development/ide-configuration-compiler-or-debugger/MD-nsUM6f7Vvb/1.22.0.3893/sysconfig-1.22.0_3893-setup.run"
-	wfile="sysconfig-1.22.0_3893-setup.run"
-
-	if [ -d ./tmp/ ] ; then
-		rm -rf ./tmp/ || true
-	fi
-	wget -c ${dl_file}
-	chmod +x ${wfile}
-	mkdir tmp
-	./${wfile} --unattendedmodeui none --mode unattended --prefix ./tmp
-	tree ./tmp/dist/deviceData/ | grep AM62
-	#exit 2
-	cp -v ./tmp/dist/deviceData/${json_dir}/${json_file} ./
-	tree -d ./tmp/dist/deviceData/ | grep -v templates
-	rm -rf ./tmp/ || true
-	rm -rf ${wfile} || true
-}
-
 get_name_mode () {
 	#echo "debug-${ball} [cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID}' .pinModeInfo['$number'] .signalName']"
 	#cat ${json_file} | jq '.pinCommonInfos .'${found_devicePinID}' .pinModeInfo['$number'] .signalName' | sed 's/\"//g' | sed 's/\[/_/g' | sed 's/\]//g' || true
@@ -528,6 +504,6 @@ finalize_gpio () {
 }
 
 if [ ! -f ${json_file} ] ; then
-	get_json_pkg
+	$(dirname "$0")/lib/get_json_pkg.sh ${json_dir} ${json_file}
 fi
 #
