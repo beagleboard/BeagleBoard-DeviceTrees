@@ -18,7 +18,9 @@ jobs:
       - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential device-tree-compiler reuse
+          sudo apt-get install -y build-essential device-tree-compiler reuse pipx python3-dev swig
+          pipx install git+https://github.com/devicetree-org/dt-schema.git@main
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Run Build
         run: |
@@ -26,3 +28,6 @@ jobs:
           reuse lint-file src/arm64/overlays/*
           make CC=gcc CROSS_COMPILE= all
 
+      - name: Check Device Trees
+        run: |
+          make CC=gcc CROSS_COMPILE= dtbs_check
