@@ -1,20 +1,29 @@
 #!/bin/bash
 # SPDX-License-Identifier: MIT
 #
-# Run dtbs_check and dt_check_style on the boards maintained by Robert Nelson
+# Run dtbs_check and dt_check_style on the boards maintained or tested by Robert
+# Nelson
 #
 # Usage: tools/check-boards.sh [-f] [<board>...]
 #   no board   a summary of all boards
 #   <board>    all messages of these boards, part of the name is enough
-#   -f         first run dt_fix_style, this changes the .dts files
+#   -f         first run dt_fix_style, this changes the .dts files, only done for
+#              the maintained boards
 
-boards="
+maintained="
 k3-am625-beagleplay
 k3-am6254-boneblack-wireless2
 k3-am62-pocketbeagle2
 k3-am67a-beagley-ai
 k3-j721e-beagleboneai64
 "
+
+# Only tested, somebody else maintains these: check them, but never fix them
+tested="
+k3-am625-sancloud-bbe-2
+"
+
+boards="${maintained} ${tested}"
 
 cd "$(dirname "$(realpath "$0")")/.." || exit 1
 
@@ -44,7 +53,14 @@ run () { make --no-print-directory "$@" DTBS="${dtbs}" 2>&1 ; }
 ret=0
 
 if [ -n "${fix}" ] ; then
-	run dt_fix_style || ret=1
+	fixable="$(printf '%s\n' ${boards} | grep -Fx -f <(printf '%s\n' ${maintained}))"
+	for board in ${boards} ; do
+		echo "${fixable}" | grep -qFx "${board}" || echo "Not fixing ${board}, it is only tested here"
+	done
+	if [ -n "${fixable}" ] ; then
+		make --no-print-directory dt_fix_style \
+			DTBS="$(printf 'src/arm64/ti/%s.dtb ' ${fixable})" 2>&1 || ret=1
+	fi
 	echo
 fi
 

@@ -29,7 +29,14 @@ the file differ from the current mainline copy:
 make dt_fix_style DTBS=src/arm64/ti/<board>.dtb
 ```
 
-`tools/check-boards.sh` runs `dtbs_check` and `dt_check_style` on all of them.
+Robert also tests this board, but is not its maintainer:
+
+- `k3-am625-sancloud-bbe-2`: `k3-am6254-boneblack-wireless2` was forked from this
+  design, so compare the two when one has a problem. The prototype does not boot
+  yet (December 2026), leave its GPIO and pinmux settings alone until it does.
+
+`tools/check-boards.sh` runs `dtbs_check` and `dt_check_style` on all of these.
+Its `-f` option only runs `dt_fix_style` on the maintained boards.
 
 Ask before changing the style of any other board. Files synced from mainline
 should stay easy to compare with it.
