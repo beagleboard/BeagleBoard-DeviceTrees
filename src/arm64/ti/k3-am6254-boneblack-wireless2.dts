@@ -173,6 +173,7 @@
 		compatible = "hdmi-connector";
 		label = "hdmi";
 		type = "a";
+
 		port {
 			hdmi_connector_in: endpoint {
 				remote-endpoint = <&it6263_out>;
@@ -342,6 +343,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&wkup_i2c0_pins_default>;
 	clock-frequency = <400000>;
+
 	status = "okay";
 
 	tps65219: pmic@30 {
@@ -432,6 +434,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&main_i2c0_pins_default>;
 	clock-frequency = <400000>;
+
 	status = "okay";
 
 	it6263: hdmi-bridge@4c {
@@ -450,12 +453,14 @@
 		avcc-supply = <&vdd_3v3>;		/* AVCC_3V3 */
 		anvdd-supply = <&buck2_reg>;		/* HDMI_ANVDD_1V8 */
 		apvdd-supply = <&buck2_reg>;		/* HDMI_APVDD_1V8 */
+
 		ports {
 			#address-cells = <1>;
 			#size-cells = <0>;
 
 			port@0 {
 				reg = <0>;
+
 				it6263_lvds_in: endpoint {
 					remote-endpoint = <&oldi0_out>;
 				};
@@ -463,6 +468,7 @@
 
 			port@2 {
 				reg = <2>;
+
 				it6263_out: endpoint {
 					remote-endpoint = <&hdmi_connector_in>;
 				};
@@ -476,6 +482,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&mcu_i2c0_pins_default>;
 	clock-frequency = <100000>;
+
 	status = "okay";
 
 	pca9535: gpio@21 {
@@ -484,9 +491,9 @@
 		gpio-controller;
 		#gpio-cells = <2>;
 		gpio-line-names = "EXP_SW_SEL1", "EXP_SW_SEL2", "EXP_SW_SEL3",
-			"EXP_SW_SEL4", "EXP_SW_SEL5", "EXP_SW_SEL6", "EXP_SW_SEL7",
-			"EXP_SW_SEL8", "EXP_SW_SEL9", "EXP_SW_SEL10", "EXP_SW_SEL11",
-			"EXP_SW_SEL12", "EXP_SW_SEL13";
+				  "EXP_SW_SEL4", "EXP_SW_SEL5", "EXP_SW_SEL6", "EXP_SW_SEL7",
+				  "EXP_SW_SEL8", "EXP_SW_SEL9", "EXP_SW_SEL10", "EXP_SW_SEL11",
+				  "EXP_SW_SEL12", "EXP_SW_SEL13";
 	};
 };
 
@@ -494,11 +501,13 @@
 &mcu_uart0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&mcu_uart0_pins_default>;
+
 	status = "okay";
 };
 
 &usbss0 {
 	ti,vbus-divider;
+
 	status = "okay";
 };
 
@@ -508,6 +517,7 @@
 
 &usbss1 {
 	ti,vbus-divider;
+
 	status = "okay";
 };
 
@@ -551,6 +561,7 @@
 	non-removable;
 	pinctrl-names = "default";
 	pinctrl-0 = <&emmc_pins_default>;
+
 	status = "okay";
 };
 
@@ -569,6 +580,7 @@
 	cd-gpios = <&main_gpio1 48 GPIO_ACTIVE_LOW>;
 	cd-debounce-delay-ms = <100>;
 	ti,fails-without-test-cd;
+
 	status = "okay";
 };
 
@@ -585,6 +597,7 @@
 	assigned-clock-parents = <&k3_clks 157 160>;
 	#address-cells = <1>;
 	#size-cells = <0>;
+
 	status = "okay";
 
 	wifi: wifi@2 {
@@ -598,6 +611,7 @@
 	/* J7 debug console */
 	pinctrl-names = "default";
 	pinctrl-0 = <&main_uart0_pins_default>;
+
 	status = "okay";
 };
 
@@ -631,6 +645,7 @@
 	/* VP1 feeds OLDI0. */
 	port@0 {
 		reg = <0>;
+
 		dpi0_out: endpoint {
 			remote-endpoint = <&oldi0_in>;
 		};
@@ -639,6 +654,7 @@
 	/* VP2 has no external DPI connection. */
 	port@1 {
 		reg = <1>;
+
 		status = "disabled";
 	};
 };
