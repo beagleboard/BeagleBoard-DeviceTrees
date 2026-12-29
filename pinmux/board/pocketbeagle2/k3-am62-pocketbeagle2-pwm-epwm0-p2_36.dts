@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
+/*
+ * DT Overlay for P2_36 connections within the expansion header.
+ *
+ * Copyright (C) 2026 OpenBeagle BeagleBoard.org Foundation
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include "ti/k3-pinctrl.h"
+
+/*
+ * Helper to show loaded overlays under: /proc/device-tree/chosen/overlays/
+*/
+&{/chosen} {
+	overlays {
+		k3-am62-pocketbeagle2-pwm-epwm0-p2_36.kernel = __TIMESTAMP__;
+		p2_36.23000000.pwm = "k3-am62-pocketbeagle2-pwm-epwm0-p2_36.23000000.1.P2_36";
+	};
+};
+
+&main_pmx0 {
+	P2_36_pwm: P2-36-pwm-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01B8, PIN_OUTPUT, 2) /* (C13) SPI0_CS1.EHRPWM0_B */
+		>;
+	};
+};
+
+&epwm0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&P2_36_pwm>;
+	status = "okay";
+};

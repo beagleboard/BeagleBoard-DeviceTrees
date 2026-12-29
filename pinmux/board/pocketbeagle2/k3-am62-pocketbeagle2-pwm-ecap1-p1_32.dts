@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
+/*
+ * DT Overlay for P1_32 connections within the expansion header.
+ *
+ * Copyright (C) 2026 OpenBeagle BeagleBoard.org Foundation
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include "ti/k3-pinctrl.h"
+
+/*
+ * Helper to show loaded overlays under: /proc/device-tree/chosen/overlays/
+*/
+&{/chosen} {
+	overlays {
+		k3-am62-pocketbeagle2-pwm-ecap1-p1_32.kernel = __TIMESTAMP__;
+		p1_32.23110000.pwm = "k3-am62-pocketbeagle2-pwm-ecap1-p1_32.23110000.0.P1_32";
+	};
+};
+
+&main_pmx0 {
+	P1_32_pwm_ecap: P1-32-pwm-ecap-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01C8, PIN_OUTPUT, 1) /* (D14) UART0_RXD.ECAP1_IN_APWM_OUT */
+		>;
+	};
+};
+
+&ecap1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&P1_32_pwm_ecap>;
+	status = "okay";
+};

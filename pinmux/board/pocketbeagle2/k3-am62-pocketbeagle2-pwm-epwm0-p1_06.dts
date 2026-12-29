@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
+/*
+ * DT Overlay for P1_06 connections within the expansion header.
+ *
+ * Copyright (C) 2026 OpenBeagle BeagleBoard.org Foundation
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include "ti/k3-pinctrl.h"
+
+/*
+ * Helper to show loaded overlays under: /proc/device-tree/chosen/overlays/
+*/
+&{/chosen} {
+	overlays {
+		k3-am62-pocketbeagle2-pwm-epwm0-p1_06.kernel = __TIMESTAMP__;
+		p1_06.23000000.pwm = "k3-am62-pocketbeagle2-pwm-epwm0-p1_06.23000000.0.P1_06";
+	};
+};
+
+&main_pmx0 {
+	P1_06_E19_pwm: P1-06-E19-pwm-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01AC, PIN_OUTPUT, 6) /* (E19) MCASP0_AFSR.EHRPWM0_A */
+		>;
+	};
+};
+
+&epwm0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&P1_06_E19_pwm>;
+	status = "okay";
+};

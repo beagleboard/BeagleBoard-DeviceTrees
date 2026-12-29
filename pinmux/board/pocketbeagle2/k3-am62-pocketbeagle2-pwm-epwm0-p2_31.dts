@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
+/*
+ * DT Overlay for P2_31 connections within the expansion header.
+ *
+ * Copyright (C) 2026 OpenBeagle BeagleBoard.org Foundation
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include "ti/k3-pinctrl.h"
+
+/*
+ * Helper to show loaded overlays under: /proc/device-tree/chosen/overlays/
+*/
+&{/chosen} {
+	overlays {
+		k3-am62-pocketbeagle2-pwm-epwm0-p2_31.kernel = __TIMESTAMP__;
+		p2_31.23000000.pwm = "k3-am62-pocketbeagle2-pwm-epwm0-p2_31.23000000.0.P2_31";
+	};
+};
+
+&main_pmx0 {
+	P2_31_A13_pwm: P2-31-A13-pwm-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01B4, PIN_OUTPUT, 2) /* (A13) SPI0_CS0.EHRPWM0_A */
+		>;
+	};
+};
+
+&epwm0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&P2_31_A13_pwm>;
+	status = "okay";
+};

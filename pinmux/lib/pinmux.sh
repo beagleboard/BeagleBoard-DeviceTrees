@@ -52,6 +52,16 @@ lookup_ball () {
 	' "${json_file}"
 }
 
+# Print the address of ${pwm_node} from the ${pwm_overlays} list of the board
+# script, or nothing when it is not in there.
+get_pwm_address () {
+	for pwm_entry in ${pwm_overlays} ; do
+		if [ "x${pwm_entry%%:*}" = "x${pwm_node}" ] ; then
+			echo "${pwm_entry#*:}"
+		fi
+	done
+}
+
 echo_pwm_prefix () {
 	echo "// SPDX-License-Identifier: GPL-2.0-only OR MIT" > ${pwm_overlay_file}
 	echo "/*" >> ${pwm_overlay_file}
@@ -136,8 +146,7 @@ find_pin () {
 		core="main"
 		print_dts="enable"
 		unset export_dts
-		unset export_pwm_overlay
-		unset pwm_dts
+		unset pwm_node
 
 		echo "Testing [${name_a}]"
 		case "${name_a}" in
@@ -148,80 +157,20 @@ find_pin () {
 			PIN_a="PIN_INPUT_PULLUP"
 			type="i2c"
 		;;
-		ECAP0_IN_APWM_OUT)
+		ECAP[0-2]_IN_APWM_OUT)
 			PIN_a="PIN_OUTPUT"
 			type="pwm-ecap"
-			pwm_node="ecap0"
-			pwm_address="23100000"
+			pwm_node="ecap${name_a:4:1}"
 			pwm_export="0"
-			pwm_dts="enable"
-			export_pwm_overlay="enable"
 		;;
-		ECAP1_IN_APWM_OUT)
-			PIN_a="PIN_OUTPUT"
-			type="pwm-ecap"
-			pwm_node="ecap1"
-			pwm_address="23110000"
-			pwm_export="0"
-			pwm_dts="enable"
-			export_pwm_overlay="enable"
-		;;
-		ECAP2_IN_APWM_OUT)
-			PIN_a="PIN_OUTPUT"
-			type="pwm-ecap"
-			pwm_node="ecap2"
-			pwm_address="23120000"
-			pwm_export="0"
-			pwm_dts="enable"
-			export_pwm_overlay="enable"
-		;;
-		EHRPWM0_A|EHRPWM0_B)
+		EHRPWM[0-2]_[AB])
 			PIN_a="PIN_OUTPUT"
 			type="pwm"
-			pwm_node="epwm0"
-			pwm_dts="enable"
-			if [ "x${json_dir}" = "xJ722S_TDA4VEN_TDA4AEN_AM67" ] ; then
-				pwm_address="23000000"
-			else
-				pwm_address="3000000"
-			fi
+			pwm_node="epwm${name_a:6:1}"
 			pwm_export="0"
-			if [ "x${name_a}" = "xEHRPWM0_B" ] ; then
+			if [ "x${name_a: -1}" = "xB" ] ; then
 				pwm_export="1"
 			fi
-			export_pwm_overlay="enable"
-		;;
-		EHRPWM1_A|EHRPWM1_B)
-			PIN_a="PIN_OUTPUT"
-			type="pwm"
-			pwm_node="epwm1"
-			pwm_dts="enable"
-			if [ "x${json_dir}" = "xJ722S_TDA4VEN_TDA4AEN_AM67" ] ; then
-				pwm_address="23010000"
-			else
-				pwm_address="3010000"
-			fi
-			pwm_export="0"
-			if [ "x${name_a}" = "xEHRPWM1_B" ] ; then
-				pwm_export="1"
-			fi
-			export_pwm_overlay="enable"
-		;;
-		EHRPWM2_A|EHRPWM2_B)
-			PIN_a="PIN_OUTPUT"
-			type="pwm"
-			pwm_node="epwm2"
-			pwm_dts="enable"
-			if [ "x${json_dir}" = "xJ722S_TDA4VEN_TDA4AEN_AM67" ] ; then
-				pwm_address="23020000"
-			else
-				pwm_address="3020000"
-			fi
-			pwm_export="0"
-			if [ "x${name_a}" = "xEHRPWM2_B" ] ; then
-				pwm_export="1"
-			fi
-			export_pwm_overlay="enable"
 		;;
 		EQEP0_*|EQEP1_*)
 			type="eqep"
@@ -372,14 +321,12 @@ find_pin () {
 			typeu=$(echo ${type} | sed 's/-/_/g' || true)
 			gpio_sch=$(echo ${sch} | awk '{print tolower($0)}' || true)
 
-			if [ "x${export_pwm_overlay}" = "xenable" ] ; then
+			#only for the pwm nodes listed by the board, the others have no label
+			pwm_address=$(get_pwm_address)
+			if [ ! "x${pwm_address}" = "x" ] ; then
 				k3gpio=$(echo ${sch} | awk '{print tolower($0)}' || true)
-				if [ "x${json_dir}" = "xJ722S_TDA4VEN_TDA4AEN_AM67" ] ; then
-					pwm_overlay_prefix="k3-am67a-beagley-ai-pwm-${pwm_node}-${k3gpio}"
-				else
-					pwm_overlay_prefix="k3-j721e-beagleboneai64-pwm-${pwm_node}-${k3gpio}"
-				fi
 				pwm_overlay_file="${k3file}-pwm-${pwm_node}-${k3gpio}.dts"
+				pwm_overlay_prefix="$(basename ${pwm_overlay_file} .dts)"
 				echo_pwm_prefix
 				echo "		${pwm_overlay_prefix}.kernel = __TIMESTAMP__;" >> ${pwm_overlay_file}
 				if [ "x${json_dir}" = "xJ722S_TDA4VEN_TDA4AEN_AM67" ] ; then

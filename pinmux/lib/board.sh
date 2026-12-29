@@ -7,7 +7,7 @@
 #
 #   board        name of the board, used for ./board/${board}/${board}-*
 #   board_url    home page, for the header of the generated file
-#   k3name       prefix of the generated overlays
+#   k3name       name of the board .dts, used as prefix of the generated overlays
 #   json_dir     directory and file of the SoC in SysConfig, see get_json_pkg.sh
 #   json_file
 #   package_id   package of the SoC in the json file, see .packages
@@ -16,6 +16,8 @@
 #   mcu_iopad    pinctrl macro and node of the mcu/wakeup domain
 #   mcu_pmx
 #   pwm_nodes    pwm nodes to enable at the end of the generated file
+#   pwm_overlays "<label>:<address>" of each pwm to generate overlays for, the label
+#                has to exist in the device tree of the board
 #   gpio_pulls   "enable" adds pull-up (_pu) and pull-down (_pd) nodes for each gpio
 
 source $(dirname "$0")/lib/pinmux.sh
