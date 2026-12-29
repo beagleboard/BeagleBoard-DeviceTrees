@@ -15,7 +15,7 @@ build-arm64:
     - docker-aarch64
   parallel:
     matrix:
-      - DISTRO_VERSION: ["debian-12", "debian-13", "debian-14", "ubuntu-24.04"]
+      - DISTRO_VERSION: ["debian-12", "debian-13", "debian-14", "ubuntu-24.04", "ubuntu-26.04"]
   # Processed Bindings/, make only rebuilds it when Bindings/ or dt-schema changes
   cache:
     key: dt-bindings-$DISTRO_VERSION
