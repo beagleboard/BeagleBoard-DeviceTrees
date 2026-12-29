@@ -55,10 +55,9 @@ lookup_ball () {
 echo_pwm_prefix () {
 	echo "// SPDX-License-Identifier: GPL-2.0-only OR MIT" > ${pwm_overlay_file}
 	echo "/*" >> ${pwm_overlay_file}
-	echo " * DT Overlay for ${sch} ${pwm_node} connections within the expansion header." >> ${pwm_overlay_file}
+	echo " * DT Overlay for ${sch} connections within the expansion header." >> ${pwm_overlay_file}
 	echo " *" >> ${pwm_overlay_file}
-	echo " * Copyright (C) 2023 Texas Instruments Incorporated - https://www.ti.com/" >> ${pwm_overlay_file}
-	echo " *" >> ${pwm_overlay_file}
+	echo " * Copyright (C) $(date +%Y) OpenBeagle BeagleBoard.org Foundation" >> ${pwm_overlay_file}
 	echo " */" >> ${pwm_overlay_file}
 	echo "" >> ${pwm_overlay_file}
 	echo "/dts-v1/;" >> ${pwm_overlay_file}

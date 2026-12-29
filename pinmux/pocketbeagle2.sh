@@ -1,302 +1,112 @@
 #!/bin/bash
 
+board="pocketbeagle2"
+board_url="https://openbeagle.org/"
+k3name="k3-am6232-pocketbeagle2"
+
 json_dir="AM62x"
 json_file="AM62x.json"
-
-main_iopad="AM62X_IOPAD"
-mcu_iopad="AM62X_MCU_IOPAD"
-
 package_id="ID_1"
 
-source $(dirname "$0")/lib/pinmux.sh
-
-board=pocketbeagle2
-
-if [ ! -d ./board/${board}/ ] ; then
-	mkdir -p ./board/${board}/ || true
-fi
-file="./board/${board}/pocketbeagle2"
-k3file="./board/${board}/k3-am6232-pocketbeagle2"
-
-echo "" >${file}-pins.txt
-
-echo "// SPDX-License-Identifier: GPL-2.0-only OR MIT" > ${file}-pinmux.txt
-echo "/*" >> ${file}-pinmux.txt
-echo " * https://openbeagle.org/" >> ${file}-pinmux.txt
-echo " *" >> ${file}-pinmux.txt
-echo " * Copyright (C) 2024 Texas Instruments Incorporated - https://www.ti.com/" >> ${file}-pinmux.txt
-echo " * Copyright (C) 2024 Robert Nelson, BeagleBoard.org Foundation" >> ${file}-pinmux.txt
-echo " */" >> ${file}-pinmux.txt
-echo "" >> ${file}-pinmux.txt
-echo "#include <dt-bindings/gpio/gpio.h>" >> ${file}-pinmux.txt
-echo "" >> ${file}-pinmux.txt
-
-echo "&main_pmx0 {" >${file}-main-pinmux.txt
-
-echo "};" >${file}-mcu-pinmux.txt
-echo "" >>${file}-mcu-pinmux.txt
-echo "&mcu_pmx0 {" >>${file}-mcu-pinmux.txt
-
-ssn="P1_01"
-sch="VIN_5V"
-
-sch="P1_02"
-ball="E18";  label="${sch}_${ball}"; find_pin
-ball="AA19"; label="${sch}_${ball}"; find_pin
-
-sch="USB1.DRVVBUS"
-ball="F18" ; label="${sch}"; find_pin
-
-sch="P1_04"
-ball="D20" ; label="${sch}_${ball}"; find_pin
-ball="Y18" ; label="${sch}_${ball}"; find_pin
-
-sch="USB1.VBUS"
-ball="AB10"; label="${sch}"; find_pin
-
-sch="P1_06"
-ball="E19" ; label="${sch}_${ball}"; find_pin
-ball="AD18"; label="${sch}_${ball}"; find_pin
-
-ssn="P1_07"
-sch="VIN.USB"
-
-sch="P1_08"
-ball="A20" ; label="${sch}"; find_pin
-
-ssn="P1_09"
-sch="USB1.D-"
-
-sch="P1_10"
-ball="A18" ; label="${sch}_${ball}"; find_pin
-ball="B19" ; label="${sch}_${ball}"; find_pin
-
-ssn="P1_11"
-sch="USB1.D+"
-
-sch="P1_12"
-ball="A19" ; label="${sch}_${ball}"; find_pin
-ball="AE18"; label="${sch}_${ball}"; find_pin
-
-sch="USB1.ID"
-ball="N20" ; label="${sch}"; find_pin
-
-ssn="P1_14"
-sch="VIN_3V3"
-
-ssn="P1_15"
-sch="GND"
-
-ssn="P1_16"
-sch="GND"
-
-ssn="P1_17"
-sch="AIN.VREF-"
-
-ssn="P1_18"
-sch="AIN.VREF+"
-
-sch="P1_19"
-ball="AD22"; label="${sch}"; find_pin
-
-sch="P1_20"
-ball="Y24" ; label="${sch}"; find_pin
-
-sch="P1_21"
-ball="AE22"; label="${sch}"; find_pin
-
-ssn="P1_22"
-sch="GND"
-
-sch="P1_23"
-ball="AC21"; label="${sch}"; find_pin
-
-ssn="P1_24"
-sch="VOUT"
-
-sch="P1_25"
-ball="AB20"; label="${sch}"; find_pin
-
-sch="P1_26"
-ball="D6" ; label="${sch}_${ball}"; find_pin
-ball="K24"; label="${sch}_${ball}"; find_pin
-
-sch="P1_27"
-ball="AE23"; label="${sch}"; find_pin
-
-sch="P1_28"
-ball="B3" ; label="${sch}_${ball}"; find_pin
-ball="K22"; label="${sch}_${ball}"; find_pin
-
-sch="P1_29"
-ball="Y20"; label="${sch}"; find_pin
-
-sch="P1_30"
-ball="E14"; label="${sch}"; find_pin
-
-sch="P1_31"
-ball="Y22"; label="${sch}"; find_pin
-
-sch="P1_32"
-ball="D14"; label="${sch}"; find_pin
-
-sch="P1_33"
-ball="A17" ; label="${sch}_${ball}"; find_pin
-ball="AA23"; label="${sch}_${ball}"; find_pin
-
-sch="P1_34"
-ball="AD23"; label="${sch}"; find_pin
-
-sch="P1_35"
-ball="AE21"; label="${sch}"; find_pin
-
-sch="P1_36"
-ball="V20" ; label="${sch}_${ball}"; find_pin
-ball="B17" ; label="${sch}_${ball}"; find_pin
-
-sch="P2_01"
-ball="AD24"; label="${sch}_${ball}"; find_pin
-ball="B20" ; label="${sch}_${ball}"; find_pin
-
-sch="P2_02"
-ball="U22" ; label="${sch}"; find_pin
-
-sch="P2_03"
-ball="AB22"; label="${sch}_${ball}"; find_pin
-ball="B18" ; label="${sch}_${ball}"; find_pin
-
-sch="P2_04"
-ball="V24" ; label="${sch}"; find_pin
-
-sch="P2_05"
-ball="B5" ; label="${sch}_${ball}"; find_pin
-ball="C15"; label="${sch}_${ball}"; find_pin
-
-sch="P2_06"
-ball="W25" ; label="${sch}"; find_pin
-
-sch="P2_07"
-ball="A5" ; label="${sch}_${ball}"; find_pin
-ball="E15"; label="${sch}_${ball}"; find_pin
-
-sch="P2_08"
-ball="W24" ; label="${sch}"; find_pin
-
-sch="P2_09"
-ball="A15" ; label="${sch}_${ball}"; find_pin
-ball="D4"; label="${sch}_${ball}"; find_pin
-
-sch="P2_10"
-ball="AD21" ; label="${sch}"; find_pin
-
-sch="P2_11"
-ball="B15" ; label="${sch}_${ball}"; find_pin
-ball="E5"; label="${sch}_${ball}"; find_pin
-
-ssn="P2_12"
-sch="PWR.BTN"
-
-ssn="P2_13"
-sch="VOUT"
-
-ssn="P2_14"
-sch="BAT.VIN"
-
-ssn="P2_15"
-sch="GND"
-
-ssn="P2_16"
-sch="BAT.TEMP"
-
-sch="P2_17"
-ball="AC24" ; label="${sch}"; find_pin
-
-sch="P2_18"
-ball="V21" ; label="${sch}"; find_pin
-
-sch="P2_19"
-ball="AC20" ; label="${sch}"; find_pin
-
-sch="P2_20"
-ball="Y25" ; label="${sch}"; find_pin
-
-ssn="P2_21"
-sch="GND"
-
-sch="P2_22"
-ball="AC25" ; label="${sch}"; find_pin
-
-sch="P2_23"
-sch="VDD_3V3"
-
-sch="P2_24"
-ball="Y23" ; label="${sch}"; find_pin
-
-sch="P2_25"
-ball="B14" ; label="${sch}"; find_pin
-
-sch="P2_26"
-sch="RESET#"
-
-sch="P2_27"
-ball="B13" ; label="${sch}"; find_pin
-
-sch="P2_28"
-ball="AB24" ; label="${sch}"; find_pin
-
-sch="P2_29"
-ball="A14" ; label="${sch}_${ball}"; find_pin
-ball="M22"; label="${sch}_${ball}"; find_pin
-
-sch="P2_30"
-ball="AA24" ; label="${sch}"; find_pin
-
-sch="P2_31"
-ball="A13" ; label="${sch}_${ball}"; find_pin
-ball="AA18"; label="${sch}_${ball}"; find_pin
-
-sch="P2_32"
-ball="AB25" ; label="${sch}"; find_pin
-
-sch="P2_33"
-ball="AA25" ; label="${sch}"; find_pin
-
-sch="P2_34"
-ball="AA21" ; label="${sch}"; find_pin
-
-sch="P2_35"
-ball="W21" ; label="${sch}"; find_pin
-
-sch="P2_36"
-ball="C13" ; label="${sch}"; find_pin
-
-cat ${file}-pinmux.txt > ${file}-pinmux.dts
-cat ${file}-main-pinmux.txt >> ${file}-pinmux.dts
-cat ${file}-mcu-pinmux.txt >> ${file}-pinmux.dts
-
-echo "};" >>${file}-pinmux.dts
-echo "" >>${file}-pinmux.dts
-echo "&ecap0 {" >>${file}-pinmux.dts
-echo "	status = \"okay\";" >>${file}-pinmux.dts
-echo "};" >>${file}-pinmux.dts
-echo "" >>${file}-pinmux.dts
-echo "&ecap1 {" >>${file}-pinmux.dts
-echo "	status = \"okay\";" >>${file}-pinmux.dts
-echo "};" >>${file}-pinmux.dts
-echo "" >>${file}-pinmux.dts
-echo "&ecap2 {" >>${file}-pinmux.dts
-echo "	status = \"okay\";" >>${file}-pinmux.dts
-echo "};" >>${file}-pinmux.dts
-echo "" >>${file}-pinmux.dts
-echo "&epwm0 {" >>${file}-pinmux.dts
-echo "	status = \"okay\";" >>${file}-pinmux.dts
-echo "};" >>${file}-pinmux.dts
-echo "" >>${file}-pinmux.dts
-echo "&epwm1 {" >>${file}-pinmux.dts
-echo "	status = \"okay\";" >>${file}-pinmux.dts
-echo "};" >>${file}-pinmux.dts
-
-rm ${file}-pinmux.txt || true
-rm ${file}-main-pinmux.txt || true
-rm ${file}-mcu-pinmux.txt || true
-#
+main_iopad="AM62X_IOPAD"
+main_pmx="main_pmx0"
+mcu_iopad="AM62X_MCU_IOPAD"
+mcu_pmx="mcu_pmx0"
+
+pwm_nodes="ecap0 ecap1 ecap2 epwm0 epwm1"
+
+source $(dirname "$0")/lib/board.sh
+
+board_start
+
+#P1_01: VIN_5V
+pin P1_02_E18    E18  P1_02
+pin P1_02_AA19   AA19 P1_02
+pin USB1.DRVVBUS F18
+pin P1_04_D20    D20  P1_04
+pin P1_04_Y18    Y18  P1_04
+pin USB1.VBUS    AB10
+pin P1_06_E19    E19  P1_06
+pin P1_06_AD18   AD18 P1_06
+#P1_07: VIN.USB
+pin P1_08        A20
+#P1_09: USB1.D-
+pin P1_10_A18    A18  P1_10
+pin P1_10_B19    B19  P1_10
+#P1_11: USB1.D+
+pin P1_12_A19    A19  P1_12
+pin P1_12_AE18   AE18 P1_12
+pin USB1.ID      N20
+#P1_14: VIN_3V3
+#P1_15: GND
+#P1_16: GND
+#P1_17: AIN.VREF-
+#P1_18: AIN.VREF+
+pin P1_19        AD22
+pin P1_20        Y24
+pin P1_21        AE22
+#P1_22: GND
+pin P1_23        AC21
+#P1_24: VOUT
+pin P1_25        AB20
+pin P1_26_D6     D6   P1_26
+pin P1_26_K24    K24  P1_26
+pin P1_27        AE23
+pin P1_28_B3     B3   P1_28
+pin P1_28_K22    K22  P1_28
+pin P1_29        Y20
+pin P1_30        E14
+pin P1_31        Y22
+pin P1_32        D14
+pin P1_33_A17    A17  P1_33
+pin P1_33_AA23   AA23 P1_33
+pin P1_34        AD23
+pin P1_35        AE21
+pin P1_36_V20    V20  P1_36
+pin P1_36_B17    B17  P1_36
+pin P2_01_AD24   AD24 P2_01
+pin P2_01_B20    B20  P2_01
+pin P2_02        U22
+pin P2_03_AB22   AB22 P2_03
+pin P2_03_B18    B18  P2_03
+pin P2_04        V24
+pin P2_05_B5     B5   P2_05
+pin P2_05_C15    C15  P2_05
+pin P2_06        W25
+pin P2_07_A5     A5   P2_07
+pin P2_07_E15    E15  P2_07
+pin P2_08        W24
+pin P2_09_A15    A15  P2_09
+pin P2_09_D4     D4   P2_09
+pin P2_10        AD21
+pin P2_11_B15    B15  P2_11
+pin P2_11_E5     E5   P2_11
+#P2_12: PWR.BTN
+#P2_13: VOUT
+#P2_14: BAT.VIN
+#P2_15: GND
+#P2_16: BAT.TEMP
+pin P2_17        AC24
+pin P2_18        V21
+pin P2_19        AC20
+pin P2_20        Y25
+#P2_21: GND
+pin P2_22        AC25
+#P2_23: VDD_3V3
+pin P2_24        Y23
+pin P2_25        B14
+#P2_26: RESET#
+pin P2_27        B13
+pin P2_28        AB24
+pin P2_29_A14    A14  P2_29
+pin P2_29_M22    M22  P2_29
+pin P2_30        AA24
+pin P2_31_A13    A13  P2_31
+pin P2_31_AA18   AA18 P2_31
+pin P2_32        AB25
+pin P2_33        AA25
+pin P2_34        AA21
+pin P2_35        W21
+pin P2_36        C13
+
+board_finish

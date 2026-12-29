@@ -1,163 +1,135 @@
 #!/bin/bash
 
+board="bbai64"
+board_url="https://beagleboard.org/ai-64"
+k3name="k3-j721e-beagleboneai64"
+
 json_dir="J721E_DRA829_TDA4VM_AM752x"
 json_file="J721E_DRA829_TDA4VM_AM752x.json"
-
-main_iopad="J721E_IOPAD"
-mcu_iopad="J721E_WKUP_IOPAD"
-
 package_id="ID_0"
 
-source $(dirname "$0")/lib/pinmux.sh
+main_iopad="J721E_IOPAD"
+main_pmx="main_pmx0"
+mcu_iopad="J721E_WKUP_IOPAD"
+mcu_pmx="wkup_pmx0"
 
-board=bbai64
+pwm_nodes=""
 
-if [ ! -d ./board/${board}/ ] ; then
-	mkdir -p ./board/${board}/ || true
-fi
-file="./board/${board}/bbai64"
-k3file="./board/${board}/k3-j721e-beagleboneai64"
+source $(dirname "$0")/lib/board.sh
 
-echo "" >${file}-pins.txt
+board_start
 
-echo "// SPDX-License-Identifier: GPL-2.0-only OR MIT" > ${file}-pinmux.txt
-echo "/*" >> ${file}-pinmux.txt
-echo " * https://beagleboard.org/ai-64" >> ${file}-pinmux.txt
-echo " *" >> ${file}-pinmux.txt
-echo " * Copyright (C) 2024 Texas Instruments Incorporated - https://www.ti.com/" >> ${file}-pinmux.txt
-echo " * Copyright (C) 2024 Robert Nelson, BeagleBoard.org Foundation" >> ${file}-pinmux.txt
-echo " */" >> ${file}-pinmux.txt
-echo "" >> ${file}-pinmux.txt
-echo "#include <dt-bindings/gpio/gpio.h>" >> ${file}-pinmux.txt
-echo "" >> ${file}-pinmux.txt
+pin P8_03  AH21
+pin P8_04  AC29
+pin P8_05  AH25
+pin P8_06  AG25
+pin P8_07  AD24
+pin P8_08  AG24
+pin P8_09  AE24
 
-echo "&main_pmx0 {" >${file}-main-pinmux.txt
+pin P8_10  AC24
+pin P8_11  AB24
+pin P8_12  AH28
+pin P8_13  V27
+pin P8_14  AF27
+pin P8_15  AB29
+pin P8_16  AB28
+pin P8_17  AF22
+pin P8_18  AJ23
+pin P8_19  V29
 
-echo "};" >${file}-mcu-pinmux.txt
-echo "" >>${file}-mcu-pinmux.txt
-echo "&wkup_pmx0 {" >>${file}-mcu-pinmux.txt
+pin P8_20  AF26
+pin P8_21  AF21
+pin P8_22  AH23
+pin P8_23  AB23
+pin P8_24  AD20
+pin P8_25  AH26
+pin P8_26  AC27
+pin P8_27  AA28
+pin P8_28  Y24
+pin P8_29  AA25
 
-label="P8_03" ; ball="AH21" ; sch="${label}" ; find_pin
-label="P8_04" ; ball="AC29" ; sch="${label}" ; find_pin
-label="P8_05" ; ball="AH25" ; sch="${label}" ; find_pin
-label="P8_06" ; ball="AG25" ; sch="${label}" ; find_pin
-label="P8_07" ; ball="AD24" ; sch="${label}" ; find_pin
-label="P8_08" ; ball="AG24" ; sch="${label}" ; find_pin
-label="P8_09" ; ball="AE24" ; sch="${label}" ; find_pin
+pin P8_30  AG26
+pin P8_31A AJ25
+pin P8_31B AE29
+pin P8_32A AG21
+pin P8_32B AD28
+pin P8_33A AH24
+pin P8_33B AA2
+pin P8_34  AD22
+pin P8_35A AD23
+pin P8_35B Y3
+pin P8_36  AE20
+pin P8_37A Y27
+pin P8_37B AD21
+pin P8_38A AJ20
+pin P8_38B Y29
+pin P8_39  AC26
 
-label="P8_10" ; ball="AC24" ; sch="${label}" ; find_pin
-label="P8_11" ; ball="AB24" ; sch="${label}" ; find_pin
-label="P8_12" ; ball="AH28" ; sch="${label}" ; find_pin
-label="P8_13" ; ball="V27"  ; sch="${label}" ; find_pin
-label="P8_14" ; ball="AF27" ; sch="${label}" ; find_pin
-label="P8_15" ; ball="AB29" ; sch="${label}" ; find_pin
-label="P8_16" ; ball="AB28" ; sch="${label}" ; find_pin
-label="P8_17" ; ball="AF22" ; sch="${label}" ; find_pin
-label="P8_18" ; ball="AJ23" ; sch="${label}" ; find_pin
-label="P8_19" ; ball="V29"  ; sch="${label}" ; find_pin
+pin P8_40  AA24
+pin P8_41  AD29
+pin P8_42  AB27
+pin P8_43  AD27
+pin P8_44  AC25
+pin P8_45  AG29
+pin P8_46  Y25
 
-label="P8_20" ; ball="AF26" ; sch="${label}" ; find_pin
-label="P8_21" ; ball="AF21" ; sch="${label}" ; find_pin
-label="P8_22" ; ball="AH23" ; sch="${label}" ; find_pin
-label="P8_23" ; ball="AB23" ; sch="${label}" ; find_pin
-label="P8_24" ; ball="AD20" ; sch="${label}" ; find_pin
-label="P8_25" ; ball="AH26" ; sch="${label}" ; find_pin
-label="P8_26" ; ball="AC27" ; sch="${label}" ; find_pin
-label="P8_27" ; ball="AA28" ; sch="${label}" ; find_pin
-label="P8_28" ; ball="Y24"  ; sch="${label}" ; find_pin
-label="P8_29" ; ball="AA25" ; sch="${label}" ; find_pin
+pin P9_11  AC23
+pin P9_12  AE27
+pin P9_13  AG22
+pin P9_14  U27
+pin P9_15  AD25
+pin P9_16  U24
+pin P9_17A AC21
+pin P9_17B AA3
+pin P9_18A AH22
+pin P9_18B Y2
+pin P9_19A W5
+pin P9_19B AF29
 
-label="P8_30"  ; ball="AG26" ; sch="${label}" ; find_pin
-label="P8_31A" ; ball="AJ25" ; sch="${label}" ; find_pin
-label="P8_31B" ; ball="AE29" ; sch="${label}" ; find_pin
-label="P8_32A" ; ball="AG21" ; sch="${label}" ; find_pin
-label="P8_32B" ; ball="AD28" ; sch="${label}" ; find_pin
-label="P8_33A" ; ball="AH24" ; sch="${label}" ; find_pin
-label="P8_33B" ; ball="AA2"  ; sch="${label}" ; find_pin
-label="P8_34"  ; ball="AD22" ; sch="${label}" ; find_pin
-label="P8_35A" ; ball="AD23" ; sch="${label}" ; find_pin
-label="P8_35B" ; ball="Y3"   ; sch="${label}" ; find_pin
-label="P8_36"  ; ball="AE20" ; sch="${label}" ; find_pin
-label="P8_37A" ; ball="Y27"  ; sch="${label}" ; find_pin
-label="P8_37B" ; ball="AD21" ; sch="${label}" ; find_pin
-label="P8_38A" ; ball="AJ20" ; sch="${label}" ; find_pin
-label="P8_38B" ; ball="Y29"  ; sch="${label}" ; find_pin
-label="P8_39"  ; ball="AC26" ; sch="${label}" ; find_pin
+pin P9_20A W6
+pin P9_20B AE25
+pin P9_21A AJ22
+pin P9_21B U28
+pin P9_22A AC22
+pin P9_22B U29
+pin P9_23  AG20
+pin P9_24A Y5
+pin P9_24B AJ24
+pin P9_25A AC4
+pin P9_25B W26
+pin P9_26A Y1
+pin P9_26B AF24
+pin P9_27A AD26
+pin P9_27B AB1
+pin P9_28A U2
+pin P9_28B AF28
+pin P9_29A V5
+pin P9_29B AB25
 
-label="P8_40" ; ball="AA24" ; sch="${label}" ; find_pin
-label="P8_41" ; ball="AD29" ; sch="${label}" ; find_pin
-label="P8_42" ; ball="AB27" ; sch="${label}" ; find_pin
-label="P8_43" ; ball="AD27" ; sch="${label}" ; find_pin
-label="P8_44" ; ball="AC25" ; sch="${label}" ; find_pin
-label="P8_45" ; ball="AG29" ; sch="${label}" ; find_pin
-label="P8_46" ; ball="Y25"  ; sch="${label}" ; find_pin
+pin P9_30A V6
+pin P9_30B AE28
+pin P9_31A U3
+pin P9_31B AB26
 
-label="P9_11"  ; ball="AC23" ; sch="${label}" ; find_pin
-label="P9_12"  ; ball="AE27" ; sch="${label}" ; find_pin
-label="P9_13"  ; ball="AG22" ; sch="${label}" ; find_pin
-label="P9_14"  ; ball="U27"  ; sch="${label}" ; find_pin
-label="P9_15"  ; ball="AD25" ; sch="${label}" ; find_pin
-label="P9_16"  ; ball="U24"  ; sch="${label}" ; find_pin
-label="P9_17A" ; ball="AC21" ; sch="${label}" ; find_pin
-label="P9_17B" ; ball="AA3"  ; sch="${label}" ; find_pin
-label="P9_18A" ; ball="AH22" ; sch="${label}" ; find_pin
-label="P9_18B" ; ball="Y2"   ; sch="${label}" ; find_pin
-label="P9_19A" ; ball="W5"   ; sch="${label}" ; find_pin
-label="P9_19B" ; ball="AF29" ; sch="${label}" ; find_pin
+pin P9_33A K24
+pin P9_33B AC28
 
-label="P9_20A" ; ball="W6"   ; sch="${label}" ; find_pin
-label="P9_20B" ; ball="AE25" ; sch="${label}" ; find_pin
-label="P9_21A" ; ball="AJ22" ; sch="${label}" ; find_pin
-label="P9_21B" ; ball="U28"  ; sch="${label}" ; find_pin
-label="P9_22A" ; ball="AC22" ; sch="${label}" ; find_pin
-label="P9_22B" ; ball="U29"  ; sch="${label}" ; find_pin
-label="P9_23"  ; ball="AG20" ; sch="${label}" ; find_pin
-label="P9_24A" ; ball="Y5"   ; sch="${label}" ; find_pin
-label="P9_24B" ; ball="AJ24" ; sch="${label}" ; find_pin
-label="P9_25A" ; ball="AC4"  ; sch="${label}" ; find_pin
-label="P9_25B" ; ball="W26"  ; sch="${label}" ; find_pin
-label="P9_26A" ; ball="Y1"   ; sch="${label}" ; find_pin
-label="P9_26B" ; ball="AF24" ; sch="${label}" ; find_pin
-label="P9_27A" ; ball="AD26" ; sch="${label}" ; find_pin
-label="P9_27B" ; ball="AB1"  ; sch="${label}" ; find_pin
-label="P9_28A" ; ball="U2"   ; sch="${label}" ; find_pin
-label="P9_28B" ; ball="AF28" ; sch="${label}" ; find_pin
-label="P9_29A" ; ball="V5"   ; sch="${label}" ; find_pin
-label="P9_29B" ; ball="AB25" ; sch="${label}" ; find_pin
+pin P9_35A K29
+pin P9_35B AH27
+pin P9_36A K27
+pin P9_36B AH29
+pin P9_37A K28
+pin P9_37B AG28
+pin P9_38A L28
+pin P9_38B AG27
+pin P9_39A K25
+pin P9_39B AJ28
 
-label="P9_30A" ; ball="V6"   ; sch="${label}" ; find_pin
-label="P9_30B" ; ball="AE28" ; sch="${label}" ; find_pin
-label="P9_31A" ; ball="U3"   ; sch="${label}" ; find_pin
-label="P9_31B" ; ball="AB26" ; sch="${label}" ; find_pin
+pin P9_40A K26
+pin P9_40B AA26
+pin P9_41  AD5
+pin P9_42A AC2
+pin P9_42B AJ21
 
-label="P9_33A" ; ball="K24"  ; sch="${label}" ; find_pin
-label="P9_33B" ; ball="AC28" ; sch="${label}" ; find_pin
-
-label="P9_35A" ; ball="K29"  ; sch="${label}" ; find_pin
-label="P9_35B" ; ball="AH27" ; sch="${label}" ; find_pin
-label="P9_36A" ; ball="K27"  ; sch="${label}" ; find_pin
-label="P9_36B" ; ball="AH29" ; sch="${label}" ; find_pin
-label="P9_37A" ; ball="K28"  ; sch="${label}" ; find_pin
-label="P9_37B" ; ball="AG28" ; sch="${label}" ; find_pin
-label="P9_38A" ; ball="L28"  ; sch="${label}" ; find_pin
-label="P9_38B" ; ball="AG27" ; sch="${label}" ; find_pin
-label="P9_39A" ; ball="K25"  ; sch="${label}" ; find_pin
-label="P9_39B" ; ball="AJ28" ; sch="${label}" ; find_pin
-
-label="P9_40A" ; ball="K26"  ; sch="${label}" ; find_pin
-label="P9_40B" ; ball="AA26" ; sch="${label}" ; find_pin
-label="P9_41"  ; ball="AD5"  ; sch="${label}" ; find_pin
-label="P9_42A" ; ball="AC2"  ; sch="${label}" ; find_pin
-label="P9_42B" ; ball="AJ21" ; sch="${label}" ; find_pin
-
-cat ${file}-pinmux.txt > ${file}-pinmux.dts
-cat ${file}-main-pinmux.txt >> ${file}-pinmux.dts
-cat ${file}-mcu-pinmux.txt >> ${file}-pinmux.dts
-
-echo "};" >>${file}-pinmux.dts
-echo "" >>${file}-pinmux.dts
-
-rm ${file}-pinmux.txt || true
-rm ${file}-main-pinmux.txt || true
-rm ${file}-mcu-pinmux.txt || true
-#
+board_finish
