@@ -33,7 +33,7 @@ PHONY += all
 all: $(foreach i,$(ALL_ARCHES),all_$(i))
 
 PHONY += clean
-clean: $(foreach i,$(ALL_ARCHES),clean_$(i))
+clean: $(foreach i,$(ALL_ARCHES),clean_$(i)) clean_bindings
 
 PHONY += install
 install: $(foreach i,$(ALL_ARCHES),install_$(i))
@@ -148,7 +148,9 @@ quiet_cmd_clean    = CLEAN   $(obj)
 
 dtc-tmp = $(subst $(comma),_,$(dot-target).dts.tmp)
 
-dtc_cpp_flags  = -Wp,-MD,$(depfile).pre.tmp -nostdinc		\
+# -MT: cpp would name the target <DTS>.o, and changes in a .dtsi go unnoticed
+# -MP: do not fail when an included file has been removed or renamed
+dtc_cpp_flags  = -MD -MF $(depfile).pre.tmp -MT $@ -MP -nostdinc	\
                  -Iinclude -I$(src) -Isrc -Itestcase-data	\
                  -undef -D__DTS__
 
@@ -206,6 +208,81 @@ clean_arch: FORCE
 
 endif
 
+# Check the device trees against Bindings/
+# ---------------------------------------------------------------------------
+# Same check as 'make dtbs_check' in the kernel, needs dtschema:
+#   https://github.com/devicetree-org/dt-schema
+# Like in the kernel, overlays are only built, not checked: a .dtbo can not be
+# validated without the base device tree it is applied to.
+DT_MK_SCHEMA	?= dt-mk-schema
+DT_CHECKER	?= dt-validate
+DT_CHECKER_FLAGS ?= $(if $(DT_SCHEMA_FILES),-l $(DT_SCHEMA_FILES),-m)
+
+# Generated files stay out of Bindings/, that directory is synced with --delete
+PHONY += clean_bindings
+clean_bindings:
+	$(Q)rm -rf .dt-bindings
+
+ifneq ($(filter dtbs_check dtbs_check_all,$(MAKECMDGOALS)),)
+
+DT_SCHEMA	:= .dt-bindings/processed-schema.json
+
+# Limit the check with: make dtbs_check DTBS=src/arm64/ti/<board>.dtb
+DTBS		?= $(patsubst %.dts,%.dtb,$(shell find src/$(ARCH) -name \*.dts | sort))
+
+# Files with these endings are local additions that never go to mainline and may
+# break the binding rules. They are always built, but left out of the check: cpp
+# notes the file each line came from, so drop those lines and check the rest.
+# Check them too with: make dtbs_check DTS_LOCAL=
+DTS_LOCAL	?= -pinmux.dtsi
+drop_local	= awk -v local='$(DTS_LOCAL)' ' \
+	BEGIN { n = split(local, end) } \
+	/^\# [0-9]+ "/ { split($$0, q, "\""); skip = 0; \
+		for (i = 1; i <= n; i++) \
+			if (substr(q[2], length(q[2]) - length(end[i]) + 1) == end[i]) skip = 1 } \
+	!skip'
+
+# Compare content, not dates: a sync keeps the dates of the tree it came from
+# and may remove files. A different dtschema version also needs a new schema.
+$(DT_SCHEMA).sum: FORCE
+	@command -v $(DT_MK_SCHEMA) >/dev/null && command -v $(DT_CHECKER) >/dev/null || { \
+		echo "Error: '$(DT_MK_SCHEMA)' or '$(DT_CHECKER)' not found, is dtschema installed and in your PATH?" >&2; \
+		exit 1; }
+	$(Q)mkdir -p $(@D)
+	$(Q){ $(DT_MK_SCHEMA) --version; \
+		find Bindings -name '*.yaml' | LC_ALL=C sort | xargs sha256sum; } > $@.tmp
+	$(Q)if cmp -s $@.tmp $@; then rm -f $@.tmp; else mv -f $@.tmp $@; fi
+
+$(DT_SCHEMA): $(DT_SCHEMA).sum
+	@echo '  SCHEMA  $@ (takes a minute, only when Bindings/ changes)'
+	$(Q)find Bindings -name '*.yaml' | LC_ALL=C sort > $@.list
+	$(Q)$(DT_MK_SCHEMA) -j @$@.list > $@.tmp
+	$(Q)mv -f $@.tmp $@
+
+# One device tree per dt-validate: it carries phandle state over from one file
+# to the next, checking several in one go gives bogus errors.
+DTBS_CHECK	:= $(addprefix dtbs_check/,$(DTBS))
+PHONY += $(DTBS_CHECK)
+$(DTBS_CHECK): dtbs_check/%: $(DT_SCHEMA)
+	$(Q)$(MAKE) ARCH=$(word 2,$(subst /, ,$*)) $*
+	$(Q)mkdir -p .dt-bindings/$(dir $*)
+	$(Q)$(drop_local) $(dir $*).$(notdir $*).dts.tmp > .dt-bindings/$*.dts
+	$(Q)$(DTC) -q -@ -O dtb -o .dt-bindings/$* -b 0 -i $(dir $*) -i src/$(word 2,$(subst /, ,$*)) \
+		.dt-bindings/$*.dts || { \
+		echo "Error: $* does not build without its local files ($(DTS_LOCAL))" >&2; exit 1; }
+	$(Q)ret=0; out=$$($(DT_CHECKER) $(DT_CHECKER_FLAGS) -s $(DT_SCHEMA) .dt-bindings/$* 2>&1) || ret=$$?; \
+	printf '%s\n' '  DTCHECK $*' $${out:+"$$out"} | sed 's|\.dt-bindings/src/|src/|g'; exit $$ret
+
+PHONY += dtbs_check_all
+dtbs_check_all: $(DTBS_CHECK)
+
+# Use all cores unless told otherwise with -j
+PHONY += dtbs_check
+dtbs_check:
+	$(Q)$(MAKE) $(if $(filter -j%,$(MAKEFLAGS)),,-j$$(nproc)) dtbs_check_all
+
+endif
+
 help:
 	@echo "Targets:"
 	@echo "  all:                   Build all device tree binaries for all architectures"
@@ -217,6 +294,11 @@ help:
 	@echo "  install_<ARCH>:        Install all generated files for <ARCH> (sudo)"
 	@echo ""
 	@echo "  src/<ARCH>/<DTS>.dtb   Build a single device tree binary"
+	@echo ""
+	@echo "  dtbs_check:            Check the device trees against Bindings/ (needs dtschema)"
+	@echo "                         DTBS=src/<ARCH>/<DTS>.dtb: only check these device trees"
+	@echo "                         DTS_LOCAL=: include the local-only files ($(or $(DTS_LOCAL),-pinmux.dtsi))"
+	@echo "                         DT_SCHEMA_FILES=<text>[:<text>]: only use matching bindings"
 	@echo ""
 	@echo "Architectures: $(ALL_ARCHES)"
 
