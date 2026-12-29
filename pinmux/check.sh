@@ -17,8 +17,7 @@
 # Nothing is changed, all files are built in a temporary directory.
 
 #alignment after "<": the TI files in mainline do not do this
-#property names: our names in /chosen/overlays/
-ignored_rules="continuation-alignment|property-name"
+ignored_rules="continuation-alignment"
 
 cd "$(dirname "$0")/.." || exit 1
 
@@ -51,7 +50,9 @@ check_style () {
 		return
 	fi
 
-	style=$(tools/dt-check-style --mode strict "$1" 2>&1 | grep -vE "\[(${ignored_rules})\]")
+	#"<file name>.kernel" in /chosen/overlays/ is the name of the overlay, keep it
+	style=$(tools/dt-check-style --mode strict "$1" 2>&1 | grep -vE "\[(${ignored_rules})\]" |
+		grep -vF "[property-name] property name \"$(basename "$1" .dts).kernel\"")
 	if [ ! "x${style}" = "x" ] ; then
 		fail "$1: style (strict), $(echo "${style}" | wc -l) reports"
 		echo "${style}" | head -5
@@ -102,7 +103,7 @@ check_overlay () {
 	fi
 
 	#<name of the overlay>.<address>.<channel>.<pin>
-	value=$(sed -n 's/.*\.pwm = "\(.*\)";/\1/p' $1 | tail -1)
+	value=$(sed -n 's/.*-pwm = "\(.*\)";/\1/p' $1 | tail -1)
 	address=$(echo "${value}" | cut -d. -f2)
 	if [ ! "x${value%%.*}" = "x${name}" ] ; then
 		fail "$1: has the name of another overlay: ${value%%.*}"

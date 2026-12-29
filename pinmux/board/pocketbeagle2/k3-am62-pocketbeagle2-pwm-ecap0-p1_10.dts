@@ -17,7 +17,7 @@
 &{/chosen} {
 	overlays {
 		k3-am62-pocketbeagle2-pwm-ecap0-p1_10.kernel = __TIMESTAMP__;
-		p1_10.23100000.pwm = "k3-am62-pocketbeagle2-pwm-ecap0-p1_10.23100000.0.P1_10";
+		p1-10-23100000-pwm = "k3-am62-pocketbeagle2-pwm-ecap0-p1_10.23100000.0.P1_10";
 	};
 };
 

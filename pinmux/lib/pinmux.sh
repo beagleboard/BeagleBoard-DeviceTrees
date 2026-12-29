@@ -375,11 +375,14 @@ find_pin () {
 				pwm_overlay_file="${k3file}-pwm-${pwm_node}-${k3gpio}.dts"
 				pwm_overlay_prefix="$(basename ${pwm_overlay_file} .dts)"
 				echo_pwm_prefix
+				#this is the file name of the overlay, so keep any "_" in it
 				echo "		${pwm_overlay_prefix}.kernel = __TIMESTAMP__;" >> ${pwm_overlay_file}
+				#other property names only have lowercase, digits and "-", the overlays
+				#in src/ still have the older names with "." and "_"
 				if [ "x${json_dir}" = "xJ722S_TDA4VEN_TDA4AEN_AM67" ] ; then
-					echo "		${labela}.${pwm_address}.pwm = \"${pwm_overlay_prefix}.${pwm_address}.${pwm_export}.${sch}\";" >> ${pwm_overlay_file}
+					echo "		${labela}-${pwm_address}-pwm = \"${pwm_overlay_prefix}.${pwm_address}.${pwm_export}.${sch}\";" >> ${pwm_overlay_file}
 				fi
-				echo "		${gpio_sch}.${pwm_address}.pwm = \"${pwm_overlay_prefix}.${pwm_address}.${pwm_export}.${sch}\";" >> ${pwm_overlay_file}
+				echo "		${gpio_sch//_/-}-${pwm_address}-pwm = \"${pwm_overlay_prefix}.${pwm_address}.${pwm_export}.${sch}\";" >> ${pwm_overlay_file}
 				echo "	};" >> ${pwm_overlay_file}
 				echo "};" >> ${pwm_overlay_file}
 				echo "" >> ${pwm_overlay_file}
