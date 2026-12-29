@@ -490,8 +490,7 @@
 };
 
 &cpsw_port1 {
-	/* The AM625 supplies the TX delay. The PHY supplies the RX delay. */
-	phy-mode = "rgmii-rxid";
+	phy-mode = "rgmii-id";
 	phy-handle = <&cpsw3g_phy0>;
 };
 
