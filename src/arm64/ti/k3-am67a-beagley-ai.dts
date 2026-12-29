@@ -186,6 +186,7 @@
 		compatible = "hdmi-connector";
 		label = "hdmi";
 		type = "d";
+
 		port {
 			hdmi_connector_in: endpoint {
 				remote-endpoint = <&it66122_out>;
@@ -393,12 +394,14 @@
 &cpsw3g {
 	pinctrl-names = "default";
 	pinctrl-0 = <&rgmii1_pins_default>;
+
 	status = "okay";
 };
 
 &cpsw3g_mdio {
 	pinctrl-names = "default";
 	pinctrl-0 = <&mdio_pins_default>;
+
 	status = "okay";
 
 	cpsw3g_phy0: ethernet-phy@0 {
@@ -412,6 +415,7 @@
 &cpsw_port1 {
 	phy-mode = "rgmii-id";
 	phy-handle = <&cpsw3g_phy0>;
+
 	status = "okay";
 };
 
@@ -430,6 +434,7 @@
 
 &main_gpio1 {
 	bootph-all;
+
 	status = "okay";
 	gpio-line-names = "", "", "", "", "", /* 0-4 */
 			  "", "", "GPIO16", "GPIO17", "GPIO21", /* 5-9 */
@@ -449,6 +454,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&main_uart0_pins_default>;
 	bootph-all;
+
 	status = "okay";
 };
 
@@ -456,6 +462,7 @@
 	//pinctrl-names = "default";
 	//pinctrl-0 = <&main_uart1_pins_default>;
 	bootph-all;
+
 	status = "okay";
 };
 
@@ -514,6 +521,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&wkup_uart0_pins_default>;
 	bootph-all;
+
 	status = "reserved";
 };
 
@@ -522,6 +530,7 @@
 	pinctrl-0 = <&mcu_i2c0_pins_default>;
 	clock-frequency = <100000>;
 	bootph-all;
+
 	status = "okay";
 };
 
@@ -530,6 +539,7 @@
 	pinctrl-0 = <&wkup_i2c0_pins_default>;
 	clock-frequency = <100000>;
 	bootph-all;
+
 	status = "okay";
 
 	tps65219: pmic@30 {
@@ -684,6 +694,7 @@
 	cd-debounce-delay-ms = <100>;
 	bootph-all;
 	ti,fails-without-test-cd;
+
 	status = "okay";
 };
 
@@ -807,6 +818,7 @@
 
 &usbss0 {
 	ti,vbus-divider;
+
 	status = "okay";
 };
 
@@ -823,6 +835,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&main_usb1_pins_default>;
 	ti,vbus-divider;
+
 	status = "okay";
 };
 
@@ -836,6 +849,7 @@
 	#size-cells = <0>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&usb_hub>;
+
 	status = "okay";
 
 	/* 2.0 hub on port 1 */
