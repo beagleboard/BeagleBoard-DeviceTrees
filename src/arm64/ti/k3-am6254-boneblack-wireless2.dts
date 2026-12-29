@@ -27,7 +27,6 @@
 		i2c1 = &mcu_i2c0;
 		mmc0 = &sdhci0;
 		mmc1 = &sdhci1;
-		mmc2 = &sdhci2;
 		serial2 = &main_uart0;
 		usb0 = &usb0;
 		usb1 = &usb1;
@@ -80,16 +79,6 @@
 			reg = <0x00 0x9db00000 0x00 0xc00000>;
 			no-map;
 		};
-	};
-
-	sdio_pwrseq: sdio-pwrseq {
-		compatible = "mmc-pwrseq-simple";
-		pinctrl-names = "default";
-		pinctrl-0 = <&wlan_en_pins_default>;
-		post-power-on-delay-ms = <500>;
-		power-off-delay-us = <200>;
-		/* WL_EN drives the CC3301 reset through a level shifter. */
-		reset-gpios = <&main_gpio0 37 GPIO_ACTIVE_LOW>;
 	};
 
 	vsys_5v0: regulator-1 {
@@ -182,12 +171,6 @@
 };
 
 &main_pmx0 {
-	wlan_en_pins_default: wlan-en-default-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0098, PIN_OUTPUT_PULLDOWN, 7) /* (U23) WL_EN.GPIO0_37 */
-		>;
-	};
-
 	hdmi_rstn_pins_default: hdmi-rstn-default-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0004, PIN_OUTPUT, 7) /* (G25) HDMI_RSTN.GPIO0_1 */
@@ -275,18 +258,6 @@
 		>;
 	};
 
-	mmc2_pins_default: mmc2-default-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0120, PIN_INPUT, 0) /* (C24) MMC2_CMD */
-			AM62X_IOPAD(0x0118, PIN_INPUT, 0) /* (D25) MMC2_CLK */
-			AM62X_IOPAD(0x0114, PIN_INPUT, 0) /* (B24) MMC2_DAT0 */
-			AM62X_IOPAD(0x0110, PIN_INPUT, 0) /* (C25) MMC2_DAT1 */
-			AM62X_IOPAD(0x010c, PIN_INPUT, 0) /* (E23) MMC2_DAT2 */
-			AM62X_IOPAD(0x0108, PIN_INPUT, 0) /* (D24) MMC2_DAT3 */
-			AM62X_IOPAD(0x011c, PIN_INPUT, 0) /* MMC2_CLKB */
-		>;
-	};
-
 	main_uart0_pins_default: main-uart0-default-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01c8, PIN_INPUT, 0) /* (D14) UART0_RXD */
@@ -328,12 +299,6 @@
 		pinctrl-single,pins = <
 			AM62X_MCU_IOPAD(0x004c, PIN_INPUT_PULLUP, 0) /* (B9) WKUP_I2C0_SCL */
 			AM62X_MCU_IOPAD(0x0050, PIN_INPUT_PULLUP, 0) /* (A9) WKUP_I2C0_SDA */
-		>;
-	};
-
-	wlan_32k_clk: wlan-32k-clk-default-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0084, PIN_OUTPUT, 0) /* (A12) WKUP_CLKOUT0 */
 		>;
 	};
 };
@@ -570,28 +535,6 @@
 	cd-debounce-delay-ms = <100>;
 	ti,fails-without-test-cd;
 	status = "okay";
-};
-
-&sdhci2 {
-	/* CC3301 Wi-Fi over SDIO */
-	pinctrl-names = "default";
-	pinctrl-0 = <&mmc2_pins_default>, <&wlan_32k_clk>;
-	non-removable;
-	ti,fails-without-test-cd;
-	cap-power-off-card;
-	keep-power-in-suspend;
-	mmc-pwrseq = <&sdio_pwrseq>;
-	assigned-clocks = <&k3_clks 157 158>;
-	assigned-clock-parents = <&k3_clks 157 160>;
-	#address-cells = <1>;
-	#size-cells = <0>;
-	status = "okay";
-
-	wifi: wifi@2 {
-		/* Use SDIO in-band interrupts. */
-		compatible = "ti,cc3301", "ti,cc3300";
-		reg = <2>;
-	};
 };
 
 &main_uart0 {
