@@ -43,5 +43,5 @@ build-arm64:
       if [ "$DISTRO_VERSION" = "debian-14" ] || [ "$DISTRO_VERSION" = "ubuntu-26.04" ]; then
         pipx install git+https://forgejo.gfnd.rcn-ee.org:3000/mirror/dt-schema.git@main
         pipx inject dtschema ruamel.yaml.clib
-        make CC=gcc CROSS_COMPILE= dtbs_check
+        make CC=gcc CROSS_COMPILE= ARCH=arm64 dtbs_check
       fi
