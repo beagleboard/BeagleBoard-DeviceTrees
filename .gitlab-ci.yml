@@ -37,6 +37,7 @@ build-arm64:
         export PATH="$HOME/.local/bin:$PATH"
         reuse lint-file src/arm/overlays/*
         reuse lint-file src/arm64/overlays/*
+        make dt_check_style
       fi
     - make CC=gcc CROSS_COMPILE= all
     - |

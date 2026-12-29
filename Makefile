@@ -285,21 +285,18 @@ endif
 
 # Check the coding style of the board files
 # ---------------------------------------------------------------------------
-# Uses scripts/dtc/dt-check-style from a mainline tree, to follow its newest
-# rules. New code needs to be clean in 'relaxed' mode and should have most of
-# 'strict' addressed, see Documentation/process/maintainer-soc.rst
+# tools/dt-check-style is an unmodified copy of scripts/dtc/dt-check-style from
+# linux-next, update it with tools/sync-linux-next.sh. New code needs to be
+# clean in 'relaxed' mode and should have most of 'strict' addressed, see
+# Documentation/process/maintainer-soc.rst in the kernel
 # Only board files (.dts) are checked, so no local-only -pinmux.dtsi
-LINUX_SRC	?= $(HOME)/linux-src
-DT_CHECK_STYLE	?= $(LINUX_SRC)/scripts/dtc/dt-check-style
+DT_CHECK_STYLE	?= tools/dt-check-style
 DT_STYLE_MODE	?= relaxed
 dt_style_files	= $(if $(DTBS),$(patsubst %.dtbo,%.dtso,$(DTBS:.dtb=.dts)),$(sort \
 		  $(shell find src/$(or $(ARCH),arm64) -name \*.dts)))
 
 PHONY += dt_check_style
 dt_check_style:
-	@test -f '$(DT_CHECK_STYLE)' || { \
-		echo "Error: '$(DT_CHECK_STYLE)' not found, set LINUX_SRC=<mainline tree>" >&2; \
-		exit 1; }
 	@ls $(dt_style_files) >/dev/null	# the tool itself ignores missing files
 	@echo '  DTSTYLE $(words $(dt_style_files)) files, $(DT_STYLE_MODE) mode'
 	$(Q)python3 '$(DT_CHECK_STYLE)' --mode=$(DT_STYLE_MODE) $(dt_style_files)
@@ -324,7 +321,7 @@ help:
 	@echo "  dt_check_style:        Check the coding style of the arm64 board files, or ARCH=<ARCH>"
 	@echo "                         DTBS=src/<ARCH>/<DTS>.dtb: only check these board files"
 	@echo "                         DT_STYLE_MODE=strict: also check what new code should follow"
-	@echo "                         LINUX_SRC=<dir>: mainline tree ($(LINUX_SRC))"
+	@echo "                         DT_CHECK_STYLE=<file>: use another copy of the script"
 	@echo ""
 	@echo "Architectures: $(ALL_ARCHES)"
 
