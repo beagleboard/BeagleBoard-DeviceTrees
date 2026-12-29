@@ -1,0 +1,5 @@
+# TI SysConfig data, the license does not allow us to redistribute it, never commit
+*.json
+# SysConfig installer and its unpack directory
+sysconfig-*.run
+/tmp/
