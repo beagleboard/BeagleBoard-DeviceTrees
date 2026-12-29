@@ -26,8 +26,7 @@ properties:
     maxItems: 1
 
   '#thermal-sensor-cells':
-    description: Sensor index, 0 bandgap, 1 GbE, 2 CPU.
-    const: 1
+    const: 0
 
 required:
   - compatible

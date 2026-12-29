@@ -471,8 +471,6 @@ patternProperties:
     description: DPTechnics
   "^dptel,.*":
     description: Guangdong Dapu Telecom Co., Ltd.
-  "^draeger,.*":
-    description: Draegerwerk AG & Co. KGaA
   "^dragino,.*":
     description: Dragino Technology Co., Limited
   "^dream,.*":
@@ -1716,8 +1714,6 @@ patternProperties:
     description: Techvision Intelligent Technology Co., Ltd
   "^techwell,.*":
     description: Techwell, Inc.
-  "^teclast,.*":
-    description: Teclast
   "^teejet,.*":
     description: TeeJet
   "^teltonika,.*":
