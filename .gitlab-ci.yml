@@ -18,9 +18,10 @@ build-arm64:
       - DISTRO_VERSION: ["debian-12", "debian-13", "debian-14", "ubuntu-24.04", "ubuntu-26.04"]
   # One job at a time per distro, the next one can then use its cache
   resource_group: dt-bindings-$DISTRO_VERSION
-  # Processed Bindings/, make only rebuilds it when Bindings/ or dt-schema changes
+  # Processed Bindings/, make only rebuilds it when Bindings/ or dt-schema changes.
+  # Every branch has its own Bindings/, so also its own cache.
   cache:
-    key: dt-bindings-$DISTRO_VERSION
+    key: dt-bindings-$DISTRO_VERSION-$CI_COMMIT_REF_SLUG
     paths:
       - .dt-bindings/processed-schema.json
       - .dt-bindings/processed-schema.json.sum
