@@ -300,6 +300,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&main_uart0_pins_default>;
 	bootph-all;
+
 	status = "okay";
 };
 
@@ -307,6 +308,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&main_uart1_pins_default>;
 	bootph-pre-ram;
+
 	status = "reserved";
 };
 
@@ -314,6 +316,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&main_uart6_pins_default>;
 	bootph-all;
+
 	status = "okay";
 };
 
@@ -322,6 +325,7 @@
 	pinctrl-0 = <&main_i2c0_pins_default>;
 	clock-frequency = <400000>;
 	bootph-all;
+
 	status = "okay";
 
 	ad7291: adc@20 {
@@ -343,6 +347,7 @@
 	pinctrl-0 = <&main_i2c2_pins_default>;
 	clock-frequency = <400000>;
 	bootph-all;
+
 	status = "okay";
 };
 
@@ -377,12 +382,14 @@
 	cd-debounce-delay-ms = <100>;
 	bootph-all;
 	ti,fails-without-test-cd;
+
 	status = "okay";
 };
 
 &usbss0 {
 	bootph-all;
 	ti,vbus-divider;
+
 	status = "okay";
 };
 
@@ -394,6 +401,7 @@
 
 &usbss1 {
 	ti,vbus-divider;
+
 	status = "okay";
 };
 
@@ -412,6 +420,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&wkup_uart0_pins_default>;
 	bootph-all;
+
 	status = "reserved";
 };
 
@@ -420,6 +429,7 @@
 	pinctrl-0 = <&wkup_i2c0_pins_default>;
 	clock-frequency = <100000>;
 	bootph-all;
+
 	status = "okay";
 
 	tps65219: pmic@30 {
