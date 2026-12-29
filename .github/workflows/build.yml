@@ -29,6 +29,20 @@ jobs:
           reuse lint-file src/arm64/overlays/*
           make CC=gcc CROSS_COMPILE= all
 
+      - name: Get dt-schema version
+        id: dtschema
+        run: |
+          echo "version=$(dt-mk-schema --version)" >> "$GITHUB_OUTPUT"
+
+      # make still rebuilds it when it does not match Bindings/ or dt-schema
+      - name: Cache processed Bindings
+        uses: actions/cache@v6
+        with:
+          path: |
+            .dt-bindings/processed-schema.json
+            .dt-bindings/processed-schema.json.sum
+          key: dt-bindings-${{ steps.dtschema.outputs.version }}-${{ hashFiles('Bindings/**/*.yaml') }}
+
       - name: Check Device Trees
         run: |
           make CC=gcc CROSS_COMPILE= ARCH=arm64 dtbs_check
