@@ -8,6 +8,10 @@
 
 #include <dt-bindings/gpio/gpio.h>
 
+/*
+ * Everything in this file is our staging ground, anything heading to mainline or rejected...
+ */
+
 / {
 	chosen {
 		base_dtb = "k3-am67a-beagley-ai.dts";
