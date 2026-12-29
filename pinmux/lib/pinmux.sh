@@ -372,8 +372,8 @@ find_pin () {
 			pwm_address=$(get_pwm_address)
 			if [ ! "x${pwm_address}" = "x" ] ; then
 				k3gpio=$(echo ${sch} | awk '{print tolower($0)}' || true)
-				pwm_overlay_file="${k3file}-pwm-${pwm_node}-${k3gpio}.dts"
-				pwm_overlay_prefix="$(basename ${pwm_overlay_file} .dts)"
+				pwm_overlay_file="${k3file}-pwm-${pwm_node}-${k3gpio}.dtso"
+				pwm_overlay_prefix="$(basename ${pwm_overlay_file} .dtso)"
 				echo_pwm_prefix
 				#this is the file name of the overlay, so keep any "_" in it
 				echo "		${pwm_overlay_prefix}.kernel = __TIMESTAMP__;" >> ${pwm_overlay_file}

@@ -52,7 +52,7 @@ check_style () {
 
 	#"<file name>.kernel" in /chosen/overlays/ is the name of the overlay, keep it
 	style=$(tools/dt-check-style --mode strict "$1" 2>&1 | grep -vE "\[(${ignored_rules})\]" |
-		grep -vF "[property-name] property name \"$(basename "$1" .dts).kernel\"")
+		grep -vF "[property-name] property name \"$(basename "$1" .dtso).kernel\"")
 	if [ ! "x${style}" = "x" ] ; then
 		fail "$1: style (strict), $(echo "${style}" | wc -l) reports"
 		echo "${style}" | head -5
@@ -89,7 +89,7 @@ check_pinmux () {
 }
 
 check_overlay () {
-	name=$(basename $1 .dts)
+	name=$(basename $1 .dtso)
 	dtb=${out}/${name}.dtb
 
 	if ! compile $1 ${out}/${name}.dtbo ; then
@@ -154,7 +154,7 @@ check_board () {
 	check_pinmux
 
 	overlays=0
-	for overlay in pinmux/board/$1/*-pwm-*.dts ; do
+	for overlay in pinmux/board/$1/*-pwm-*.dtso ; do
 		[ -f ${overlay} ] || continue
 		overlays=$((overlays + 1))
 		check_style ${overlay}
