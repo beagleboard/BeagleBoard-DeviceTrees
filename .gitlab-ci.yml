@@ -23,3 +23,11 @@ build-arm64:
         reuse lint-file src/arm64/overlays/*
       fi
     - make CC=gcc CROSS_COMPILE= all
+    - |
+      if [ "$DISTRO_VERSION" = "debian-14" ]; then
+        apt-get update
+        apt-get install -y pipx
+        pipx install git+https://forgejo.gfnd.rcn-ee.org:3000/mirror/dt-schema.git@main
+        export PATH="$HOME/.local/bin:$PATH"
+        make CC=gcc CROSS_COMPILE= dtbs_check
+      fi
