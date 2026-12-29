@@ -145,7 +145,6 @@
 		regulator-max-microvolt = <1800000>;
 		enable-active-high;
 		/* regulator-always-on; */
-		regulator-off-in-suspend;
 		vin-supply = <&vdd_3v3>;
 		gpios = <&main_gpio0 4 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
@@ -231,8 +230,6 @@
 		pinctrl-0 = <&pwm_fan_pins>;
 		fan-supply = <&vsys_5v0>;
 		#cooling-cells = <2>;
-		cooling-min-state = <0>;
-		cooling-max-state = <3>;
 		cooling-levels = <0 75 125 175 250>;
 		pwms = <&epwm2 0 40000 0>;
 		pulses-per-revolution = <2>;
@@ -411,7 +408,7 @@
 		>;
 	};
 
-	main_mmc2_pins_default: main-mmc2-pins-default {
+	main_mmc2_pins_default: main-mmc2-default-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x0120, PIN_INPUT, 0) /* (F27) MMC2_CMD */
 			J722S_IOPAD(0x0118, PIN_OUTPUT, 0) /* (H26) MMC2_CLK */
@@ -423,13 +420,13 @@
 		>;
 	};
 
-	wlan_en_pins_default: wlan-en-pins-default {
+	wlan_en_pins_default: wlan-en-default-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x0010, PIN_OUTPUT, 7) /* (L27) OSPI0_D1.GPIO0_4 */
 		>;
 	};
 
-	main_wlirq_pins_default: main-wlirq-pins-default {
+	main_wlirq_pins_default: main-wlirq-default-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x0014, PIN_INPUT, 7) /* (L26) OSPI0_D2.GPIO0_5 */
 		>;
@@ -625,7 +622,6 @@
 };
 
 &mcu_i2c0 {
-	symlink = "hat/mcu_i2c0";
 	pinctrl-names = "default";
 	pinctrl-0 = <&mcu_i2c0_pins_default>;
 	clock-frequency = <100000>;
