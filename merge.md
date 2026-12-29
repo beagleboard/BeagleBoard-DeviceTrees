@@ -1,8 +1,8 @@
 # merge hints
 
-# linux-next bindings:
+# linux-next bindings and dt-check-style:
 ```
-rsync -av  ~/linux-next/Documentation/devicetree/bindings/ ./Bindings/ --delete
+./tools/sync-linux-next.sh -u
 ```
 
 # my tree
