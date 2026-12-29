@@ -31,4 +31,4 @@ jobs:
 
       - name: Check Device Trees
         run: |
-          make CC=gcc CROSS_COMPILE= dtbs_check
+          make CC=gcc CROSS_COMPILE= ARCH=arm64 dtbs_check
