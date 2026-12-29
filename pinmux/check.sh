@@ -17,9 +17,8 @@
 # Nothing is changed, all files are built in a temporary directory.
 
 #alignment after "<": the TI files in mainline do not do this
-#order of the nodes: sorted by header pin
 #property names: our names in /chosen/overlays/
-ignored_rules="continuation-alignment|child-name-order|property-name"
+ignored_rules="continuation-alignment|property-name"
 
 cd "$(dirname "$0")/.." || exit 1
 

@@ -40,11 +40,9 @@ board_start () {
 
 	EOF
 
-	echo "&${main_pmx} {" > ${file}-main-pinmux.txt
-
-	echo "};" > ${file}-mcu-pinmux.txt
-	echo "" >> ${file}-mcu-pinmux.txt
-	echo "&${mcu_pmx} {" >> ${file}-mcu-pinmux.txt
+	#only the nodes, board_finish sorts them and adds the rest
+	: > ${file}-main-pinmux.txt
+	: > ${file}-mcu-pinmux.txt
 }
 
 # pin <label> <ball> [name]
@@ -81,6 +79,23 @@ generate_pin () {
 	find_pin
 }
 
+# sort_nodes <file>
+#
+# Print the nodes sorted by name, numbers by value (2 before 10), this is the order
+# "dt-check-style --mode strict" wants. The nodes are separated by a blank line.
+sort_nodes () {
+	awk 'BEGIN { RS = "" } {
+		name = $2
+		key = ""
+		while (match(name, /[0-9]+/)) {
+			key = key substr(name, 1, RSTART - 1) sprintf("\001%010d", substr(name, RSTART, RLENGTH))
+			name = substr(name, RSTART + RLENGTH)
+		}
+		gsub(/\n/, "\002")
+		print key name "\003" $0
+	}' "$1" | LC_ALL=C sort -s -t $'\003' -k1,1 | cut -d $'\003' -f2- | sed '$!G' | tr '\002' '\n'
+}
+
 board_finish () {
 	for pin_index in "${!pin_labels[@]}" ; do
 		generate_pin ${pin_index}
@@ -92,11 +107,16 @@ board_finish () {
 		exit 1
 	fi
 
-	#no blank line between the last node and the closing bracket
-	sed -i '${/^$/d}' ${file}-main-pinmux.txt ${file}-mcu-pinmux.txt
-
-	cat ${file}-pinmux.txt ${file}-main-pinmux.txt ${file}-mcu-pinmux.txt > ${file}-pinmux.dts
-	echo "};" >> ${file}-pinmux.dts
+	{
+		cat ${file}-pinmux.txt
+		echo "&${main_pmx} {"
+		sort_nodes ${file}-main-pinmux.txt
+		echo "};"
+		echo ""
+		echo "&${mcu_pmx} {"
+		sort_nodes ${file}-mcu-pinmux.txt
+		echo "};"
+	} > ${file}-pinmux.dts
 
 	for node in ${pwm_nodes} ; do
 		printf "\n&${node} {\n\tstatus = \"okay\";\n};\n" >> ${file}-pinmux.dts
