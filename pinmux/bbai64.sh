@@ -14,6 +14,7 @@ mcu_iopad="J721E_WKUP_IOPAD"
 mcu_pmx="wkup_pmx0"
 
 pwm_nodes=""
+gpio_pulls="enable"
 
 source $(dirname "$0")/lib/board.sh
 

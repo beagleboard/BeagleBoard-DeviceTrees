@@ -16,6 +16,7 @@
 #   mcu_iopad    pinctrl macro and node of the mcu/wakeup domain
 #   mcu_pmx
 #   pwm_nodes    pwm nodes to enable at the end of the generated file
+#   gpio_pulls   "enable" adds pull-up (_pu) and pull-down (_pd) nodes for each gpio
 
 source $(dirname "$0")/lib/pinmux.sh
 

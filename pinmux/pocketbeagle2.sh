@@ -14,6 +14,7 @@ mcu_iopad="AM62X_MCU_IOPAD"
 mcu_pmx="mcu_pmx0"
 
 pwm_nodes="ecap0 ecap1 ecap2 epwm0 epwm1"
+gpio_pulls="disable"
 
 source $(dirname "$0")/lib/board.sh
 

@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only OR MIT
 /*
- * DT Overlay for GPIO5 epwm0 connections within the expansion header.
+ * DT Overlay for GPIO5 connections within the expansion header.
  *
- * Copyright (C) 2023 Texas Instruments Incorporated - https://www.ti.com/
- *
+ * Copyright (C) 2026 OpenBeagle BeagleBoard.org Foundation
  */
 
 /dts-v1/;
