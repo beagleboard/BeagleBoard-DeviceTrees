@@ -74,7 +74,7 @@ fi
 git diff --cached --stat=100 -- ${synced}
 
 # Newer rules may find something in boards that were fine before
-make --no-print-directory dt_check_style || \
+make --no-print-directory dt_check_style DT_STYLE_MODE=relaxed || \
 	echo "Warning: the boards need fixes for the new dt-check-style" >&2
 
 echo

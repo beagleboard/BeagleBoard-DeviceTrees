@@ -288,10 +288,11 @@ endif
 # tools/dt-check-style is an unmodified copy of scripts/dtc/dt-check-style from
 # linux-next, update it with tools/sync-linux-next.sh. New code needs to be
 # clean in 'relaxed' mode and should have most of 'strict' addressed, see
-# Documentation/process/maintainer-soc.rst in the kernel
+# Documentation/process/maintainer-soc.rst in the kernel. So everything found in
+# DT_STYLE_MODE is shown, but only what 'relaxed' finds is an error.
 # Only board files (.dts) are checked, so no local-only -pinmux.dtsi
 DT_CHECK_STYLE	?= tools/dt-check-style
-DT_STYLE_MODE	?= relaxed
+DT_STYLE_MODE	?= strict
 dt_style_files	= $(if $(DTBS),$(patsubst %.dtbo,%.dtso,$(DTBS:.dtb=.dts)),$(sort \
 		  $(shell find src/$(or $(ARCH),arm64) -name \*.dts)))
 
@@ -299,7 +300,18 @@ PHONY += dt_check_style
 dt_check_style:
 	@ls $(dt_style_files) >/dev/null	# the tool itself ignores missing files
 	@echo '  DTSTYLE $(words $(dt_style_files)) files, $(DT_STYLE_MODE) mode'
-	$(Q)python3 '$(DT_CHECK_STYLE)' --mode=$(DT_STYLE_MODE) $(dt_style_files)
+	$(Q)python3 '$(DT_CHECK_STYLE)' --mode=$(DT_STYLE_MODE) $(dt_style_files) || [ $$? = 1 ]
+	$(Q)python3 '$(DT_CHECK_STYLE)' --mode=relaxed $(dt_style_files) 2>/dev/null || { \
+		echo "Error: not clean in 'relaxed' mode, see: make dt_check_style DT_STYLE_MODE=relaxed" >&2; \
+		exit 1; }
+
+# Fix what is possible without changing the device tree, only on request as it
+# makes board files differ from mainline: make dt_fix_style DTBS=...
+PHONY += dt_fix_style
+dt_fix_style:
+	$(if $(DTBS),,$(error Set the board to fix: make dt_fix_style DTBS=src/<ARCH>/<DTS>.dtb))
+	+$(Q)MAKE='$(MAKE)' DT_CHECK_STYLE='$(DT_CHECK_STYLE)' tools/dt-fix-style $(dt_style_files)
+	@git --no-pager diff -- $(dt_style_files)
 
 help:
 	@echo "Targets:"
@@ -320,8 +332,9 @@ help:
 	@echo ""
 	@echo "  dt_check_style:        Check the coding style of the arm64 board files, or ARCH=<ARCH>"
 	@echo "                         DTBS=src/<ARCH>/<DTS>.dtb: only check these board files"
-	@echo "                         DT_STYLE_MODE=strict: also check what new code should follow"
+	@echo "                         DT_STYLE_MODE=relaxed: only show what has to be fixed (default: strict)"
 	@echo "                         DT_CHECK_STYLE=<file>: use another copy of the script"
+	@echo "  dt_fix_style:          Fix whitespace and hex case, and show the changes. Needs DTBS=..."
 	@echo ""
 	@echo "Architectures: $(ALL_ARCHES)"
 

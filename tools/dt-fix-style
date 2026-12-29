@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+#
+# Fix what dt-check-style reports, as far as that is possible without changing
+# the device tree: indentation, alignment, blank lines, trailing whitespace and
+# the case of hex numbers. The order and names of properties and nodes are left
+# to you.
+#
+# Usage: tools/dt-fix-style src/<ARCH>/<DTS>.dts...
+#
+# Each file is built before and after, and restored unless the result is
+# identical. Review with git diff, nothing is committed.
+
+import importlib.machinery
+import importlib.util
+import os
+import re
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+
+TOP = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))
+
+
+def load_checker():
+    path = os.environ.get('DT_CHECK_STYLE') or 'tools/dt-check-style'
+    loader = importlib.machinery.SourceFileLoader('dt_check_style', path)
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def is_open_list(lines, i):
+    """True inside of 'prop = <' with the values starting on the next line.
+    The kernel indents these by one more tab, unlike what the check asks for."""
+    while i > 0:
+        i -= 1
+        if re.search(r'[\w,#?.+-]\s*=(?!=)', lines[i]):
+            return re.search(r'=\s*<\s*(/\*.*\*/\s*)?$', lines[i]) is not None
+        if re.search(r'[;{}]\s*$', lines[i]):
+            break
+    return False
+
+
+def comment_start(lines, i):
+    """First line of the comments directly above line i, or i itself."""
+    while i > 0:
+        above = lines[i - 1].strip()
+        if above.startswith('//') or re.match(r'/\*((?!\*/).)*\*/$', above):
+            i -= 1
+        elif above.endswith('*/') and '/*' not in above:
+            start = i - 1
+            while start > 0 and '/*' not in lines[start]:
+                start -= 1
+            if not lines[start].strip().startswith('/*'):
+                break
+            i = start
+        else:
+            break
+    return i
+
+
+def lower_hex(line):
+    """Lower the case of hex numbers, but not in strings and comments."""
+    parts = re.split(r'("(?:\\.|[^"\\])*"|/\*.*?(?:\*/|$)|//.*)', line)
+    parts[::2] = [re.sub(r'\b0[xX][0-9a-fA-F]+', lambda m: m[0].lower(), p)
+                  for p in parts[::2]]
+    return ''.join(parts)
+
+
+def fix_line(lines, i, rule, msg):
+    """Fix one finding in line i, return False when there is no safe fix."""
+    old = lines[i]
+    if rule == 'trailing-whitespace':
+        lines[i] = old.rstrip()
+    elif rule == 'hex-case':
+        lines[i] = lower_hex(old)
+    elif rule == 'indent-consistent':
+        depth = re.search(r"expected depth (\d+) \* '\\t'", msg)
+        if not depth:
+            return False
+        lines[i] = '\t' * int(depth[1]) + old.lstrip()
+    elif rule == 'continuation-alignment':
+        column = re.search(r'column (\d+)', msg)
+        if not column or is_open_list(lines, i):
+            return False
+        width = int(column[1]) - 1
+        lines[i] = '\t' * (width // 8) + ' ' * (width % 8) + old.lstrip()
+    elif rule == 'blank-lines':
+        if old.strip():
+            return False
+        del lines[i]
+        return True
+    elif rule == 'required-blank-lines':
+        lines.insert(comment_start(lines, i), '')
+        return True
+    else:
+        return False
+    return lines[i] != old
+
+
+def fix_text(checker, text, file_type):
+    """Return the fixed text and the number of fixes."""
+    count = 0
+    # One fix can move or uncover other findings: fix one, check again
+    while count < 10000:
+        lines = text.split('\n')
+        for lineno, rule, msg in checker.check_block(text, 'strict', file_type):
+            if fix_line(lines, lineno - 1, rule, msg):
+                break
+        else:
+            break
+        text = '\n'.join(lines)
+        count += 1
+    return text, count
+
+
+def build(source):
+    """Build the device tree and return its content."""
+    target = re.sub(r'\.dts(o?)$', r'.dtb\1', source)
+    if os.path.exists(target):
+        os.remove(target)
+    result = subprocess.run([os.environ.get('MAKE', 'make'), target],
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True)
+    if result.returncode:
+        sys.stderr.write(result.stdout)
+        return None
+    with open(target, 'rb') as f:
+        return f.read()
+
+
+def write(path, text, stat):
+    with open(path, 'w', encoding='utf-8', newline='') as f:
+        f.write(text)
+    # The date of the file ends up in the device tree
+    os.utime(path, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+
+
+def fix_file(checker, path):
+    with open(path, encoding='utf-8', newline='') as f:
+        old = f.read()
+    new, count = fix_text(checker, old, checker.get_file_type(path))
+    if not count:
+        print('  FIXSTYLE %s: nothing to fix' % path)
+        return True
+
+    if subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', path]).returncode:
+        print('Error: %s has uncommitted changes, commit them first' % path,
+              file=sys.stderr)
+        return False
+
+    before = build(path)
+    if before is None:
+        print('Error: %s does not build' % path, file=sys.stderr)
+        return False
+
+    stat = os.stat(path)
+    same = False
+    try:
+        write(path, new, stat)
+        same = build(path) == before
+    finally:
+        if not same:
+            write(path, old, stat)
+    if not same:
+        print('Error: the fixes change %s, restored it' % path, file=sys.stderr)
+        return False
+
+    os.utime(path)
+    left = len(checker.check_block(new, 'strict', checker.get_file_type(path)))
+    print('  FIXSTYLE %s: %d fixed, %d left, same device tree' %
+          (path, count, left))
+    return True
+
+
+def main():
+    files = [os.path.relpath(os.path.realpath(f), TOP) for f in sys.argv[1:]]
+    os.chdir(TOP)
+    bad = [f for f in files
+           if not re.search(r'\.dtso?$', f) or not os.path.isfile(f)]
+    if not files or bad:
+        print('Usage: tools/dt-fix-style <file>.dts...' +
+              ''.join('\nError: not a .dts or .dtso file: ' + f for f in bad),
+              file=sys.stderr)
+        return 2
+    checker = load_checker()
+    return 0 if all([fix_file(checker, f) for f in files]) else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
