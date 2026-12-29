@@ -12,6 +12,7 @@
 #include <dt-bindings/leds/common.h>
 #include <dt-bindings/gpio/gpio.h>
 #include "k3-am625.dtsi"
+#include "k3-am6254-boneblack-wireless2-pinmux.dtsi"
 
 / {
 	compatible = "beagle,am6254-boneblack-wireless2", "ti,am625";
@@ -34,7 +35,6 @@
 
 	chosen {
 		stdout-path = "serial2:115200n8";
-		base_dtb = "k3-am6254-boneblack-wireless2.dts";
 	};
 
 	memory@80000000 {
