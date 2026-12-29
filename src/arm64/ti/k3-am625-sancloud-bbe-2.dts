@@ -840,7 +840,7 @@
 
 		system-power-controller;
 		wakeup-source;
-		power-button;
+		ti,power-button;
 
 		regulators {
 			buck1_reg: buck1 {
