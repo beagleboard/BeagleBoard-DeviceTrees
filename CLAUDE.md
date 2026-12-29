@@ -1,5 +1,14 @@
 # Notes for Claude
 
+## Branches
+
+- Every branch (`v6.18.x`, `v7.5.x`, ...) follows one kernel release and lives on
+  its own. Never merge one into another or open a pull request between them.
+- The default branch on the server is only for end users. It is not the "main"
+  branch, whatever git or an app says. Work stays on the checked out branch.
+- To stop tools from suggesting such a merge, set the default in the local clone:
+  `git remote set-head origin <branch>`
+
 ## Commits
 
 This repository is not the mainline kernel, but it is mainline for
