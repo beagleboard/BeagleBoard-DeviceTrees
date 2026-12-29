@@ -25,6 +25,13 @@ build-arm64:
       - .dt-bindings/processed-schema.json
       - .dt-bindings/processed-schema.json.sum
   script:
+    # Debian testing moves on between rebuilds of the docker image
+    - |
+      if [ "$DISTRO_VERSION" = "debian-14" ]; then
+        echo "Acquire::http::Proxy \"http://192.168.1.10:3142\";" > /etc/apt/apt.conf.d/00aptproxy
+        apt-get update
+        DEBIAN_FRONTEND=noninteractive apt-get dist-upgrade -y
+      fi
     - |
       if [ "$DISTRO_VERSION" = "debian-14" ] || [ "$DISTRO_VERSION" = "ubuntu-26.04" ]; then
         export PATH="$HOME/.local/bin:$PATH"
