@@ -1,5 +1,5 @@
 .*
 !.gitignore
-!.linux-next
+!.linux-stable
 *.dtb
 *.dtbo

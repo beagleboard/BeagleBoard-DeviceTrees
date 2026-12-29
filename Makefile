@@ -286,7 +286,7 @@ endif
 # Check the coding style of the board files
 # ---------------------------------------------------------------------------
 # tools/dt-check-style is an unmodified copy of scripts/dtc/dt-check-style from
-# linux-next, update it with tools/sync-linux-next.sh. New code needs to be
+# linux-next, picked from the newest version branch. New code needs to be
 # clean in 'relaxed' mode and should have most of 'strict' addressed, see
 # Documentation/process/maintainer-soc.rst in the kernel. So everything found in
 # DT_STYLE_MODE is shown, but only what 'relaxed' finds is an error.

@@ -1,8 +1,8 @@
 # merge hints
 
-# linux-next bindings and dt-check-style:
+# linux-7.3.y bindings (~/linux-src):
 ```
-./tools/sync-linux-next.sh -u
+./tools/sync-linux-stable.sh -u
 ```
 
 # my tree

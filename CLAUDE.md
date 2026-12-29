@@ -66,5 +66,8 @@ should stay easy to compare with it.
   asks to align them after the `<`, but the TI files in mainline do not.
 - `*-pinmux.dtsi` files are local only and never go to mainline. Local additions
   like `base_dtb` belong there, not in the `.dts`.
-- `Bindings/` and `tools/dt-check-style` are unmodified copies from linux-next,
-  only change them with `tools/sync-linux-next.sh`.
+- `Bindings/` is an unmodified copy from the stable kernel branch `linux-7.3.y`,
+  only change it with `tools/sync-linux-stable.sh`. Do not sync it from
+  linux-next on this branch.
+- `tools/dt-check-style` is an unmodified copy from linux-next, picked from the
+  newest version branch.
