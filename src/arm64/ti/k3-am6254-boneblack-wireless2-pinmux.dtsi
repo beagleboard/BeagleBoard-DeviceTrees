@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
+/*
+ * BeagleBone Black Wireless 2 (AM6254, 512 MiB DDR4)
+ *
+ * Copyright (C) 2026 BeagleBoard.org Foundation
+ */
+
+/*
+ * Everything in this file is our staging ground, anything heading to mainline or rejected...
+ */
+
+/ {
+	chosen {
+		base_dtb = "k3-am6254-boneblack-wireless2.dts";
+	};
+};
