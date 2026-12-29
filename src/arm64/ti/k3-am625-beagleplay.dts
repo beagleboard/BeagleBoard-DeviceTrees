@@ -211,13 +211,13 @@
 			linux,code = <BTN_0>;
 			gpios = <&main_gpio0 18 GPIO_ACTIVE_LOW>;
 		};
-
 	};
 
 	hdmi0: connector-hdmi {
 		compatible = "hdmi-connector";
 		label = "hdmi";
 		type = "a";
+
 		port {
 			hdmi_connector_in: endpoint {
 				remote-endpoint = <&it66121_out>;
@@ -241,7 +241,6 @@
 			sound-dai = <&it66121>;
 		};
 	};
-
 };
 
 &main_pmx0 {
@@ -566,12 +565,14 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c_qwiic_pins_default>;
 	clock-frequency = <100000>;
+
 	status = "okay";
 };
 
 &usbss0 {
 	bootph-all;
 	ti,vbus-divider;
+
 	status = "okay";
 };
 
@@ -582,6 +583,7 @@
 
 &usbss1 {
 	ti,vbus-divider;
+
 	status = "okay";
 };
 
@@ -597,6 +599,7 @@
 		    <&gbe_pmx_obsclk>;
 	assigned-clocks = <&k3_clks 157 70>, <&k3_clks 157 20>;
 	assigned-clock-parents = <&k3_clks 157 72>, <&k3_clks 157 22>;
+
 	status = "okay";
 };
 
@@ -635,19 +638,19 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&gpio0_pins_default>;
 	gpio-line-names = "BL_EN_3V3", "SPE_PO_EN", "RTC_INT",	/* 0-2 */
-		"USR0", "USR1", "USR2", "USR3", "", "", "USR4",	/* 3-9 */
-		"EEPROM_WP",					/* 10 */
-		"CSI2_CAMERA_GPIO1", "CSI2_CAMERA_GPIO2",	/* 11-12 */
-		"CC1352P7_BOOT", "CC1352P7_RSTN", "GBE_RSTN", "", "",	/* 13-17 */
-		"USR_BUTTON", "", "", "", "", "", "", "", "",	/* 18-26 */
-		"", "", "", "", "", "", "", "", "", "HDMI_INT",	/* 27-36 */
-		"", "VDD_WLAN_EN", "", "", "WL_IRQ", "GBE_INTN",/* 37-42 */
-		"", "", "", "", "", "", "", "", "", "", "", "",	/* 43-54 */
-		"", "", "", "", "", "", "", "", "", "", "", "", /* 55-66 */
-		"", "", "", "", "", "", "", "", "", "", "", "", /* 67-78 */
-		"", "", "", "", "", "",				/* 79-84 */
-		"BITBANG_MDIO_DATA", "BITBANG_MDIO_CLK",	/* 85-86 */
-		"", "", "", "", "";				/* 87-91 */
+			  "USR0", "USR1", "USR2", "USR3", "", "", "USR4",	/* 3-9 */
+			  "EEPROM_WP",					/* 10 */
+			  "CSI2_CAMERA_GPIO1", "CSI2_CAMERA_GPIO2",	/* 11-12 */
+			  "CC1352P7_BOOT", "CC1352P7_RSTN", "GBE_RSTN", "", "",	/* 13-17 */
+			  "USR_BUTTON", "", "", "", "", "", "", "", "",	/* 18-26 */
+			  "", "", "", "", "", "", "", "", "", "HDMI_INT",	/* 27-36 */
+			  "", "VDD_WLAN_EN", "", "", "WL_IRQ", "GBE_INTN",/* 37-42 */
+			  "", "", "", "", "", "", "", "", "", "", "", "",	/* 43-54 */
+			  "", "", "", "", "", "", "", "", "", "", "", "", /* 55-66 */
+			  "", "", "", "", "", "", "", "", "", "", "", "", /* 67-78 */
+			  "", "", "", "", "", "",				/* 79-84 */
+			  "BITBANG_MDIO_DATA", "BITBANG_MDIO_CLK",	/* 85-86 */
+			  "", "", "", "", "";				/* 87-91 */
 };
 
 &main_gpio1 {
@@ -655,17 +658,17 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&mikrobus_gpio_pins_default>;
 	gpio-line-names = "", "", "", "", "",			/* 0-4 */
-		"SPE_RSTN", "SPE_INTN", "MIKROBUS_GPIO1_7",	/* 5-7 */
-		"MIKROBUS_GPIO1_8", "MIKROBUS_GPIO1_9",		/* 8-9 */
-		"MIKROBUS_GPIO1_10", "MIKROBUS_GPIO1_11",	/* 10-11 */
-		"MIKROBUS_GPIO1_12", "MIKROBUS_W1_GPIO0",	/* 12-13 */
-		"MIKROBUS_GPIO1_14",				/* 14 */
-		"", "", "", "", "VDD_3V3_SD", "", "",		/* 15-21 */
-		"MIKROBUS_GPIO1_22", "MIKROBUS_GPIO1_23",	/* 22-23 */
-		"MIKROBUS_GPIO1_24", "MIKROBUS_GPIO1_25",	/* 24-25 */
-		"", "", "", "", "", "", "", "", "", "", "", "",	/* 26-37 */
-		"", "", "", "", "", "", "", "", "", "",		/* 38-47 */
-		"SD_CD", "SD_VOLT_SEL", "", "";			/* 48-51 */
+			  "SPE_RSTN", "SPE_INTN", "MIKROBUS_GPIO1_7",	/* 5-7 */
+			  "MIKROBUS_GPIO1_8", "MIKROBUS_GPIO1_9",		/* 8-9 */
+			  "MIKROBUS_GPIO1_10", "MIKROBUS_GPIO1_11",	/* 10-11 */
+			  "MIKROBUS_GPIO1_12", "MIKROBUS_W1_GPIO0",	/* 12-13 */
+			  "MIKROBUS_GPIO1_14",				/* 14 */
+			  "", "", "", "", "VDD_3V3_SD", "", "",		/* 15-21 */
+			  "MIKROBUS_GPIO1_22", "MIKROBUS_GPIO1_23",	/* 22-23 */
+			  "MIKROBUS_GPIO1_24", "MIKROBUS_GPIO1_25",	/* 24-25 */
+			  "", "", "", "", "", "", "", "", "", "", "", "",	/* 26-37 */
+			  "", "", "", "", "", "", "", "", "", "",		/* 38-47 */
+			  "SD_CD", "SD_VOLT_SEL", "", "";			/* 48-51 */
 };
 
 &main_i2c0 {
@@ -673,6 +676,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&local_i2c_pins_default>;
 	clock-frequency = <400000>;
+
 	status = "okay";
 
 	eeprom@50 {
@@ -780,6 +784,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&grove_pins_default>;
 	clock-frequency = <100000>;
+
 	status = "okay";
 };
 
@@ -787,6 +792,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c2_1v8_pins_default>;
 	clock-frequency = <100000>;
+
 	status = "okay";
 
 	it66121: bridge-hdmi@4c {
@@ -830,12 +836,14 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&mikrobus_i2c_pins_default>;
 	clock-frequency = <400000>;
+
 	status = "okay";
 };
 
 &main_spi2 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&mikrobus_spi_pins_default>;
+
 	status = "okay";
 };
 
@@ -844,6 +852,7 @@
 	non-removable;
 	pinctrl-names = "default";
 	pinctrl-0 = <&emmc_pins_default>;
+
 	status = "okay";
 };
 
@@ -859,6 +868,7 @@
 	cd-gpios = <&main_gpio1 48 GPIO_ACTIVE_LOW>;
 	cd-debounce-delay-ms = <100>;
 	ti,fails-without-test-cd;
+
 	status = "okay";
 };
 
@@ -874,6 +884,7 @@
 	assigned-clock-parents = <&k3_clks 157 160>;
 	#address-cells = <1>;
 	#size-cells = <0>;
+
 	status = "okay";
 
 	wlcore: wlcore@2 {
@@ -890,6 +901,7 @@
 	bootph-all;
 	pinctrl-names = "default";
 	pinctrl-0 = <&main_uart0_pins_default>;
+
 	status = "okay";
 };
 
@@ -901,12 +913,14 @@
 &main_uart5 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&mikrobus_uart_pins_default>;
+
 	status = "okay";
 };
 
 &main_uart6 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&wifi_debug_uart_pins_default>;
+
 	status = "okay";
 
 	mcu {
