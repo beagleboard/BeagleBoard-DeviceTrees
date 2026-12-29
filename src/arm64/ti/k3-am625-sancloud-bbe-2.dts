@@ -14,7 +14,6 @@
 #include "k3-am625.dtsi"
 #include "k3-am625-sancloud-bbe-2-pinmux.dtsi"
 
-
 / {
 	compatible = "sancloud,am625-sancloud", "ti,am625";
 	model = "SanCloud.org SanCloudAM62";
@@ -239,11 +238,9 @@
 	/delete-node/ core3;
 };
 
-
 &main_rti2 {
 	status = "disabled";
 };
-
 
 &main_rti3 {
 	status = "disabled";
@@ -378,7 +375,6 @@
 			// AM62X_IOPAD(0x028, PIN_INPUT, 0) /* (J22) OSPI0_D7 */
 		>;
 	};
-
 
 	spi_gpio_default_pins: spi-gpio-pins {
 		pinctrl-single,pins = <
@@ -547,7 +543,7 @@
 	mcu_mcan1_pins_default: mcu-mcan1-pins-default {
 		pinctrl-single,pins = <
 			AM62X_MCU_IOPAD(0x040, PIN_INPUT, 0) /* (D4) MCU_MCAN1_RX */
-			AM62X_MCU_IOPAD(0x03C, PIN_OUTPUT, 0) /* (E5) MCU_MCAN1_TX */
+			AM62X_MCU_IOPAD(0x03c, PIN_OUTPUT, 0) /* (E5) MCU_MCAN1_TX */
 		>;
 	};
 };
@@ -570,6 +566,7 @@
 	clock-frequency = <10000>;
 	/* Enable with overlay for camera sensor */
 	symlink = "play/csi/i2c";
+
 	status = "disabled";
 };
 
@@ -590,8 +587,8 @@
 };
 
 &mcu_rti0 {
-      /* Tightly coupled to M4F */
-      status = "disabled";
+	/* Tightly coupled to M4F */
+	status = "disabled";
 };
 
 &mcu_m4fss {
@@ -617,6 +614,7 @@
 
 &usbss0 {
 	ti,vbus-divider;
+
 	status = "okay";
 };
 
@@ -628,6 +626,7 @@
 
 &usbss1 {
 	ti,vbus-divider;
+
 	status = "okay";
 };
 
@@ -675,6 +674,7 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	pinctrl-names = "default", "sleep";
+
 	status = "okay";
 	// spidev@0 {
 	// 	reg = <0>;
@@ -713,36 +713,36 @@
 		cdns,tchsh-ns = <60>;
 		cdns,tslch-ns = <60>;
 
-	// 	// partitions {
-	// 	// 	compatible = "fixed-partitions";
-	// 	// 	#address-cells = <1>;
-	// 	// 	#size-cells = <1>;
+		// 	// partitions {
+		// 	// 	compatible = "fixed-partitions";
+		// 	// 	#address-cells = <1>;
+		// 	// 	#size-cells = <1>;
 
-	// 	// 	partition@0 {
-	// 	// 		label = "ospi.tiboot3";
-	// 	// 		reg = <0x0 0x80000>;
-	// 	// 	};
+		// 	// 	partition@0 {
+		// 	// 		label = "ospi.tiboot3";
+		// 	// 		reg = <0x0 0x80000>;
+		// 	// 	};
 
-	// 	// 	partition@80000 {
-	// 	// 		label = "ospi.tispl";
-	// 	// 		reg = <0x80000 0x200000>;
-	// 	// 	};
+		// 	// 	partition@80000 {
+		// 	// 		label = "ospi.tispl";
+		// 	// 		reg = <0x80000 0x200000>;
+		// 	// 	};
 
-	// 	// 	partition@280000 {
-	// 	// 		label = "ospi.u-boot";
-	// 	// 		reg = <0x280000 0x400000>;
-	// 	// 	};
+		// 	// 	partition@280000 {
+		// 	// 		label = "ospi.u-boot";
+		// 	// 		reg = <0x280000 0x400000>;
+		// 	// 	};
 
-	// 	// 	partition@680000 {
-	// 	// 		label = "ospi.env";
-	// 	// 		reg = <0x680000 0x40000>;
-	// 	// 	};
+		// 	// 	partition@680000 {
+		// 	// 		label = "ospi.env";
+		// 	// 		reg = <0x680000 0x40000>;
+		// 	// 	};
 
-	// 	// 	partition@6c0000 {
-	// 	// 		label = "ospi.env.backup";
-	// 	// 		reg = <0x6c0000 0x40000>;
-	// 	// 	};
-	// 	// };
+		// 	// 	partition@6c0000 {
+		// 	// 		label = "ospi.env.backup";
+		// 	// 		reg = <0x6c0000 0x40000>;
+		// 	// 	};
+		// 	// };
 	};
 };
 
@@ -750,37 +750,37 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&gpio0_pins_default>;
 	gpio-line-names = "BAR_IRQ", "GYRO_IRQ", "", "", "", "", "", "",	/* 0-7 */
-		"", "", "", "", "NOR_PWR_EN", "", "",			/* 8-14 */
-		"", "", "", "", "", "", "",		/* 15-21 */
-		"", "",	/* 22-23 */
-		"", "",	/* 24-25 */
-		"", "", "", "", "", "SW_CTL", "", "", "", "", "", "",	/* 26-37 */
-		"", "", "", "", "", "", "", "", "", "",		/* 38-47 */
-		"", "", "", "";			/* 48-51 */
+			  "", "", "", "", "NOR_PWR_EN", "", "",			/* 8-14 */
+			  "", "", "", "", "", "", "",		/* 15-21 */
+			  "", "",	/* 22-23 */
+			  "", "",	/* 24-25 */
+			  "", "", "", "", "", "SW_CTL", "", "", "", "", "", "",	/* 26-37 */
+			  "", "", "", "", "", "", "", "", "", "",		/* 38-47 */
+			  "", "", "", "";			/* 48-51 */
 };
 
 &main_gpio1 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&gpio1_pins_default>;
 	gpio-line-names = "", "", "", "", "", "", "", "",	/* 0-7 */
-		"", "", "", "", "", "", "",			/* 8-14 */
-		"", "", "", "", "", "", "",		/* 15-21 */
-		"", "",	/* 22-23 */
-		"", "",	/* 24-25 */
-		"", "", "", "", "", "", "", "", "", "", "", "",	/* 26-37 */
-		"", "", "", "", "", "", "", "", "", "",		/* 38-47 */
-		"", "", "", "";			/* 48-51 */
+			  "", "", "", "", "", "", "",			/* 8-14 */
+			  "", "", "", "", "", "", "",		/* 15-21 */
+			  "", "",	/* 22-23 */
+			  "", "",	/* 24-25 */
+			  "", "", "", "", "", "", "", "", "", "", "", "",	/* 26-37 */
+			  "", "", "", "", "", "", "", "", "", "",		/* 38-47 */
+			  "", "", "", "";			/* 48-51 */
 };
 
 &mcu_gpio0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&mcu_gpio0_pins_default>;
 	gpio-line-names = "", "", "", "",			/* 0-3 */
-		"", "", "", "",					/* 4-7 */
-		"", "", "", "",					/* 8-11 */
-		"USR3", "", "", "",					/* 12-15 */
-		"", "", "", "USR0",	/* 16-19 */
-		"USR1", "", "", "USR2";					/* 20-23 */
+			  "", "", "", "",					/* 4-7 */
+			  "", "", "", "",					/* 8-11 */
+			  "USR3", "", "", "",					/* 12-15 */
+			  "", "", "", "USR0",	/* 16-19 */
+			  "USR1", "", "", "USR2";					/* 20-23 */
 };
 
 &main_i2c0 {
@@ -788,6 +788,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&local_i2c0_pins_default>;
 	clock-frequency = <400000>;
+
 	status = "okay";
 
 	mspm0l1105: mspm0l1105@48 {
@@ -911,6 +912,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&local_i2c1_pins_default>;
 	clock-frequency = <400000>;
+
 	status = "okay";
 };
 
@@ -918,6 +920,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&local_i2c2_pins_default>;
 	clock-frequency = <10000>;
+
 	status = "okay";
 };
 
@@ -948,6 +951,7 @@
 //	bootph-all;
 	pinctrl-names = "default";
 	pinctrl-0 = <&emmc_pins_default>;
+
 //	ti,driver-strength-ohm = <50>;
 //	disable-wp;
 	status = "okay";
@@ -967,6 +971,7 @@
 	cd-gpios = <&main_gpio1 48 GPIO_ACTIVE_LOW>;
 	cd-debounce-delay-ms = <100>;
 	ti,fails-without-test-cd;
+
 	status = "okay";
 };
 
@@ -990,6 +995,7 @@
 	bootph-all;
 	pinctrl-names = "default";
 	pinctrl-0 = <&console_pins_default>;
+
 	status = "okay";
 };
 
@@ -1094,25 +1100,24 @@
 	// 			adi,input-mode = <0>;
 	// 		};
 	// 	};
-
 };
 
 &dphy0 {
-       status = "disabled";
+	status = "disabled";
 };
 
 &ti_csi2rx0 {
-      status = "disabled";
+	status = "disabled";
 };
 
 &main_mcan0 {
-      status = "disabled";
+	status = "disabled";
 };
 
 &mcu_mcan0 {
-      status = "disabled";
+	status = "disabled";
 };
 
 &mcu_mcan1 {
-      status = "disabled";
+	status = "disabled";
 };
