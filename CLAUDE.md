@@ -1,5 +1,16 @@
 # Notes for Claude
 
+## Commits
+
+This repository is not the mainline kernel, but it is mainline for
+beagleboard.org.
+
+- Commit only when asked, with Robert's `Signed-off-by` (`git commit -s`) and
+  one commit per board.
+- Patches for the mainline kernel are different: do not add a `Signed-off-by`
+  there, Robert reviews them and adds it. See
+  `Documentation/process/coding-assistants.rst` in the kernel.
+
 ## Boards maintained by Robert Nelson
 
 Robert is the maintainer of these boards in `src/arm64/ti/` and sends the
@@ -18,6 +29,8 @@ the file differ from the current mainline copy:
 make dt_fix_style DTBS=src/arm64/ti/<board>.dtb
 ```
 
+`tools/check-boards.sh` runs `dtbs_check` and `dt_check_style` on all of them.
+
 Ask before changing the style of any other board. Files synced from mainline
 should stay easy to compare with it.
 
@@ -26,6 +39,7 @@ should stay easy to compare with it.
 - `make dt_check_style` has to be clean in `relaxed` mode, `strict` is a hint.
 - Leave `pinctrl-single,pins = <` blocks indented by one extra tab. `strict`
   asks to align them after the `<`, but the TI files in mainline do not.
-- `*-pinmux.dtsi` files are local only and never go to mainline.
+- `*-pinmux.dtsi` files are local only and never go to mainline. Local additions
+  like `base_dtb` belong there, not in the `.dts`.
 - `Bindings/` and `tools/dt-check-style` are unmodified copies from linux-next,
   only change them with `tools/sync-linux-next.sh`.
