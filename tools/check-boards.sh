@@ -1,0 +1,74 @@
+#!/bin/bash
+# SPDX-License-Identifier: MIT
+#
+# Run dtbs_check and dt_check_style on the boards maintained by Robert Nelson
+#
+# Usage: tools/check-boards.sh [-f] [<board>...]
+#   no board   a summary of all boards
+#   <board>    all messages of these boards, part of the name is enough
+#   -f         first run dt_fix_style, this changes the .dts files
+
+boards="
+k3-am625-beagleplay
+k3-am6254-boneblack-wireless2
+k3-am62-pocketbeagle2
+k3-am67a-beagley-ai
+k3-j721e-beagleboneai64
+"
+
+cd "$(dirname "$(realpath "$0")")/.." || exit 1
+
+fix=
+if [ "$1" = "-f" ] ; then
+	fix=1
+	shift
+fi
+
+details=
+if [ $# -gt 0 ] ; then
+	details=1
+	selected=
+	for name in "$@" ; do
+		name="$(basename "${name}")"
+		match="$(printf '%s\n' ${boards} | grep -F -- "${name%.dt[sb]}")" || {
+			echo "Error: no board matches '${name}', use one of:" ${boards} >&2
+			exit 2
+		}
+		selected="${selected} ${match}"
+	done
+	boards="$(printf '%s\n' ${selected} | sort -u)"
+fi
+
+dtbs="$(printf 'src/arm64/ti/%s.dtb ' ${boards})"
+run () { make --no-print-directory "$@" DTBS="${dtbs}" 2>&1 ; }
+ret=0
+
+if [ -n "${fix}" ] ; then
+	run dt_fix_style || ret=1
+	echo
+fi
+
+[ -t 1 ] && echo "Checking, the first run after a sync takes a minute..."
+schema="$(run dtbs_check)" || { echo "${schema}" ; echo "Error: dtbs_check failed" ; exit 1 ; }
+relaxed="$(run dt_check_style DT_STYLE_MODE=relaxed)" || ret=1
+strict="$(run dt_check_style DT_STYLE_MODE=strict)" || ret=1
+
+if [ -n "${details}" ] ; then
+	echo "== dtbs_check"
+	echo "${schema}" | grep -v 'is up to date\.$'
+	echo
+	echo "== dt_check_style"
+	echo "${strict}"
+	echo
+fi
+
+count () { echo "$1" | grep -c "^src/arm64/ti/${board}\.$2:" ; }
+
+printf '%-32s %10s %14s %14s\n' "board" "dtbs_check" "style relaxed" "style strict"
+for board in ${boards} ; do
+	printf '%-32s %10s %14s %14s\n' "${board}" \
+		"$(count "${schema}" dtb)" "$(count "${relaxed}" dts)" "$(count "${strict}" dts)"
+done
+
+[ ${ret} = 0 ] || echo "Error: dt_fix_style or dt_check_style failed" >&2
+exit ${ret}
