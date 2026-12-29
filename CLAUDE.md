@@ -1,0 +1,31 @@
+# Notes for Claude
+
+## Boards maintained by Robert Nelson
+
+Robert is the maintainer of these boards in `src/arm64/ti/` and sends the
+changes to mainline:
+
+- `k3-j721e-beagleboneai64`
+- `k3-am67a-beagley-ai`
+- `k3-am62-pocketbeagle2`
+- `k3-am625-beagleplay`
+- `k3-am6254-boneblack-wireless2`
+
+Coding style can be fixed in these with `dt_fix_style`, also where that makes
+the file differ from the current mainline copy:
+
+```
+make dt_fix_style DTBS=src/arm64/ti/<board>.dtb
+```
+
+Ask before changing the style of any other board. Files synced from mainline
+should stay easy to compare with it.
+
+## Coding style
+
+- `make dt_check_style` has to be clean in `relaxed` mode, `strict` is a hint.
+- Leave `pinctrl-single,pins = <` blocks indented by one extra tab. `strict`
+  asks to align them after the `<`, but the TI files in mainline do not.
+- `*-pinmux.dtsi` files are local only and never go to mainline.
+- `Bindings/` and `tools/dt-check-style` are unmodified copies from linux-next,
+  only change them with `tools/sync-linux-next.sh`.
