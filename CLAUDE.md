@@ -11,6 +11,15 @@ beagleboard.org.
   there, Robert reviews them and adds it. See
   `Documentation/process/coding-assistants.rst` in the kernel.
 
+## Syncing with linux-next
+
+- Each branch follows one kernel release (`v7.5.x` is for v7.5). Do not merge
+  device trees from linux-next or mainline into it between the previous release
+  and `-rc1`, wait until `-rc1` is tagged. This includes single changes.
+- A difference from linux-next during that time is expected, not a missed sync.
+- See `merge.md` for the commands. Local additions that were moved to a
+  `*-pinmux.dtsi` must not be merged back into the `.dts` or SoC files.
+
 ## Boards maintained by Robert Nelson
 
 Robert is the maintainer of these boards in `src/arm64/ti/` and sends the
