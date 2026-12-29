@@ -49,12 +49,17 @@ board_start () {
 
 # pin <label> <ball> [name]
 #
-# label: prefix of the node labels, has to be unique, so a header pin with two
-#        balls needs the ball in it
+# label: prefix of the node labels, only letters, digits and "_", has to be unique,
+#        so a header pin with two balls needs the ball in it
 # name:  what the pin is called on the board, used for the overlays, default: label
 #        balls with the same name share a header pin, each node of one of them
 #        disables the others
 pin () {
+	if [[ ! "$1" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] ; then
+		echo "error: [$1] is not a valid device tree label" >&2
+		exit 1
+	fi
+
 	pin_labels+=("$1")
 	pin_balls+=("$2")
 	pin_names+=("${3:-$1}")
@@ -80,6 +85,12 @@ board_finish () {
 	for pin_index in "${!pin_labels[@]}" ; do
 		generate_pin ${pin_index}
 	done
+
+	repeated=$(grep -ohP '^\t\K\w+(?=: )' ${file}-main-pinmux.txt ${file}-mcu-pinmux.txt | sort | uniq -d)
+	if [ ! "x${repeated}" = "x" ] ; then
+		echo "error: repeated labels:" ${repeated} >&2
+		exit 1
+	fi
 
 	cat ${file}-pinmux.txt ${file}-main-pinmux.txt ${file}-mcu-pinmux.txt > ${file}-pinmux.dts
 	echo "};" >> ${file}-pinmux.dts

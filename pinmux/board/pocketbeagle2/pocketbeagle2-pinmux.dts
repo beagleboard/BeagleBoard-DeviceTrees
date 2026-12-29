@@ -62,7 +62,7 @@
 		>;
 	};
 
-	USB1.DRVVBUS_gpio: USB1.DRVVBUS-gpio-pins {
+	USB1_DRVVBUS_gpio: USB1-DRVVBUS-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0258, PIN_INPUT, 7) /* (F18) USB1_DRVVBUS.GPIO1_51 */
 		>;
@@ -321,25 +321,25 @@
 		>;
 	};
 
-	USB1.ID_audio: USB1.ID-audio-pins {
+	USB1_ID_audio: USB1-ID-audio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0094, PIN_INPUT, 3) /* (N20) GPMC0_BE1n.MCASP2_AXR12 */
 		>;
 	};
 
-	USB1.ID_pru0out: USB1.ID-pru0out-pins {
+	USB1_ID_pru0out: USB1-ID-pru0out-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0094, PIN_OUTPUT, 4) /* (N20) GPMC0_BE1n.PR0_PRU0_GPO13 */
 		>;
 	};
 
-	USB1.ID_pru0in: USB1.ID-pru0in-pins {
+	USB1_ID_pru0in: USB1-ID-pru0in-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0094, PIN_INPUT, 5) /* (N20) GPMC0_BE1n.PR0_PRU0_GPI13 */
 		>;
 	};
 
-	USB1.ID_gpio: USB1.ID-gpio-pins {
+	USB1_ID_gpio: USB1-ID-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0094, PIN_INPUT, 7) /* (N20) GPMC0_BE1n.GPIO0_36 */
 		>;
@@ -447,7 +447,7 @@
 		>;
 	};
 
-	P1_25_audio: P1-25-audio-pins {
+	P1_25_audio_mcasp2_afsr: P1-25-audio-mcasp2-afsr-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0188, PIN_INPUT, 2) /* (AB20) RGMII2_RD1.MCASP2_AFSR */
 		>;
@@ -465,7 +465,7 @@
 		>;
 	};
 
-	P1_25_audio: P1-25-audio-pins {
+	P1_25_audio_mcasp2_axr7: P1-25-audio-mcasp2-axr7-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0188, PIN_INPUT, 5) /* (AB20) RGMII2_RD1.MCASP2_AXR7 */
 		>;
@@ -489,7 +489,7 @@
 		>;
 	};
 
-	P1_26_K24_audio: P1-26-K24-audio-pins {
+	P1_26_K24_audio_mcasp1_axr5: P1-26-K24-audio-mcasp1-axr5-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00B4, PIN_INPUT, 4) /* (K24) GPMC0_CSn3.MCASP1_AXR5 */
 		>;
@@ -501,7 +501,7 @@
 		>;
 	};
 
-	P1_26_K24_audio: P1-26-K24-audio-pins {
+	P1_26_K24_audio_mcasp1_aclkr: P1-26-K24-audio-mcasp1-aclkr-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00B4, PIN_INPUT, 8) /* (K24) GPMC0_CSn3.MCASP1_ACLKR */
 		>;
@@ -537,7 +537,7 @@
 		>;
 	};
 
-	P1_28_K22_audio: P1-28-K22-audio-pins {
+	P1_28_K22_audio_mcasp1_axr4: P1-28-K22-audio-mcasp1-axr4-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00B0, PIN_INPUT, 2) /* (K22) GPMC0_CSn2.MCASP1_AXR4 */
 		>;
@@ -567,7 +567,7 @@
 		>;
 	};
 
-	P1_28_K22_audio: P1-28-K22-audio-pins {
+	P1_28_K22_audio_mcasp1_afsr: P1-28-K22-audio-mcasp1-afsr-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00B0, PIN_INPUT, 8) /* (K22) GPMC0_CSn2.MCASP1_AFSR */
 		>;
@@ -1550,7 +1550,7 @@
 		>;
 	};
 
-	P2_31_AA18_audio: P2-31-AA18-audio-pins {
+	P2_31_AA18_audio_mcasp2_aclkr: P2-31-AA18-audio-mcasp2-aclkr-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0170, PIN_INPUT, 2) /* (AA18) RGMII2_TD1.MCASP2_ACLKR */
 			AM62X_IOPAD(0x01B4, PIN_DISABLE, 7) /* (A13) SPI0_CS0.GPIO1_15 */
@@ -1571,7 +1571,7 @@
 		>;
 	};
 
-	P2_31_AA18_audio: P2-31-AA18-audio-pins {
+	P2_31_AA18_audio_mcasp2_axr8: P2-31-AA18-audio-mcasp2-axr8-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0170, PIN_INPUT, 5) /* (AA18) RGMII2_TD1.MCASP2_AXR8 */
 			AM62X_IOPAD(0x01B4, PIN_DISABLE, 7) /* (A13) SPI0_CS0.GPIO1_15 */

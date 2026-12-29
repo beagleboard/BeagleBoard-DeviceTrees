@@ -144,13 +144,13 @@
 		>;
 	};
 
-	P8_06_audio: P8-06-audio-pins {
+	P8_06_audio_mcasp9_axr0: P8-06-audio-mcasp9-axr0-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x8C, PIN_INPUT, 12) /* (AG25) PRG1_PRU1_GPO13.MCASP9_AXR0 */
 		>;
 	};
 
-	P8_06_audio: P8-06-audio-pins {
+	P8_06_audio_mcasp4_aclkr: P8-06-audio-mcasp4-aclkr-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x8C, PIN_INPUT, 13) /* (AG25) PRG1_PRU1_GPO13.MCASP4_ACLKR */
 		>;
@@ -258,13 +258,13 @@
 		>;
 	};
 
-	P8_09_audio: P8-09-audio-pins {
+	P8_09_audio_mcasp7_axr3: P8-09-audio-mcasp7-axr3-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x44, PIN_INPUT, 12) /* (AE24) PRG1_PRU0_GPO16.MCASP7_AXR3 */
 		>;
 	};
 
-	P8_09_audio: P8-09-audio-pins {
+	P8_09_audio_mcasp7_afsr: P8-09-audio-mcasp7-afsr-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x44, PIN_INPUT, 13) /* (AE24) PRG1_PRU0_GPO16.MCASP7_AFSR */
 		>;
@@ -300,13 +300,13 @@
 		>;
 	};
 
-	P8_10_audio: P8-10-audio-pins {
+	P8_10_audio_mcasp7_axr2: P8-10-audio-mcasp7-axr2-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x40, PIN_INPUT, 12) /* (AC24) PRG1_PRU0_GPO15.MCASP7_AXR2 */
 		>;
 	};
 
-	P8_10_audio: P8-10-audio-pins {
+	P8_10_audio_mcasp7_aclkr: P8-10-audio-mcasp7-aclkr-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x40, PIN_INPUT, 13) /* (AC24) PRG1_PRU0_GPO15.MCASP7_ACLKR */
 		>;
@@ -750,13 +750,13 @@
 		>;
 	};
 
-	P8_22_audio: P8-22-audio-pins {
+	P8_22_audio_mcasp6_axr2: P8-22-audio-mcasp6-axr2-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x14, PIN_INPUT, 12) /* (AH23) PRG1_PRU0_GPO4.MCASP6_AXR2 */
 		>;
 	};
 
-	P8_22_audio: P8-22-audio-pins {
+	P8_22_audio_mcasp6_aclkr: P8-22-audio-mcasp6-aclkr-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x14, PIN_INPUT, 13) /* (AH23) PRG1_PRU0_GPO4.MCASP6_ACLKR */
 		>;
@@ -870,13 +870,13 @@
 		>;
 	};
 
-	P8_25_audio: P8-25-audio-pins {
+	P8_25_audio_mcasp9_axr1: P8-25-audio-mcasp9-axr1-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x90, PIN_INPUT, 12) /* (AH26) PRG1_PRU1_GPO14.MCASP9_AXR1 */
 		>;
 	};
 
-	P8_25_audio: P8-25-audio-pins {
+	P8_25_audio_mcasp4_afsr: P8-25-audio-mcasp4-afsr-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x90, PIN_INPUT, 13) /* (AH26) PRG1_PRU1_GPO14.MCASP4_AFSR */
 		>;
@@ -1284,13 +1284,13 @@
 		>;
 	};
 
-	P8_33A_audio: P8-33A-audio-pins {
+	P8_33A_audio_mcasp8_axr2: P8-33A-audio-mcasp8-axr2-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x68, PIN_INPUT, 12) /* (AH24) PRG1_PRU1_GPO4.MCASP8_AXR2 */
 		>;
 	};
 
-	P8_33A_audio: P8-33A-audio-pins {
+	P8_33A_audio_mcasp8_aclkr: P8-33A-audio-mcasp8-aclkr-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x68, PIN_INPUT, 13) /* (AH24) PRG1_PRU1_GPO4.MCASP8_ACLKR */
 		>;
@@ -1344,13 +1344,13 @@
 		>;
 	};
 
-	P8_34_audio: P8-34-audio-pins {
+	P8_34_audio_mcasp6_axr3: P8-34-audio-mcasp6-axr3-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x1C, PIN_INPUT, 12) /* (AD22) PRG1_PRU0_GPO6.MCASP6_AXR3 */
 		>;
 	};
 
-	P8_34_audio: P8-34-audio-pins {
+	P8_34_audio_mcasp6_afsr: P8-34-audio-mcasp6-afsr-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x1C, PIN_INPUT, 13) /* (AD22) PRG1_PRU0_GPO6.MCASP6_AFSR */
 		>;
@@ -1398,13 +1398,13 @@
 		>;
 	};
 
-	P8_35A_audio: P8-35A-audio-pins {
+	P8_35A_audio_mcasp8_axr1: P8-35A-audio-mcasp8-axr1-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x64, PIN_INPUT, 12) /* (AD23) PRG1_PRU1_GPO3.MCASP8_AXR1 */
 		>;
 	};
 
-	P8_35A_audio: P8-35A-audio-pins {
+	P8_35A_audio_mcasp3_afsr: P8-35A-audio-mcasp3-afsr-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x64, PIN_INPUT, 13) /* (AD23) PRG1_PRU1_GPO3.MCASP3_AFSR */
 		>;
@@ -1782,13 +1782,13 @@
 		>;
 	};
 
-	P8_43_audio: P8-43-audio-pins {
+	P8_43_audio_mcasp1_aclkr: P8-43-audio-mcasp1-aclkr-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x108, PIN_INPUT, 12) /* (AD27) PRG0_PRU1_GPO2.MCASP1_ACLKR */
 		>;
 	};
 
-	P8_43_audio: P8-43-audio-pins {
+	P8_43_audio_mcasp1_axr10: P8-43-audio-mcasp1-axr10-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x108, PIN_INPUT, 13) /* (AD27) PRG0_PRU1_GPO2.MCASP1_AXR10 */
 		>;
@@ -1824,13 +1824,13 @@
 		>;
 	};
 
-	P8_44_audio: P8-44-audio-pins {
+	P8_44_audio_mcasp1_afsr: P8-44-audio-mcasp1-afsr-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x10C, PIN_INPUT, 12) /* (AC25) PRG0_PRU1_GPO3.MCASP1_AFSR */
 		>;
 	};
 
-	P8_44_audio: P8-44-audio-pins {
+	P8_44_audio_mcasp1_axr11: P8-44-audio-mcasp1-axr11-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x10C, PIN_INPUT, 13) /* (AC25) PRG0_PRU1_GPO3.MCASP1_AXR11 */
 		>;
