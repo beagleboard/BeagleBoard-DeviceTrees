@@ -529,6 +529,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&main_i2c6_pins_default>;
 	clock-frequency = <100000>;
+
 	status = "okay";
 };
 
@@ -647,6 +648,7 @@
 
 &tscadc0 {
 	status = "okay";
+
 	/* BBB Header: P9.39, P9.40, P9.37, P9.38, P9.33, P9.36, P9.35 */
 	adc {
 		ti,adc-channels = <0 1 2 3 4 5 6>;
@@ -655,6 +657,7 @@
 
 &tscadc1 {
 	status = "okay";
+
 	/* MCU mikroBUS Header J10.1 - MCU_ADC1_AIN0 */
 	adc {
 		ti,adc-channels = <0>;
@@ -664,6 +667,7 @@
 &mcu_cpsw {
 	pinctrl-names = "default";
 	pinctrl-0 = <&mcu_cpsw_pins_default>;
+
 	status = "okay";
 };
 
@@ -717,6 +721,7 @@
 
 	port@0 {
 		reg = <0>;
+
 		dp0_in: endpoint {
 			remote-endpoint = <&dpi0_out>;
 		};
@@ -724,6 +729,7 @@
 
 	port@4 {
 		reg = <4>;
+
 		dp0_out: endpoint {
 			remote-endpoint = <&dp_connector_in>;
 		};
