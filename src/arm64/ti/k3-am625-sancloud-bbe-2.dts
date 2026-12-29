@@ -12,6 +12,7 @@
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/input/input.h>
 #include "k3-am625.dtsi"
+#include "k3-am625-sancloud-bbe-2-pinmux.dtsi"
 
 / {
 	compatible = "sancloud,am625-sancloud", "ti,am625";
@@ -47,8 +48,6 @@
 
 	chosen {
 		stdout-path = "serial2:115200n8";
-		base_dtb = "k3-am625-sancloud.dts";
-		base_dtb_timestamp = __TIMESTAMP__;
 	};
 
 	memory@80000000 {

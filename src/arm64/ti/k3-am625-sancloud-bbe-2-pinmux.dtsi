@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * https://beagleplay.org/
+ *
+ * Copyright (C) 2022-2023 Texas Instruments Incorporated - https://www.ti.com/
+ * Copyright (C) 2022-2023 Robert Nelson, BeagleBoard.org Foundation
+ */
+
+/*
+ * Everything in this file is our staging ground, anything heading to mainline or rejected...
+ */
+
+/ {
+	chosen {
+		base_dtb = "k3-am625-sancloud-bbe-2.dts";
+		base_dtb_timestamp = __TIMESTAMP__;
+	};
+};
