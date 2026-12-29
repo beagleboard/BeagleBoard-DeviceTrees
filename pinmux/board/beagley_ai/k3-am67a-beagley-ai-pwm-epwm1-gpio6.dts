@@ -25,13 +25,14 @@
 &main_pmx0 {
 	hat_31_pwm: hat-31-pwm-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1BC, PIN_OUTPUT, 2) /* (D20) SPI0_CLK.EHRPWM1_A */
+			J722S_IOPAD(0x1bc, PIN_OUTPUT, 2) /* (D20) SPI0_CLK.EHRPWM1_A */
 		>;
 	};
 };
 
 &epwm1 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&hat_31_pwm>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };

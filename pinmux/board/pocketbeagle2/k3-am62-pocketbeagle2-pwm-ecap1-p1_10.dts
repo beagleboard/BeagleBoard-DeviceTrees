@@ -22,16 +22,17 @@
 };
 
 &main_pmx0 {
-	P1_10_B19_pwm_ecap: P1-10-B19-pwm-ecap-pins {
+	P1_10_B19_pwm_ecap: p1-10-b19-pwm-ecap-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0194, PIN_OUTPUT, 5) /* (B19) MCASP0_AXR3.ECAP1_IN_APWM_OUT */
-			AM62X_IOPAD(0x01F0, PIN_DISABLE, 7) /* (A18) EXT_REFCLK1.GPIO1_30 */
+			AM62X_IOPAD(0x01f0, PIN_DISABLE, 7) /* (A18) EXT_REFCLK1.GPIO1_30 */
 		>;
 	};
 };
 
 &ecap1 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&P1_10_B19_pwm_ecap>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };

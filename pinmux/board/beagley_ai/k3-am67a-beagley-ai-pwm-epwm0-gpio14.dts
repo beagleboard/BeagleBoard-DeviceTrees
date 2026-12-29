@@ -25,13 +25,14 @@
 &main_pmx0 {
 	hat_08_pwm: hat-08-pwm-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B0, PIN_OUTPUT, 6) /* (F24) MCASP0_ACLKR.EHRPWM0_B */
+			J722S_IOPAD(0x1b0, PIN_OUTPUT, 6) /* (F24) MCASP0_ACLKR.EHRPWM0_B */
 		>;
 	};
 };
 
 &epwm0 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&hat_08_pwm>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };

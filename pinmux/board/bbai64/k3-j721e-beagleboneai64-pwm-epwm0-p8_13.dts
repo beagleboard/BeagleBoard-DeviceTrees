@@ -22,7 +22,7 @@
 };
 
 &main_pmx0 {
-	P8_13_pwm: P8-13-pwm-pins {
+	P8_13_pwm: p8-13-pwm-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x168, PIN_OUTPUT, 6) /* (V27) RGMII5_TD1.EHRPWM0_B */
 		>;
@@ -30,7 +30,8 @@
 };
 
 &epwm0 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&P8_13_pwm>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };

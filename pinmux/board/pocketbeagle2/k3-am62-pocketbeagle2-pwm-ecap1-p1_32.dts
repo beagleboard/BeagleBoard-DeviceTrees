@@ -22,15 +22,16 @@
 };
 
 &main_pmx0 {
-	P1_32_pwm_ecap: P1-32-pwm-ecap-pins {
+	P1_32_pwm_ecap: p1-32-pwm-ecap-pins {
 		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01C8, PIN_OUTPUT, 1) /* (D14) UART0_RXD.ECAP1_IN_APWM_OUT */
+			AM62X_IOPAD(0x01c8, PIN_OUTPUT, 1) /* (D14) UART0_RXD.ECAP1_IN_APWM_OUT */
 		>;
 	};
 };
 
 &ecap1 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&P1_32_pwm_ecap>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };

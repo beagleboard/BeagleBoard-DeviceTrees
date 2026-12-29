@@ -22,15 +22,16 @@
 };
 
 &main_pmx0 {
-	P2_36_pwm: P2-36-pwm-pins {
+	P2_36_pwm: p2-36-pwm-pins {
 		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01B8, PIN_OUTPUT, 2) /* (C13) SPI0_CS1.EHRPWM0_B */
+			AM62X_IOPAD(0x01b8, PIN_OUTPUT, 2) /* (C13) SPI0_CS1.EHRPWM0_B */
 		>;
 	};
 };
 
 &epwm0 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&P2_36_pwm>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };

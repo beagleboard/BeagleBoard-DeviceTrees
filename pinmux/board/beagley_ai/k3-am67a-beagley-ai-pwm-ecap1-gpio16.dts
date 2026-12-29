@@ -31,7 +31,8 @@
 };
 
 &ecap1 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&hat_36_pwm_ecap>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };

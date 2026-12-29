@@ -25,13 +25,14 @@
 &main_pmx0 {
 	hat_12_pwm_ecap: hat-12-pwm-ecap-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A4, PIN_OUTPUT, 2) /* (D25) MCASP0_ACLKX.ECAP2_IN_APWM_OUT */
+			J722S_IOPAD(0x1a4, PIN_OUTPUT, 2) /* (D25) MCASP0_ACLKX.ECAP2_IN_APWM_OUT */
 		>;
 	};
 };
 
 &ecap2 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&hat_12_pwm_ecap>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };

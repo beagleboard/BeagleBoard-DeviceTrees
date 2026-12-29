@@ -22,16 +22,17 @@
 };
 
 &main_pmx0 {
-	P2_03_B18_pwm: P2-03-B18-pwm-pins {
+	P2_03_B18_pwm: p2-03-b18-pwm-pins {
 		pinctrl-single,pins = <
-			AM62X_IOPAD(0x019C, PIN_OUTPUT, 6) /* (B18) MCASP0_AXR1.EHRPWM1_A */
-			AM62X_IOPAD(0x015C, PIN_DISABLE, 7) /* (AB22) MDIO0_MDIO.GPIO0_85 */
+			AM62X_IOPAD(0x019c, PIN_OUTPUT, 6) /* (B18) MCASP0_AXR1.EHRPWM1_A */
+			AM62X_IOPAD(0x015c, PIN_DISABLE, 7) /* (AB22) MDIO0_MDIO.GPIO0_85 */
 		>;
 	};
 };
 
 &epwm1 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&P2_03_B18_pwm>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };

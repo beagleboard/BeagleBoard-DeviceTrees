@@ -22,7 +22,7 @@
 };
 
 &main_pmx0 {
-	P9_14_pwm: P9-14-pwm-pins {
+	P9_14_pwm: p9-14-pwm-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x178, PIN_OUTPUT, 6) /* (U27) RGMII5_RD3.EHRPWM2_A */
 		>;
@@ -30,7 +30,8 @@
 };
 
 &epwm2 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&P9_14_pwm>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };

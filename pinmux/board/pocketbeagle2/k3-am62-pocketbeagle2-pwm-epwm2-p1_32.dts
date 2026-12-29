@@ -22,15 +22,16 @@
 };
 
 &main_pmx0 {
-	P1_32_pwm: P1-32-pwm-pins {
+	P1_32_pwm: p1-32-pwm-pins {
 		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01C8, PIN_OUTPUT, 3) /* (D14) UART0_RXD.EHRPWM2_A */
+			AM62X_IOPAD(0x01c8, PIN_OUTPUT, 3) /* (D14) UART0_RXD.EHRPWM2_A */
 		>;
 	};
 };
 
 &epwm2 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&P1_32_pwm>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };

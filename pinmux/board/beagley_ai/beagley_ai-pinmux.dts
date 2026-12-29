@@ -8,121 +8,121 @@
 &main_pmx0 {
 	hat_07_uart6_rxd: hat-07-uart6-rxd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x09C, PIN_INPUT, 3) /* (W26) GPMC0_WAIT1.UART6_RXD */
+			J722S_IOPAD(0x09c, PIN_INPUT, 3) /* (W26) GPMC0_WAIT1.UART6_RXD */
 		>;
 	};
 
 	hat_07_gpio: hat-07-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x09C, PIN_INPUT, 7) /* (W26) GPMC0_WAIT1.GPIO0_38 */
+			J722S_IOPAD(0x09c, PIN_INPUT, 7) /* (W26) GPMC0_WAIT1.GPIO0_38 */
 		>;
 	};
 
 	hat_07_gpio_pu: hat-07-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x09C, PIN_INPUT_PULLUP, 7) /* (W26) GPMC0_WAIT1.GPIO0_38 */
+			J722S_IOPAD(0x09c, PIN_INPUT_PULLUP, 7) /* (W26) GPMC0_WAIT1.GPIO0_38 */
 		>;
 	};
 
 	hat_07_gpio_pd: hat-07-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x09C, PIN_INPUT_PULLDOWN, 7) /* (W26) GPMC0_WAIT1.GPIO0_38 */
+			J722S_IOPAD(0x09c, PIN_INPUT_PULLDOWN, 7) /* (W26) GPMC0_WAIT1.GPIO0_38 */
 		>;
 	};
 
 	hat_08_audio: hat-08-audio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B0, PIN_INPUT, 0) /* (F24) MCASP0_ACLKR */
+			J722S_IOPAD(0x1b0, PIN_INPUT, 0) /* (F24) MCASP0_ACLKR */
 		>;
 	};
 
 	hat_08_spi: hat-08-spi-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B0, PIN_INPUT, 1) /* (F24) MCASP0_ACLKR.SPI2_CLK */
+			J722S_IOPAD(0x1b0, PIN_INPUT, 1) /* (F24) MCASP0_ACLKR.SPI2_CLK */
 		>;
 	};
 
 	hat_08_uart1_txd: hat-08-uart1-txd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B0, PIN_OUTPUT, 2) /* (F24) MCASP0_ACLKR.UART1_TXD */
+			J722S_IOPAD(0x1b0, PIN_OUTPUT, 2) /* (F24) MCASP0_ACLKR.UART1_TXD */
 		>;
 	};
 
 	hat_08_pwm: hat-08-pwm-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B0, PIN_OUTPUT, 6) /* (F24) MCASP0_ACLKR.EHRPWM0_B */
+			J722S_IOPAD(0x1b0, PIN_OUTPUT, 6) /* (F24) MCASP0_ACLKR.EHRPWM0_B */
 		>;
 	};
 
 	hat_08_gpio: hat-08-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B0, PIN_INPUT, 7) /* (F24) MCASP0_ACLKR.GPIO1_14 */
+			J722S_IOPAD(0x1b0, PIN_INPUT, 7) /* (F24) MCASP0_ACLKR.GPIO1_14 */
 		>;
 	};
 
 	hat_08_gpio_pu: hat-08-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B0, PIN_INPUT_PULLUP, 7) /* (F24) MCASP0_ACLKR.GPIO1_14 */
+			J722S_IOPAD(0x1b0, PIN_INPUT_PULLUP, 7) /* (F24) MCASP0_ACLKR.GPIO1_14 */
 		>;
 	};
 
 	hat_08_gpio_pd: hat-08-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B0, PIN_INPUT_PULLDOWN, 7) /* (F24) MCASP0_ACLKR.GPIO1_14 */
+			J722S_IOPAD(0x1b0, PIN_INPUT_PULLDOWN, 7) /* (F24) MCASP0_ACLKR.GPIO1_14 */
 		>;
 	};
 
 	hat_08_eqep: hat-08-eqep-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B0, PIN_INPUT, 8) /* (F24) MCASP0_ACLKR.EQEP1_I */
+			J722S_IOPAD(0x1b0, PIN_INPUT, 8) /* (F24) MCASP0_ACLKR.EQEP1_I */
 		>;
 	};
 
 	hat_10_audio: hat-10-audio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1AC, PIN_INPUT, 0) /* (C27) MCASP0_AFSR */
+			J722S_IOPAD(0x1ac, PIN_INPUT, 0) /* (C27) MCASP0_AFSR */
 		>;
 	};
 
 	hat_10_spi: hat-10-spi-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1AC, PIN_INPUT, 1) /* (C27) MCASP0_AFSR.SPI2_CS0 */
+			J722S_IOPAD(0x1ac, PIN_INPUT, 1) /* (C27) MCASP0_AFSR.SPI2_CS0 */
 		>;
 	};
 
 	hat_10_uart1_rxd: hat-10-uart1-rxd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1AC, PIN_INPUT, 2) /* (C27) MCASP0_AFSR.UART1_RXD */
+			J722S_IOPAD(0x1ac, PIN_INPUT, 2) /* (C27) MCASP0_AFSR.UART1_RXD */
 		>;
 	};
 
 	hat_10_pwm: hat-10-pwm-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1AC, PIN_OUTPUT, 6) /* (C27) MCASP0_AFSR.EHRPWM0_A */
+			J722S_IOPAD(0x1ac, PIN_OUTPUT, 6) /* (C27) MCASP0_AFSR.EHRPWM0_A */
 		>;
 	};
 
 	hat_10_gpio: hat-10-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1AC, PIN_INPUT, 7) /* (C27) MCASP0_AFSR.GPIO1_13 */
+			J722S_IOPAD(0x1ac, PIN_INPUT, 7) /* (C27) MCASP0_AFSR.GPIO1_13 */
 		>;
 	};
 
 	hat_10_gpio_pu: hat-10-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1AC, PIN_INPUT_PULLUP, 7) /* (C27) MCASP0_AFSR.GPIO1_13 */
+			J722S_IOPAD(0x1ac, PIN_INPUT_PULLUP, 7) /* (C27) MCASP0_AFSR.GPIO1_13 */
 		>;
 	};
 
 	hat_10_gpio_pd: hat-10-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1AC, PIN_INPUT_PULLDOWN, 7) /* (C27) MCASP0_AFSR.GPIO1_13 */
+			J722S_IOPAD(0x1ac, PIN_INPUT_PULLDOWN, 7) /* (C27) MCASP0_AFSR.GPIO1_13 */
 		>;
 	};
 
 	hat_10_eqep: hat-10-eqep-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1AC, PIN_INPUT, 8) /* (C27) MCASP0_AFSR.EQEP1_S */
+			J722S_IOPAD(0x1ac, PIN_INPUT, 8) /* (C27) MCASP0_AFSR.EQEP1_S */
 		>;
 	};
 
@@ -176,43 +176,43 @@
 
 	hat_12_audio: hat-12-audio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A4, PIN_INPUT, 0) /* (D25) MCASP0_ACLKX */
+			J722S_IOPAD(0x1a4, PIN_INPUT, 0) /* (D25) MCASP0_ACLKX */
 		>;
 	};
 
 	hat_12_spi: hat-12-spi-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A4, PIN_INPUT, 1) /* (D25) MCASP0_ACLKX.SPI2_CS1 */
+			J722S_IOPAD(0x1a4, PIN_INPUT, 1) /* (D25) MCASP0_ACLKX.SPI2_CS1 */
 		>;
 	};
 
 	hat_12_pwm_ecap: hat-12-pwm-ecap-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A4, PIN_OUTPUT, 2) /* (D25) MCASP0_ACLKX.ECAP2_IN_APWM_OUT */
+			J722S_IOPAD(0x1a4, PIN_OUTPUT, 2) /* (D25) MCASP0_ACLKX.ECAP2_IN_APWM_OUT */
 		>;
 	};
 
 	hat_12_gpio: hat-12-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A4, PIN_INPUT, 7) /* (D25) MCASP0_ACLKX.GPIO1_11 */
+			J722S_IOPAD(0x1a4, PIN_INPUT, 7) /* (D25) MCASP0_ACLKX.GPIO1_11 */
 		>;
 	};
 
 	hat_12_gpio_pu: hat-12-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A4, PIN_INPUT_PULLUP, 7) /* (D25) MCASP0_ACLKX.GPIO1_11 */
+			J722S_IOPAD(0x1a4, PIN_INPUT_PULLUP, 7) /* (D25) MCASP0_ACLKX.GPIO1_11 */
 		>;
 	};
 
 	hat_12_gpio_pd: hat-12-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A4, PIN_INPUT_PULLDOWN, 7) /* (D25) MCASP0_ACLKX.GPIO1_11 */
+			J722S_IOPAD(0x1a4, PIN_INPUT_PULLDOWN, 7) /* (D25) MCASP0_ACLKX.GPIO1_11 */
 		>;
 	};
 
 	hat_12_eqep: hat-12-eqep-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A4, PIN_INPUT, 8) /* (D25) MCASP0_ACLKX.EQEP1_A */
+			J722S_IOPAD(0x1a4, PIN_INPUT, 8) /* (D25) MCASP0_ACLKX.EQEP1_A */
 		>;
 	};
 
@@ -242,199 +242,199 @@
 
 	hat_15_i2c: hat-15-i2c-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x0A8, PIN_INPUT_PULLUP, 1) /* (R27) GPMC0_CSn0.I2C4_SCL */
+			J722S_IOPAD(0x0a8, PIN_INPUT_PULLUP, 1) /* (R27) GPMC0_CSn0.I2C4_SCL */
 		>;
 	};
 
 	hat_15_audio: hat-15-audio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x0A8, PIN_INPUT, 3) /* (R27) GPMC0_CSn0.MCASP2_AXR14 */
+			J722S_IOPAD(0x0a8, PIN_INPUT, 3) /* (R27) GPMC0_CSn0.MCASP2_AXR14 */
 		>;
 	};
 
 	hat_15_gpio: hat-15-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x0A8, PIN_INPUT, 7) /* (R27) GPMC0_CSn0.GPIO0_41 */
+			J722S_IOPAD(0x0a8, PIN_INPUT, 7) /* (R27) GPMC0_CSn0.GPIO0_41 */
 		>;
 	};
 
 	hat_15_gpio_pu: hat-15-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x0A8, PIN_INPUT_PULLUP, 7) /* (R27) GPMC0_CSn0.GPIO0_41 */
+			J722S_IOPAD(0x0a8, PIN_INPUT_PULLUP, 7) /* (R27) GPMC0_CSn0.GPIO0_41 */
 		>;
 	};
 
 	hat_15_gpio_pd: hat-15-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x0A8, PIN_INPUT_PULLDOWN, 7) /* (R27) GPMC0_CSn0.GPIO0_41 */
+			J722S_IOPAD(0x0a8, PIN_INPUT_PULLDOWN, 7) /* (R27) GPMC0_CSn0.GPIO0_41 */
 		>;
 	};
 
 	hat_22_i2c: hat-22-i2c-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x0AC, PIN_INPUT_PULLUP, 1) /* (P21) GPMC0_CSn1.I2C4_SDA */
+			J722S_IOPAD(0x0ac, PIN_INPUT_PULLUP, 1) /* (P21) GPMC0_CSn1.I2C4_SDA */
 		>;
 	};
 
 	hat_22_audio: hat-22-audio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x0AC, PIN_INPUT, 3) /* (P21) GPMC0_CSn1.MCASP2_AXR15 */
+			J722S_IOPAD(0x0ac, PIN_INPUT, 3) /* (P21) GPMC0_CSn1.MCASP2_AXR15 */
 		>;
 	};
 
 	hat_22_gpio: hat-22-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x0AC, PIN_INPUT, 7) /* (P21) GPMC0_CSn1.GPIO0_42 */
+			J722S_IOPAD(0x0ac, PIN_INPUT, 7) /* (P21) GPMC0_CSn1.GPIO0_42 */
 		>;
 	};
 
 	hat_22_gpio_pu: hat-22-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x0AC, PIN_INPUT_PULLUP, 7) /* (P21) GPMC0_CSn1.GPIO0_42 */
+			J722S_IOPAD(0x0ac, PIN_INPUT_PULLUP, 7) /* (P21) GPMC0_CSn1.GPIO0_42 */
 		>;
 	};
 
 	hat_22_gpio_pd: hat-22-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x0AC, PIN_INPUT_PULLDOWN, 7) /* (P21) GPMC0_CSn1.GPIO0_42 */
+			J722S_IOPAD(0x0ac, PIN_INPUT_PULLDOWN, 7) /* (P21) GPMC0_CSn1.GPIO0_42 */
 		>;
 	};
 
 	hat_29_pwm: hat-29-pwm-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B4, PIN_OUTPUT, 2) /* (B20) SPI0_CS0.EHRPWM0_A */
+			J722S_IOPAD(0x1b4, PIN_OUTPUT, 2) /* (B20) SPI0_CS0.EHRPWM0_A */
 		>;
 	};
 
 	hat_29_gpio: hat-29-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B4, PIN_INPUT, 7) /* (B20) SPI0_CS0.GPIO1_15 */
+			J722S_IOPAD(0x1b4, PIN_INPUT, 7) /* (B20) SPI0_CS0.GPIO1_15 */
 		>;
 	};
 
 	hat_29_gpio_pu: hat-29-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B4, PIN_INPUT_PULLUP, 7) /* (B20) SPI0_CS0.GPIO1_15 */
+			J722S_IOPAD(0x1b4, PIN_INPUT_PULLUP, 7) /* (B20) SPI0_CS0.GPIO1_15 */
 		>;
 	};
 
 	hat_29_gpio_pd: hat-29-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B4, PIN_INPUT_PULLDOWN, 7) /* (B20) SPI0_CS0.GPIO1_15 */
+			J722S_IOPAD(0x1b4, PIN_INPUT_PULLDOWN, 7) /* (B20) SPI0_CS0.GPIO1_15 */
 		>;
 	};
 
 	hat_31_pwm: hat-31-pwm-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1BC, PIN_OUTPUT, 2) /* (D20) SPI0_CLK.EHRPWM1_A */
+			J722S_IOPAD(0x1bc, PIN_OUTPUT, 2) /* (D20) SPI0_CLK.EHRPWM1_A */
 		>;
 	};
 
 	hat_31_gpio: hat-31-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1BC, PIN_INPUT, 7) /* (D20) SPI0_CLK.GPIO1_17 */
+			J722S_IOPAD(0x1bc, PIN_INPUT, 7) /* (D20) SPI0_CLK.GPIO1_17 */
 		>;
 	};
 
 	hat_31_gpio_pu: hat-31-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1BC, PIN_INPUT_PULLUP, 7) /* (D20) SPI0_CLK.GPIO1_17 */
+			J722S_IOPAD(0x1bc, PIN_INPUT_PULLUP, 7) /* (D20) SPI0_CLK.GPIO1_17 */
 		>;
 	};
 
 	hat_31_gpio_pd: hat-31-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1BC, PIN_INPUT_PULLDOWN, 7) /* (D20) SPI0_CLK.GPIO1_17 */
+			J722S_IOPAD(0x1bc, PIN_INPUT_PULLDOWN, 7) /* (D20) SPI0_CLK.GPIO1_17 */
 		>;
 	};
 
 	hat_32_pwm: hat-32-pwm-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B8, PIN_OUTPUT, 2) /* (C20) SPI0_CS1.EHRPWM0_B */
+			J722S_IOPAD(0x1b8, PIN_OUTPUT, 2) /* (C20) SPI0_CS1.EHRPWM0_B */
 		>;
 	};
 
 	hat_32_pwm_ecap: hat-32-pwm-ecap-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B8, PIN_OUTPUT, 3) /* (C20) SPI0_CS1.ECAP0_IN_APWM_OUT */
+			J722S_IOPAD(0x1b8, PIN_OUTPUT, 3) /* (C20) SPI0_CS1.ECAP0_IN_APWM_OUT */
 		>;
 	};
 
 	hat_32_gpio: hat-32-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B8, PIN_INPUT, 7) /* (C20) SPI0_CS1.GPIO1_16 */
+			J722S_IOPAD(0x1b8, PIN_INPUT, 7) /* (C20) SPI0_CS1.GPIO1_16 */
 		>;
 	};
 
 	hat_32_gpio_pu: hat-32-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B8, PIN_INPUT_PULLUP, 7) /* (C20) SPI0_CS1.GPIO1_16 */
+			J722S_IOPAD(0x1b8, PIN_INPUT_PULLUP, 7) /* (C20) SPI0_CS1.GPIO1_16 */
 		>;
 	};
 
 	hat_32_gpio_pd: hat-32-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1B8, PIN_INPUT_PULLDOWN, 7) /* (C20) SPI0_CS1.GPIO1_16 */
+			J722S_IOPAD(0x1b8, PIN_INPUT_PULLDOWN, 7) /* (C20) SPI0_CS1.GPIO1_16 */
 		>;
 	};
 
 	hat_33_pwm: hat-33-pwm-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1C0, PIN_OUTPUT, 2) /* (E19) SPI0_D0.EHRPWM1_B */
+			J722S_IOPAD(0x1c0, PIN_OUTPUT, 2) /* (E19) SPI0_D0.EHRPWM1_B */
 		>;
 	};
 
 	hat_33_gpio: hat-33-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1C0, PIN_INPUT, 7) /* (E19) SPI0_D0.GPIO1_18 */
+			J722S_IOPAD(0x1c0, PIN_INPUT, 7) /* (E19) SPI0_D0.GPIO1_18 */
 		>;
 	};
 
 	hat_33_gpio_pu: hat-33-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1C0, PIN_INPUT_PULLUP, 7) /* (E19) SPI0_D0.GPIO1_18 */
+			J722S_IOPAD(0x1c0, PIN_INPUT_PULLUP, 7) /* (E19) SPI0_D0.GPIO1_18 */
 		>;
 	};
 
 	hat_33_gpio_pd: hat-33-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1C0, PIN_INPUT_PULLDOWN, 7) /* (E19) SPI0_D0.GPIO1_18 */
+			J722S_IOPAD(0x1c0, PIN_INPUT_PULLDOWN, 7) /* (E19) SPI0_D0.GPIO1_18 */
 		>;
 	};
 
 	hat_35_audio: hat-35-audio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A8, PIN_INPUT, 0) /* (C26) MCASP0_AFSX */
+			J722S_IOPAD(0x1a8, PIN_INPUT, 0) /* (C26) MCASP0_AFSX */
 		>;
 	};
 
 	hat_35_spi: hat-35-spi-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A8, PIN_INPUT, 1) /* (C26) MCASP0_AFSX.SPI2_CS3 */
+			J722S_IOPAD(0x1a8, PIN_INPUT, 1) /* (C26) MCASP0_AFSX.SPI2_CS3 */
 		>;
 	};
 
 	hat_35_gpio: hat-35-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A8, PIN_INPUT, 7) /* (C26) MCASP0_AFSX.GPIO1_12 */
+			J722S_IOPAD(0x1a8, PIN_INPUT, 7) /* (C26) MCASP0_AFSX.GPIO1_12 */
 		>;
 	};
 
 	hat_35_gpio_pu: hat-35-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A8, PIN_INPUT_PULLUP, 7) /* (C26) MCASP0_AFSX.GPIO1_12 */
+			J722S_IOPAD(0x1a8, PIN_INPUT_PULLUP, 7) /* (C26) MCASP0_AFSX.GPIO1_12 */
 		>;
 	};
 
 	hat_35_gpio_pd: hat-35-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A8, PIN_INPUT_PULLDOWN, 7) /* (C26) MCASP0_AFSX.GPIO1_12 */
+			J722S_IOPAD(0x1a8, PIN_INPUT_PULLDOWN, 7) /* (C26) MCASP0_AFSX.GPIO1_12 */
 		>;
 	};
 
 	hat_35_eqep: hat-35-eqep-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A8, PIN_INPUT, 8) /* (C26) MCASP0_AFSX.EQEP1_B */
+			J722S_IOPAD(0x1a8, PIN_INPUT, 8) /* (C26) MCASP0_AFSX.EQEP1_B */
 		>;
 	};
 
@@ -512,88 +512,87 @@
 
 	hat_38_audio: hat-38-audio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A0, PIN_INPUT, 0) /* (F23) MCASP0_AXR0 */
+			J722S_IOPAD(0x1a0, PIN_INPUT, 0) /* (F23) MCASP0_AXR0 */
 		>;
 	};
 
 	hat_38_pwm: hat-38-pwm-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A0, PIN_OUTPUT, 6) /* (F23) MCASP0_AXR0.EHRPWM1_B */
+			J722S_IOPAD(0x1a0, PIN_OUTPUT, 6) /* (F23) MCASP0_AXR0.EHRPWM1_B */
 		>;
 	};
 
 	hat_38_gpio: hat-38-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A0, PIN_INPUT, 7) /* (F23) MCASP0_AXR0.GPIO1_10 */
+			J722S_IOPAD(0x1a0, PIN_INPUT, 7) /* (F23) MCASP0_AXR0.GPIO1_10 */
 		>;
 	};
 
 	hat_38_gpio_pu: hat-38-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A0, PIN_INPUT_PULLUP, 7) /* (F23) MCASP0_AXR0.GPIO1_10 */
+			J722S_IOPAD(0x1a0, PIN_INPUT_PULLUP, 7) /* (F23) MCASP0_AXR0.GPIO1_10 */
 		>;
 	};
 
 	hat_38_gpio_pd: hat-38-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A0, PIN_INPUT_PULLDOWN, 7) /* (F23) MCASP0_AXR0.GPIO1_10 */
+			J722S_IOPAD(0x1a0, PIN_INPUT_PULLDOWN, 7) /* (F23) MCASP0_AXR0.GPIO1_10 */
 		>;
 	};
 
 	hat_38_eqep: hat-38-eqep-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x1A0, PIN_INPUT, 8) /* (F23) MCASP0_AXR0.EQEP0_I */
+			J722S_IOPAD(0x1a0, PIN_INPUT, 8) /* (F23) MCASP0_AXR0.EQEP0_I */
 		>;
 	};
 
 	hat_40_audio: hat-40-audio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x19C, PIN_INPUT, 0) /* (B25) MCASP0_AXR1 */
+			J722S_IOPAD(0x19c, PIN_INPUT, 0) /* (B25) MCASP0_AXR1 */
 		>;
 	};
 
 	hat_40_spi: hat-40-spi-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x19C, PIN_INPUT, 1) /* (B25) MCASP0_AXR1.SPI2_CS2 */
+			J722S_IOPAD(0x19c, PIN_INPUT, 1) /* (B25) MCASP0_AXR1.SPI2_CS2 */
 		>;
 	};
 
 	hat_40_pwm_ecap: hat-40-pwm-ecap-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x19C, PIN_OUTPUT, 2) /* (B25) MCASP0_AXR1.ECAP1_IN_APWM_OUT */
+			J722S_IOPAD(0x19c, PIN_OUTPUT, 2) /* (B25) MCASP0_AXR1.ECAP1_IN_APWM_OUT */
 		>;
 	};
 
 	hat_40_pwm: hat-40-pwm-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x19C, PIN_OUTPUT, 6) /* (B25) MCASP0_AXR1.EHRPWM1_A */
+			J722S_IOPAD(0x19c, PIN_OUTPUT, 6) /* (B25) MCASP0_AXR1.EHRPWM1_A */
 		>;
 	};
 
 	hat_40_gpio: hat-40-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x19C, PIN_INPUT, 7) /* (B25) MCASP0_AXR1.GPIO1_9 */
+			J722S_IOPAD(0x19c, PIN_INPUT, 7) /* (B25) MCASP0_AXR1.GPIO1_9 */
 		>;
 	};
 
 	hat_40_gpio_pu: hat-40-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x19C, PIN_INPUT_PULLUP, 7) /* (B25) MCASP0_AXR1.GPIO1_9 */
+			J722S_IOPAD(0x19c, PIN_INPUT_PULLUP, 7) /* (B25) MCASP0_AXR1.GPIO1_9 */
 		>;
 	};
 
 	hat_40_gpio_pd: hat-40-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x19C, PIN_INPUT_PULLDOWN, 7) /* (B25) MCASP0_AXR1.GPIO1_9 */
+			J722S_IOPAD(0x19c, PIN_INPUT_PULLDOWN, 7) /* (B25) MCASP0_AXR1.GPIO1_9 */
 		>;
 	};
 
 	hat_40_eqep: hat-40-eqep-pins {
 		pinctrl-single,pins = <
-			J722S_IOPAD(0x19C, PIN_INPUT, 8) /* (B25) MCASP0_AXR1.EQEP0_S */
+			J722S_IOPAD(0x19c, PIN_INPUT, 8) /* (B25) MCASP0_AXR1.EQEP0_S */
 		>;
 	};
-
 };
 
 &mcu_pmx0 {
@@ -647,19 +646,19 @@
 
 	hat_16_gpio: hat-16-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x01C, PIN_INPUT, 7) /* (B5) MCU_UART0_CTSn.MCU_GPIO0_7 */
+			J722S_MCU_IOPAD(0x01c, PIN_INPUT, 7) /* (B5) MCU_UART0_CTSn.MCU_GPIO0_7 */
 		>;
 	};
 
 	hat_16_gpio_pu: hat-16-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x01C, PIN_INPUT_PULLUP, 7) /* (B5) MCU_UART0_CTSn.MCU_GPIO0_7 */
+			J722S_MCU_IOPAD(0x01c, PIN_INPUT_PULLUP, 7) /* (B5) MCU_UART0_CTSn.MCU_GPIO0_7 */
 		>;
 	};
 
 	hat_16_gpio_pd: hat-16-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x01C, PIN_INPUT_PULLDOWN, 7) /* (B5) MCU_UART0_CTSn.MCU_GPIO0_7 */
+			J722S_MCU_IOPAD(0x01c, PIN_INPUT_PULLDOWN, 7) /* (B5) MCU_UART0_CTSn.MCU_GPIO0_7 */
 		>;
 	};
 
@@ -689,19 +688,19 @@
 
 	hat_19_gpio: hat-19-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x00C, PIN_INPUT, 7) /* (B12) MCU_SPI0_D0.MCU_GPIO0_3 */
+			J722S_MCU_IOPAD(0x00c, PIN_INPUT, 7) /* (B12) MCU_SPI0_D0.MCU_GPIO0_3 */
 		>;
 	};
 
 	hat_19_gpio_pu: hat-19-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x00C, PIN_INPUT_PULLUP, 7) /* (B12) MCU_SPI0_D0.MCU_GPIO0_3 */
+			J722S_MCU_IOPAD(0x00c, PIN_INPUT_PULLUP, 7) /* (B12) MCU_SPI0_D0.MCU_GPIO0_3 */
 		>;
 	};
 
 	hat_19_gpio_pd: hat-19-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x00C, PIN_INPUT_PULLDOWN, 7) /* (B12) MCU_SPI0_D0.MCU_GPIO0_3 */
+			J722S_MCU_IOPAD(0x00c, PIN_INPUT_PULLDOWN, 7) /* (B12) MCU_SPI0_D0.MCU_GPIO0_3 */
 		>;
 	};
 
@@ -809,28 +808,27 @@
 
 	hat_28_i2c: hat-28-i2c-pins {
 		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x04C, PIN_INPUT_PULLUP, 0) /* (B9) WKUP_I2C0_SCL */
+			J722S_MCU_IOPAD(0x04c, PIN_INPUT_PULLUP, 0) /* (B9) WKUP_I2C0_SCL */
 		>;
 	};
 
 	hat_28_gpio: hat-28-gpio-pins {
 		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x04C, PIN_INPUT, 7) /* (B9) WKUP_I2C0_SCL.MCU_GPIO0_19 */
+			J722S_MCU_IOPAD(0x04c, PIN_INPUT, 7) /* (B9) WKUP_I2C0_SCL.MCU_GPIO0_19 */
 		>;
 	};
 
 	hat_28_gpio_pu: hat-28-gpio-pu-pins {
 		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x04C, PIN_INPUT_PULLUP, 7) /* (B9) WKUP_I2C0_SCL.MCU_GPIO0_19 */
+			J722S_MCU_IOPAD(0x04c, PIN_INPUT_PULLUP, 7) /* (B9) WKUP_I2C0_SCL.MCU_GPIO0_19 */
 		>;
 	};
 
 	hat_28_gpio_pd: hat-28-gpio-pd-pins {
 		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x04C, PIN_INPUT_PULLDOWN, 7) /* (B9) WKUP_I2C0_SCL.MCU_GPIO0_19 */
+			J722S_MCU_IOPAD(0x04c, PIN_INPUT_PULLDOWN, 7) /* (B9) WKUP_I2C0_SCL.MCU_GPIO0_19 */
 		>;
 	};
-
 };
 
 &ecap0 {

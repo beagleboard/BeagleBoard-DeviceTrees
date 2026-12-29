@@ -22,15 +22,16 @@
 };
 
 &main_pmx0 {
-	P1_08_pwm: P1-08-pwm-pins {
+	P1_08_pwm: p1-08-pwm-pins {
 		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01B0, PIN_OUTPUT, 6) /* (A20) MCASP0_ACLKR.EHRPWM0_B */
+			AM62X_IOPAD(0x01b0, PIN_OUTPUT, 6) /* (A20) MCASP0_ACLKR.EHRPWM0_B */
 		>;
 	};
 };
 
 &epwm0 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&P1_08_pwm>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };

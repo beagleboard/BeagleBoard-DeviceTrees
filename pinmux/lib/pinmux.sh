@@ -52,12 +52,13 @@ lookup_ball () {
 	' "${json_file}"
 }
 
-# get_iopad_offset <controlRegisterOffset>, as used by the IOPAD macros
+# get_iopad_offset <controlRegisterOffset>, as used by the IOPAD macros, in lowercase
 get_iopad_offset () {
+	local offset="${1,,}"
 	if [ "x${json_dir}" = "xJ722S_TDA4VEN_TDA4AEN_AM67" ] ; then
-		echo "0x$(echo $1 | sed 's/^...//' || true)"
+		echo "0x${offset:3}"
 	else
-		echo "$1"
+		echo "${offset}"
 	fi
 }
 
@@ -385,7 +386,8 @@ find_pin () {
 
 		if [ "x${print_dts}" = "xenable" ] ; then
 			echo "${name_a}"
-			labela=$(echo ${label} | sed 's/_/-/g' || true)
+			#node names are lowercase with "-", only the label keeps the capitals
+			labela=$(echo ${label,,} | sed 's/_/-/g' || true)
 			cro_aa="$(get_iopad_offset ${cro_a})"
 			typeu=$(echo ${type} | sed 's/-/_/g' || true)
 			gpio_sch=$(echo ${sch} | awk '{print tolower($0)}' || true)
@@ -419,8 +421,9 @@ find_pin () {
 				echo "};" >> ${pwm_overlay_file}
 				echo "" >> ${pwm_overlay_file}
 				echo "&${pwm_node} {" >> ${pwm_overlay_file}
-				echo "	pinctrl-names = \"default\";" >> ${pwm_overlay_file}
 				echo "	pinctrl-0 = <&${label}_${typeu}>;" >> ${pwm_overlay_file}
+				echo "	pinctrl-names = \"default\";" >> ${pwm_overlay_file}
+				echo "" >> ${pwm_overlay_file}
 				echo "	status = \"okay\";" >> ${pwm_overlay_file}
 				echo "};" >> ${pwm_overlay_file}
 			fi

@@ -92,14 +92,14 @@ board_finish () {
 		exit 1
 	fi
 
+	#no blank line between the last node and the closing bracket
+	sed -i '${/^$/d}' ${file}-main-pinmux.txt ${file}-mcu-pinmux.txt
+
 	cat ${file}-pinmux.txt ${file}-main-pinmux.txt ${file}-mcu-pinmux.txt > ${file}-pinmux.dts
 	echo "};" >> ${file}-pinmux.dts
-	echo "" >> ${file}-pinmux.dts
 
-	separator=""
 	for node in ${pwm_nodes} ; do
-		printf "${separator}&${node} {\n\tstatus = \"okay\";\n};\n" >> ${file}-pinmux.dts
-		separator="\n"
+		printf "\n&${node} {\n\tstatus = \"okay\";\n};\n" >> ${file}-pinmux.dts
 	done
 
 	rm ${file}-pinmux.txt ${file}-main-pinmux.txt ${file}-mcu-pinmux.txt

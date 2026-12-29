@@ -22,15 +22,16 @@
 };
 
 &main_pmx0 {
-	P2_27_pwm: P2-27-pwm-pins {
+	P2_27_pwm: p2-27-pwm-pins {
 		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01C0, PIN_OUTPUT, 2) /* (B13) SPI0_D0.EHRPWM1_B */
+			AM62X_IOPAD(0x01c0, PIN_OUTPUT, 2) /* (B13) SPI0_D0.EHRPWM1_B */
 		>;
 	};
 };
 
 &epwm1 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&P2_27_pwm>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };

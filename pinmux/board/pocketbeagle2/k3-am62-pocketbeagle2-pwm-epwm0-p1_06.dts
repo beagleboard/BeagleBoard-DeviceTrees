@@ -22,16 +22,17 @@
 };
 
 &main_pmx0 {
-	P1_06_E19_pwm: P1-06-E19-pwm-pins {
+	P1_06_E19_pwm: p1-06-e19-pwm-pins {
 		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01AC, PIN_OUTPUT, 6) /* (E19) MCASP0_AFSR.EHRPWM0_A */
+			AM62X_IOPAD(0x01ac, PIN_OUTPUT, 6) /* (E19) MCASP0_AFSR.EHRPWM0_A */
 			AM62X_IOPAD(0x0140, PIN_DISABLE, 7) /* (AD18) RGMII1_TD3.GPIO0_78 */
 		>;
 	};
 };
 
 &epwm0 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&P1_06_E19_pwm>;
+	pinctrl-names = "default";
+
 	status = "okay";
 };
