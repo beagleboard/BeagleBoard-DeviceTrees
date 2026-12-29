@@ -1,22 +1,5 @@
 #!/bin/bash
 
-#cat ${json_file} | jq '.devicePins'
-#cat ${json_file} | jq '.useCases'
-#cat ${json_file} | jq '.packages .'$package_id' .packagePin[202] .devicePinID'
-
-echo_both () {
-#	echo "$msg"
-	echo "$msg" >> ${file}.dts
-}
-
-echo_label () {
-	msg="	/* ${pcbpin}                ${label_info} */" ; echo_both ; msg="" ; echo_both
-}
-
-echo_label_analog () {
-	msg="	/* ${pcbpin} (${ball})  ${label_info} */" ; echo_both ; msg="" ; echo_both
-}
-
 # Look up one ball of ${package_id} in ${json_file}, with a single jq call.
 #
 # The SysConfig data links everything by id:
@@ -116,11 +99,15 @@ get_pwm_address () {
 }
 
 echo_pwm_prefix () {
+	#keep the year of an existing overlay, so it only changes when the pins do
+	local year
+	year=$(sed -n 's/^ \* Copyright (C) \([0-9]*\) .*/\1/p' ${pwm_overlay_file} 2> /dev/null)
+
 	echo "// SPDX-License-Identifier: GPL-2.0-only OR MIT" > ${pwm_overlay_file}
 	echo "/*" >> ${pwm_overlay_file}
 	echo " * DT Overlay for ${sch} connections within the expansion header." >> ${pwm_overlay_file}
 	echo " *" >> ${pwm_overlay_file}
-	echo " * Copyright (C) $(date +%Y) OpenBeagle BeagleBoard.org Foundation" >> ${pwm_overlay_file}
+	echo " * Copyright (C) ${year:-$(date +%Y)} OpenBeagle BeagleBoard.org Foundation" >> ${pwm_overlay_file}
 	echo " */" >> ${pwm_overlay_file}
 	echo "" >> ${pwm_overlay_file}
 	echo "/dts-v1/;" >> ${pwm_overlay_file}
@@ -215,7 +202,6 @@ find_pin () {
 		unset type
 		core="main"
 		print_dts="enable"
-		unset export_dts
 		unset pwm_node
 
 		echo "Testing [${name_a}]"
@@ -244,14 +230,12 @@ find_pin () {
 		;;
 		EQEP0_*|EQEP1_*)
 			type="eqep"
-			export_dts="enable"
 		;;
 		EQEP2*)
 			unset print_dts
 		;;
 		GPIO*)
 			type="gpio"
-			export_dts="enable"
 			;;
 		MCASP*)
 			type="audio"
@@ -264,7 +248,6 @@ find_pin () {
 			iopad="${mcu_iopad}"
 			type="gpio"
 			core="mcu"
-			export_dts="enable"
 		;;
 		MCU_I2C*_S*|WKUP_I2C*_S*)
 			iopad="${mcu_iopad}"
@@ -273,16 +256,9 @@ find_pin () {
 			core="mcu"
 		;;
 		MCU_SPI*)
-			#iopad="${mcu_iopad}"
-			#type="spi"
-			#core="mcu"
 			unset print_dts
 		;;
 		MCU_TIMER*)
-			#iopad="${mcu_iopad}"
-			#PIN_a="PIN_OUTPUT"
-			#type="pwm-timer"
-			#core="mcu"
 			unset print_dts
 		;;
 		MCU_UART*_*TSn)
@@ -293,21 +269,17 @@ find_pin () {
 		;;
 		PR*_PRU0_GPI*)
 			type="pru0in"
-			export_dts="enable"
 		;;
 		PR*_PRU0_GPO*)
 			type="pru0out"
 			PIN_a="PIN_OUTPUT"
-			export_dts="enable"
 		;;
 		PR*_PRU1_GPI*)
 			type="pru1in"
-			export_dts="enable"
 		;;
 		PR*_PRU1_GPO*)
 			type="pru1out"
 			PIN_a="PIN_OUTPUT"
-			export_dts="enable"
 		;;
 		SPI0*)
 			unset print_dts
@@ -318,27 +290,20 @@ find_pin () {
 		UART*_TXD)
 			PIN_a="PIN_OUTPUT"
 			type=$(echo ${name_a} | awk '{print tolower($0)}' | sed 's/_/-/g' || true)
-			export_dts="enable"
 		;;
 		UART*_RXD)
 			type=$(echo ${name_a} | awk '{print tolower($0)}' | sed 's/_/-/g' || true)
-			export_dts="enable"
 		;;
 		UART*_*TSn)
 			unset print_dts
 		;;
 		WKUP_DMTIMER*|WKUP_TIMER_IO*)
-			#iopad="${mcu_iopad}"
-			#PIN_a="PIN_OUTPUT"
-			#type="pwm-timer"
-			#core="mcu"
 			unset print_dts
 		;;
 		WKUP_GPIO*)
 			iopad="${mcu_iopad}"
 			type="gpio"
 			core="mcu"
-			export_dts="enable"
 		;;
 		WKUP_UART*_TXD)
 			iopad="${mcu_iopad}"
@@ -353,6 +318,11 @@ find_pin () {
 			core="mcu"
 		;;
 		esac
+
+		#board_finish prints these, it is easy to miss one on a new board
+		if [ "x${print_dts}" = "xenable" ] && [ "x${type}" = "x" ] ; then
+			unknown_signals+=("${name_a}")
+		fi
 
 		#pads without a pinmux register (USB, DDR, ...) have the offset "NOT FOUND"
 		if [ "x${print_dts}" = "xenable" ] && [ ! "x${type}" = "x" ] && [[ ! "${cro_a}" =~ ^0x[0-9A-Fa-f]+$ ]] ; then
@@ -375,6 +345,7 @@ find_pin () {
 				pwm_overlay_file="${k3file}-pwm-${pwm_node}-${k3gpio}.dtso"
 				pwm_overlay_prefix="$(basename ${pwm_overlay_file} .dtso)"
 				echo_pwm_prefix
+				written_overlays+=("${pwm_overlay_file}")
 				#this is the file name of the overlay, so keep any "_" in it
 				echo "		${pwm_overlay_prefix}.kernel = __TIMESTAMP__;" >> ${pwm_overlay_file}
 				#other property names only have lowercase, digits and "-", the overlays
@@ -419,7 +390,7 @@ find_pin () {
 }
 
 if [ ! -f ${json_file} ] ; then
-	$(dirname "$0")/lib/get_json_pkg.sh ${json_dir} ${json_file}
+	./lib/get_json_pkg.sh ${json_dir} ${json_file}
 fi
 
 #stop here, before the board script overwrites anything in ./board/
@@ -427,4 +398,3 @@ if ! jq -e --arg pkg "${package_id}" '.packages[$pkg].packagePin | length > 0' "
 	echo "error: ${json_file} is missing, or has no package ${package_id}" >&2
 	exit 1
 fi
-#

@@ -17,7 +17,7 @@ pwm_nodes="ecap0 ecap1 ecap2 epwm0 epwm1"
 pwm_overlays="ecap0:23100000 ecap1:23110000 ecap2:23120000 epwm0:23000000 epwm1:23010000 epwm2:23020000"
 gpio_pulls="disable"
 
-source $(dirname "$0")/lib/board.sh
+source "$(dirname "$0")/lib/board.sh"
 
 board_start
 

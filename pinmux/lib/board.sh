@@ -20,7 +20,10 @@
 #                has to exist in the device tree of the board
 #   gpio_pulls   "enable" adds pull-up (_pu) and pull-down (_pd) nodes for each gpio
 
-source $(dirname "$0")/lib/pinmux.sh
+#the json file and ./board/ are next to the board script
+cd "$(dirname "$0")" || exit 1
+
+source ./lib/pinmux.sh
 
 file="./board/${board}/${board}"
 k3file="./board/${board}/${k3name}"
@@ -96,6 +99,25 @@ sort_nodes () {
 	}' "$1" | LC_ALL=C sort -s -t $'\003' -k1,1 | cut -d $'\003' -f2- | sed '$!G' | tr '\002' '\n'
 }
 
+# remove overlays from an earlier run, which are not generated anymore
+remove_old_overlays () {
+	for overlay in ${k3file}-pwm-*.dtso ; do
+		if [ -f "${overlay}" ] && [[ ! " ${written_overlays[*]} " == *" ${overlay} "* ]] ; then
+			echo "removed old overlay: ${overlay}"
+			rm "${overlay}"
+		fi
+	done
+}
+
+# list the signals without a rule in find_pin, as "<count> <kind of signal>"
+print_unknown_signals () {
+	if [ ${#unknown_signals[@]} -eq 0 ] ; then
+		return
+	fi
+	echo "no nodes for these ${#unknown_signals[@]} signals, there is no rule for them in lib/pinmux.sh:"
+	printf '%s\n' "${unknown_signals[@]}" | sed -E 's/^(((MCU|WKUP|PRG?)[0-9]*_)?(I3C|[A-Z]+)).*/\1/' | sort | uniq -c | sort -k1,1nr -k2
+}
+
 board_finish () {
 	for pin_index in "${!pin_labels[@]}" ; do
 		generate_pin ${pin_index}
@@ -123,4 +145,7 @@ board_finish () {
 	done
 
 	rm ${file}-pinmux.txt ${file}-main-pinmux.txt ${file}-mcu-pinmux.txt
+
+	remove_old_overlays
+	print_unknown_signals
 }
