@@ -168,14 +168,14 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 
-        cpsw3g_phy0: ethernet-phy@0 {
-            reg = <0>;
+		cpsw3g_phy0: ethernet-phy@0 {
+			reg = <0>;
 			interrupt-parent = <&main_gpio0>;
 			interrupts = <36 IRQ_TYPE_EDGE_FALLING>;
 			reset-assert-us = <10000>;
 			reset-deassert-us = <50000>;
 			reset-gpios = <&main_gpio0 40 GPIO_ACTIVE_LOW>;
-        };
+		};
 	};
 
 	transceiver1: can-phy0 {
@@ -230,7 +230,7 @@
 };
 
 /*
- * CPU configuration 
+ * CPU configuration
  * Disable core2 and core3 for dual core devices
  * Disable Real Time Interrupt for core2 and core3 also
  */
@@ -251,7 +251,7 @@
 };
 
 /*
- * 
+ *
  */
 
 &main_pmx0 {
@@ -293,9 +293,9 @@
 
 	gpio0_pins_default: gpio0-pins-default {
 		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0030, PIN_OUTPUT_PULLUP, 7) /* (G21) OSPI0_CSn1.GPIO0_12 */ /* NOR_PWR_EN */		
-			AM62X_IOPAD(0x0004, PIN_INPUT, 7) /* (G25) OSPI0_LBCLKO.GPIO0_1 */	/* BAR_IRQ */		
-			AM62X_IOPAD(0x0008, PIN_INPUT, 7) /* (J24) OSPI0_DQS.GPIO0_2 */	/* GYRO_IRQ */		
+			AM62X_IOPAD(0x0030, PIN_OUTPUT_PULLUP, 7) /* (G21) OSPI0_CSn1.GPIO0_12 */ /* NOR_PWR_EN */
+			AM62X_IOPAD(0x0004, PIN_INPUT, 7) /* (G25) OSPI0_LBCLKO.GPIO0_1 */	/* BAR_IRQ */
+			AM62X_IOPAD(0x0008, PIN_INPUT, 7) /* (J24) OSPI0_DQS.GPIO0_2 */	/* GYRO_IRQ */
 
 			AM62X_IOPAD(0x007c, PIN_OUTPUT_PULLDOWN, 7) /* (P25) GPMC0_CLK.GPIO0_31 */ /* SWITCH_CTRL */
 		>;
@@ -304,9 +304,9 @@
 	gpio1_pins_default: gpio1-pins-default {
 		pinctrl-single,pins = <
 			/*Needed for boot... debug required MNM*/
-			// AM62X_IOPAD(0x1a0, PIN_OUTPUT_PULLDOWN, 7)	/* (E18) MCASP0_AXR0.GPIO1_10*/  
-			AM62X_IOPAD(0x0180, PIN_OUTPUT_PULLDOWN, 7)	/* (AD23) RGMII2_RXC.GPIO1_2*/  
-			AM62X_IOPAD(0x01c4, PIN_OUTPUT_PULLDOWN, 7)	/* (B14) SPI0_D1.GPIO1_19*/  
+			// AM62X_IOPAD(0x1a0, PIN_OUTPUT_PULLDOWN, 7)	/* (E18) MCASP0_AXR0.GPIO1_10*/
+			AM62X_IOPAD(0x0180, PIN_OUTPUT_PULLDOWN, 7)	/* (AD23) RGMII2_RXC.GPIO1_2*/
+			AM62X_IOPAD(0x01c4, PIN_OUTPUT_PULLDOWN, 7)	/* (B14) SPI0_D1.GPIO1_19*/
 		>;
 	};
 
@@ -372,7 +372,7 @@
 			AM62X_IOPAD(0x0010, PIN_INPUT, 0) /* (G24) OSPI0_D1 */
 			AM62X_IOPAD(0x0014, PIN_INPUT, 0) /* (F25) OSPI0_D2 */
 			AM62X_IOPAD(0x0018, PIN_INPUT, 0) /* (F24) OSPI0_D3 */
-			
+
 			// AM62X_IOPAD(0x01c, PIN_INPUT, 0) /* (J23) OSPI0_D4 */
 			// AM62X_IOPAD(0x020, PIN_INPUT, 0) /* (J25) OSPI0_D5 */
 			// AM62X_IOPAD(0x024, PIN_INPUT, 0) /* (H25) OSPI0_D6 */
@@ -476,7 +476,7 @@
 			AM62X_IOPAD(0x001c, PIN_INPUT_PULLUP, 1) /* (J23) SPI1_CS0 */
 			AM62X_IOPAD(0x0020, PIN_INPUT_PULLUP, 1) /* (J25) SPI1_CLK */
 			AM62X_IOPAD(0x0024, PIN_INPUT_PULLUP, 1) /* (H25) SPI1_D0 */
-			AM62X_IOPAD(0x0028, PIN_INPUT_PULLUP, 1) /* (J22) SPI1_D1 */ 
+			AM62X_IOPAD(0x0028, PIN_INPUT_PULLUP, 1) /* (J22) SPI1_D1 */
 		>;
 	};
 
@@ -493,7 +493,7 @@
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0254, PIN_INPUT, 7) /* (C20) USB0_DRVVBUS.GPIO1_50 */
 		>;
-	};	
+	};
 };
 
 &mcu_pmx0 {
@@ -508,7 +508,7 @@
 			AM62X_MCU_IOPAD(0x004c, PIN_INPUT, 7) /* (B9) WKUP_I2C0_SCL.MCU_GPIO0_19 */
 			AM62X_MCU_IOPAD(0x0050, PIN_INPUT, 7) /* (A9) WKUP_I2C0_SDA.MCU_GPIO0_20 */
 			AM62X_MCU_IOPAD(0x004c, PIN_INPUT, 7) /* (A12) WKUP_CLKOUT0.MCU_GPIO0_23 */
-                        AM62X_MCU_IOPAD(0x0030, PIN_INPUT, 7) /* (A4) WKUP_UART0_RTSn.MCU_GPIO0_12 */
+			AM62X_MCU_IOPAD(0x0030, PIN_INPUT, 7) /* (A4) WKUP_UART0_RTSn.MCU_GPIO0_12 */
 		>;
 	};
 
@@ -660,23 +660,23 @@
 };
 
 &ospi0 {
-    compatible = "ti,am654-ospi", "cdns,qspi-nor";
-    pinctrl-0 = <&ospi0_pins_default>;
-    reg = <0x00 0x0fc40000 0x00 0x100>,
-          <0x05 0x00000000 0x01 0x2000000>;
-    interrupts = <GIC_SPI 139 IRQ_TYPE_LEVEL_HIGH>;
-    cdns,fifo-depth = <256>;
-    cdns,fifo-width = <4>;
-    cdns,trigger-address = <0x0>;
-    clocks = <&k3_clks 75 7>;
-    assigned-clocks = <&k3_clks 75 7>;
-    assigned-clock-parents = <&k3_clks 75 8>;
-    assigned-clock-rates = <166666666>;
-    power-domains = <&k3_pds 75 TI_SCI_PD_EXCLUSIVE>;
-    #address-cells = <1>;
-    #size-cells = <0>;
-    pinctrl-names = "default", "sleep";
-    status = "okay";
+	compatible = "ti,am654-ospi", "cdns,qspi-nor";
+	pinctrl-0 = <&ospi0_pins_default>;
+	reg = <0x00 0x0fc40000 0x00 0x100>,
+	      <0x05 0x00000000 0x01 0x2000000>;
+	interrupts = <GIC_SPI 139 IRQ_TYPE_LEVEL_HIGH>;
+	cdns,fifo-depth = <256>;
+	cdns,fifo-width = <4>;
+	cdns,trigger-address = <0x0>;
+	clocks = <&k3_clks 75 7>;
+	assigned-clocks = <&k3_clks 75 7>;
+	assigned-clock-parents = <&k3_clks 75 8>;
+	assigned-clock-rates = <166666666>;
+	power-domains = <&k3_pds 75 TI_SCI_PD_EXCLUSIVE>;
+	#address-cells = <1>;
+	#size-cells = <0>;
+	pinctrl-names = "default", "sleep";
+	status = "okay";
 	// spidev@0 {
 	// 	reg = <0>;
 	// 	compatible = "spidev";
@@ -688,7 +688,7 @@
 	// 	cdns,tslch-ns = <60>;
 	// 	cdns,read-delay = <4>;
 	// 	cdns,phy-mode;
-		
+
 	// 	// create symlink (using /etc/udev/rules.d/10-of-symlink.rules)
 	// 	// NOTE: again, consider using something more descriptive
 	// 	symlink = "spi/0.0";  // create /dev/spi/0.0 symlink
@@ -702,17 +702,17 @@
 	// };
 
 	flash@0 {
-        compatible = "jedec,spi-nor";
-        reg = <0x0>;
-        page-size =<255>;
-        spi-max-frequency = <25000000>;
-        spi-rx-bus-width = <1>;
-        spi-tx-bus-width = <1>;
-        spi-3wire;
-        cdns,tshsl-ns = <60>;
-        cdns,tsd2d-ns = <60>;
-        cdns,tchsh-ns = <60>;
-        cdns,tslch-ns = <60>;
+		compatible = "jedec,spi-nor";
+		reg = <0x0>;
+		page-size =<255>;
+		spi-max-frequency = <25000000>;
+		spi-rx-bus-width = <1>;
+		spi-tx-bus-width = <1>;
+		spi-3wire;
+		cdns,tshsl-ns = <60>;
+		cdns,tsd2d-ns = <60>;
+		cdns,tchsh-ns = <60>;
+		cdns,tslch-ns = <60>;
 
 	// 	// partitions {
 	// 	// 	compatible = "fixed-partitions";
@@ -744,7 +744,7 @@
 	// 	// 		reg = <0x6c0000 0x40000>;
 	// 	// 	};
 	// 	// };
-	};	
+	};
 };
 
 &main_gpio0 {
@@ -775,7 +775,7 @@
 
 &mcu_gpio0 {
 	pinctrl-names = "default";
-	pinctrl-0 = <&mcu_gpio0_pins_default>;	
+	pinctrl-0 = <&mcu_gpio0_pins_default>;
 	gpio-line-names = "", "", "", "",			/* 0-3 */
 		"", "", "", "",					/* 4-7 */
 		"", "", "", "",					/* 8-11 */
@@ -809,7 +809,7 @@
 		compatible = "st,lps22hb-press";
 		reg = <0x5c>;
 		interrupt-parent = <&main_gpio0>;
-		interrupts = <1 IRQ_TYPE_EDGE_RISING>;        
+		interrupts = <1 IRQ_TYPE_EDGE_RISING>;
 	};
 
 	lsm6d: lsm6dsm@6a {
@@ -1050,49 +1050,49 @@
 	// 		channel@7 {
 	// 			reg = <0>;
 	// 			adi,reference = <3>;
-	// 			adi,input-mode = <0>;					
+	// 			adi,input-mode = <0>;
 	// 		};
 
 	// 		channel@6 {
 	// 			reg = <1>;
 	// 			adi,reference = <3>;
-	// 			adi,input-mode = <0>;					
+	// 			adi,input-mode = <0>;
 	// 		};
 
 	// 		channel@5 {
 	// 			reg = <2>;
 	// 			adi,reference = <3>;
-	// 			adi,input-mode = <0>;					
+	// 			adi,input-mode = <0>;
 	// 		};
 
 	// 		channel@4 {
 	// 			reg = <3>;
 	// 			adi,reference = <3>;
-	// 			adi,input-mode = <0>;					
+	// 			adi,input-mode = <0>;
 	// 		};
 
 	// 		channel@3 {
 	// 			reg = <4>;
 	// 			adi,reference = <3>;
-	// 			adi,input-mode = <0>;					
+	// 			adi,input-mode = <0>;
 	// 		};
 
 	// 		channel@2 {
 	// 			reg = <5>;
 	// 			adi,reference = <3>;
-	// 			adi,input-mode = <0>;					
+	// 			adi,input-mode = <0>;
 	// 		};
 
 	// 		channel@1 {
 	// 			reg = <6>;
 	// 			adi,reference = <3>;
-	// 			adi,input-mode = <0>;					
+	// 			adi,input-mode = <0>;
 	// 		};
 
 	// 		channel@0 {
 	// 			reg = <7>;
 	// 			adi,reference = <3>;
-	// 			adi,input-mode = <0>;					
+	// 			adi,input-mode = <0>;
 	// 		};
 	// 	};
 
