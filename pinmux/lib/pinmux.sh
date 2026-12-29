@@ -52,6 +52,58 @@ lookup_ball () {
 	' "${json_file}"
 }
 
+# get_iopad_offset <controlRegisterOffset>, as used by the IOPAD macros
+get_iopad_offset () {
+	if [ "x${json_dir}" = "xJ722S_TDA4VEN_TDA4AEN_AM67" ] ; then
+		echo "0x$(echo $1 | sed 's/^...//' || true)"
+	else
+		echo "$1"
+	fi
+}
+
+# get_shared_pins <core> <ball>...
+#
+# Print a PIN_DISABLE entry in gpio mode for each ball which is on the same header
+# pin as the current one, so only one of them can drive the pin.
+#
+# A node can only have the pads of one pin controller, so a ball in the other
+# domain (main or mcu) is left out.
+get_shared_pins () {
+	local core="$1" ball data line id name cro signal mode rest shared_core shared_iopad
+	shift
+
+	for ball in "$@" ; do
+		data=$(lookup_ball) || return 1
+
+		IFS=$'\x1f' read -r id id id id name cro rest <<< "${data%%$'\n'*}"
+
+		shared_core=""
+		while IFS=$'\x1f' read -r id signal mode rest ; do
+			case "${signal}" in
+			GPIO*)
+				shared_core="main"
+				shared_iopad="${main_iopad}"
+				break
+			;;
+			MCU_GPIO*|WKUP_GPIO*)
+				shared_core="mcu"
+				shared_iopad="${mcu_iopad}"
+				break
+			;;
+			esac
+		done <<< "${data#*$'\n'}"
+
+		if [ "x${shared_core}" = "x" ] ; then
+			echo "error: ball [${ball}] shares a header pin, but has no gpio mode" >&2
+			return 1
+		fi
+
+		if [ "x${shared_core}" = "x${core}" ] ; then
+			echo "			${shared_iopad}($(get_iopad_offset ${cro}), PIN_DISABLE, ${mode}) /* (${ball}) ${name}.${signal} */"
+		fi
+	done
+}
+
 # Print the address of ${pwm_node} from the ${pwm_overlays} list of the board
 # script, or nothing when it is not in there.
 get_pwm_address () {
@@ -83,6 +135,16 @@ echo_pwm_prefix () {
 	echo "	overlays {" >> ${pwm_overlay_file}
 }
 
+# the other balls on this header pin, see get_shared_pins
+echo_shared_pins () {
+	if [ "x${core}" = "xmain" ] && [ ! "x${shared_main}" = "x" ] ; then
+		echo "${shared_main}"
+	fi
+	if [ "x${core}" = "xmcu" ] && [ ! "x${shared_mcu}" = "x" ] ; then
+		echo "${shared_mcu}"
+	fi
+}
+
 # echo_pinmux_node <suffix> <pin config>
 #
 # Write one pinctrl node for the current ball and mode of find_pin, the suffix is
@@ -96,6 +158,7 @@ echo_pinmux_node () {
 	echo "	${label}_${typeu}${1:+_$1}: ${labela}-${type}${1:+-$1}-pins {" >> ${file}-${core}-pinmux.txt
 	echo "		pinctrl-single,pins = <" >> ${file}-${core}-pinmux.txt
 	echo "			${iopad}(${cro_aa}, $2, ${mode_a}) /* (${found_ball_a}) ${signal} */" >> ${file}-${core}-pinmux.txt
+	echo_shared_pins >> ${file}-${core}-pinmux.txt
 	echo "		>;" >> ${file}-${core}-pinmux.txt
 	echo "	};" >> ${file}-${core}-pinmux.txt
 	echo "" >> ${file}-${core}-pinmux.txt
@@ -126,6 +189,12 @@ find_pin () {
 	fi
 	if [ ! "x${pupdStateAfterHHV_a}" = "x" ] ; then
 		echo "pupdStateAfterHHV_a=${pupdStateAfterHHV_a}" >> ${file}-pins.txt
+	fi
+
+	#set by the board script, empty when the ball is alone on the header pin
+	if ! shared_main=$(get_shared_pins main ${shared_balls}) || ! shared_mcu=$(get_shared_pins mcu ${shared_balls}) ; then
+		echo "error: ${label}: lookup of the shared balls [${shared_balls}] failed" >&2
+		exit 1
 	fi
 
 	#used in the comments, replaced by the mode 0 signal when there is one
@@ -313,11 +382,7 @@ find_pin () {
 		if [ "x${print_dts}" = "xenable" ] ; then
 			echo "${name_a}"
 			labela=$(echo ${label} | sed 's/_/-/g' || true)
-			if [ "x${json_dir}" = "xJ722S_TDA4VEN_TDA4AEN_AM67" ] ; then
-				cro_aa="0x$(echo ${cro_a} | sed 's/^...//' || true)"
-			else
-				cro_aa="${cro_a}"
-			fi
+			cro_aa="$(get_iopad_offset ${cro_a})"
 			typeu=$(echo ${type} | sed 's/-/_/g' || true)
 			gpio_sch=$(echo ${sch} | awk '{print tolower($0)}' || true)
 
@@ -344,6 +409,7 @@ find_pin () {
 				else
 					echo "			${iopad}(${cro_aa}, ${PIN_a}, ${mode_a}) /* (${found_ball_a}) ${interface}.${name_a} */" >> ${pwm_overlay_file}
 				fi
+				echo_shared_pins >> ${pwm_overlay_file}
 				echo "		>;" >> ${pwm_overlay_file}
 				echo "	};" >> ${pwm_overlay_file}
 				echo "};" >> ${pwm_overlay_file}

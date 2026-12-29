@@ -25,6 +25,7 @@
 	P1_10_A18_pwm_ecap: P1-10-A18-pwm-ecap-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01F0, PIN_OUTPUT, 8) /* (A18) EXT_REFCLK1.ECAP0_IN_APWM_OUT */
+			AM62X_IOPAD(0x0194, PIN_DISABLE, 7) /* (B19) MCASP0_AXR3.GPIO1_7 */
 		>;
 	};
 };

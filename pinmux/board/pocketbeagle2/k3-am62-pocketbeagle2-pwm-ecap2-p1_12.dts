@@ -25,6 +25,7 @@
 	P1_12_A19_pwm_ecap: P1-12-A19-pwm-ecap-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0198, PIN_OUTPUT, 5) /* (A19) MCASP0_AXR2.ECAP2_IN_APWM_OUT */
+			AM62X_IOPAD(0x013C, PIN_DISABLE, 7) /* (AE18) RGMII1_TD2.GPIO0_77 */
 		>;
 	};
 };

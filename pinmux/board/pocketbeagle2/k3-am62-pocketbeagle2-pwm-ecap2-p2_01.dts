@@ -25,6 +25,7 @@
 	P2_01_B20_pwm_ecap: P2-01-B20-pwm-ecap-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01A4, PIN_OUTPUT, 2) /* (B20) MCASP0_ACLKX.ECAP2_IN_APWM_OUT */
+			AM62X_IOPAD(0x0160, PIN_DISABLE, 7) /* (AD24) MDIO0_MDC.GPIO0_86 */
 		>;
 	};
 };

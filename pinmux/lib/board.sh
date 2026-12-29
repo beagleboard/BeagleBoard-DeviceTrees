@@ -52,14 +52,35 @@ board_start () {
 # label: prefix of the node labels, has to be unique, so a header pin with two
 #        balls needs the ball in it
 # name:  what the pin is called on the board, used for the overlays, default: label
+#        balls with the same name share a header pin, each node of one of them
+#        disables the others
 pin () {
-	label="$1"
-	ball="$2"
-	sch="${3:-$1}"
+	pin_labels+=("$1")
+	pin_balls+=("$2")
+	pin_names+=("${3:-$1}")
+}
+
+# generate one pin, called when all pins are known, to find the shared ones
+generate_pin () {
+	label="${pin_labels[$1]}"
+	ball="${pin_balls[$1]}"
+	sch="${pin_names[$1]}"
+
+	shared_balls=""
+	for other in "${!pin_labels[@]}" ; do
+		if [ ! "x${other}" = "x$1" ] && [ "x${pin_names[${other}]}" = "x${sch}" ] ; then
+			shared_balls="${shared_balls} ${pin_balls[${other}]}"
+		fi
+	done
+
 	find_pin
 }
 
 board_finish () {
+	for pin_index in "${!pin_labels[@]}" ; do
+		generate_pin ${pin_index}
+	done
+
 	cat ${file}-pinmux.txt ${file}-main-pinmux.txt ${file}-mcu-pinmux.txt > ${file}-pinmux.dts
 	echo "};" >> ${file}-pinmux.dts
 	echo "" >> ${file}-pinmux.dts
