@@ -31,6 +31,23 @@ board_start
 #Some header pins are shared with HDMI, these are marked "HDMI pin". They can only be used
 #with HDMI off. HDMI is on by default. EXP_SW_SEL13 switches them all at once.
 
+#Names of the switches, <side A>_<side B>_SELx for EXP_SW_SELx. Side A is low, side B is high.
+#A 16 bit LCD needs all LCD16_* on side A, a 24 bit LCD also needs LCD24_*.
+#SEL  Name               Side A                     Side B
+#1    GPIO_PRU1_SEL1     GPIO                       PRU1, RGMII2, McASP2
+#2    LCD16_WKUP_SEL2    LCD, PRU0, PRU1, UART6     WKUP_UART0
+#3    LCD24_PWM0_SEL3    LCD, PRU0, UART5           EHRPWM0, MCU_MCAN1_TX
+#4    GPIO_GND_SEL4      GPIO                       GND
+#5    I2C2_CAN0_SEL5     I2C2, PRU0, UART4          MCU_MCAN0
+#6    LCD16_PRU0_SEL6    LCD, PRU0, PRU1            PRU0, MCASP1_AXR3
+#7    SPI1_PRU0_SEL7     SPI1, UART6, MCU_MCAN1_RX  PRU0, McASP1
+#8    SPI0_I2C1_SEL8     SPI0, EHRPWM1              I2C1, UART6, SPI2
+#9    PRU_SPI1CS1_SEL9   PRU0, PRU1                 SPI1_CS1
+#10   PRU_AFSR_SEL10     PRU0, PRU1                 MCASP1_AFSR
+#11   SERIAL_PRU_SEL11   UART5, MCAN0 or I2C0       PRU0, PRU1
+#12   UART5_I2C0_SEL12   UART5, MCAN0               I2C0
+#13   HDMI_HEADER_SEL13  HDMI audio                 header
+
 #Switches, EXP_SW_SEL1 to 13 are P00 to P07 and P10 to P14 of the PCA9535. Unused channels
 #are not listed. The chips are:
 #TMUX1574RSVR:       4 channels, EN is grounded
