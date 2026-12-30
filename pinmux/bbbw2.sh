@@ -31,40 +31,46 @@ board_start
 #Some header pins are shared with HDMI, these are marked "HDMI pin". They can only be used
 #with HDMI off. HDMI is on by default. EXP_SW_SEL13 switches them all at once.
 
-#Switches (TMUX1574RSVR, EN is grounded), EXP_SW_SEL1 to 13 are P00 to P07 and P10 to P14 of
-#the PCA9535. "?" is not checked in the schematic yet.
+#Switches, EXP_SW_SEL1 to 13 are P00 to P07 and P10 to P14 of the PCA9535. Unused channels
+#are not listed. The chips are:
+#TMUX1574RSVR:       4 channels, EN is grounded
+#TMUX121NKGR:        2 channels
+#SN74LVC1G3157DSFR:  1 channel ("-"), side A is B1 and side B is B2
 #
 #One ball, to HDMI or to the header:
-#SEL  Channel  Ball  Side A            Side B
-#13   1        ?     ?                 ?
-#13   2        D20   HDMI_MCASP0_AFSX  P9_23
-#13   3        E18   HDMI_MCASP0_AXR0  P9_16
-#13   4        B18   HDMI_MCASP0_AXR1  P9_14
+#SEL  Chip           Channel  Ball  Side A              Side B
+#13   TMUX1574       1        B20   HDMI_MCASP0_ACLKX   P8_26 (through side A of SEL4)
+#13   TMUX1574       2        D20   HDMI_MCASP0_AFSX    P9_23
+#13   TMUX1574       3        E18   HDMI_MCASP0_AXR0    P9_16
+#13   TMUX1574       4        B18   HDMI_MCASP0_AXR1    P9_14
 #
-#One header pin, to one of its balls (the sides are not checked, only the balls):
-#SEL  Channel  Header  Balls
-#?    ?        P8_07   AD21, B8
-#?    ?        P8_09   AC20, C6
-#?    ?        P8_13   U25, A20
-#?    ?        P8_19   U24, E19
-#?    ?        P8_33   AA24, P25
-#?    ?        P8_37   V21, C5
-#?    ?        P8_38   W21, B4
-#?    ?        P9_12   D4, E24
-#?    ?        P9_15   E5, C13
-#?    ?        P9_17   A13, B17
-#?    ?        P9_18   B14, A17
-#?    ?        P9_19   K22, B3
-#?    ?        P9_20   K24, D6
-#?    ?        P9_21   B13, A19
-#?    ?        P9_22   A14, B19
-#?    ?        P9_24   E15, B16, P24
-#?    ?        P9_26   C15, A16
-#?    ?        P9_27   P22, H21
-#?    ?        P9_28   J23, L23
-#?    ?        P9_30   H25, L25
-#?    ?        P9_31   J25, M24
-#?    ?        P9_42   M25, H21 (also on P9_27)
+#One header pin, to one of its balls:
+#SEL  Chip           Channel  Header  Side A  Side B
+#1    TMUX121        1        P8_07   B8      AD21
+#1    TMUX121        2        P8_09   C6      AC20
+#2    TMUX121        1        P8_37   V21     C5      (C5 has a 3.3V pull-up)
+#2    TMUX121        2        P8_38   W21     B4
+#3    TMUX121        1        P8_13   U25     A20
+#3    TMUX121        2        P8_19   U24     E19
+#3    SN74LVC1G3157  -        P9_15   C13     E5      (E5 has a 3.3V pull-up for CAN)
+#4    TMUX121        1        P8_18   V25     GND
+#4    TMUX121        2        P8_26   B20     GND     (B20 comes from side B of SEL13)
+#5    TMUX121        1        P9_19   K22     B3
+#5    TMUX121        2        P9_20   K24     D6      (D6 has a 3.3V pull-up for CAN)
+#6    SN74LVC1G3157  -        P8_33   AA24    P25
+#7    TMUX1574       1        P9_28   J23     L23     (J23 has a 3.3V pull-up)
+#7    TMUX1574       3        P9_30   H25     L25
+#7    TMUX1574       4        P9_31   J25     M24
+#7    SN74LVC1G3157  -        P9_12   D4      E24
+#8    TMUX1574       1        P9_21   B13     A19     (A19 has a 3.3V pull-up)
+#8    TMUX1574       2        P9_22   A14     B19
+#8    TMUX1574       3        P9_17   A13     B17
+#8    TMUX1574       4        P9_18   B14     A17
+#9    SN74LVC1G3157  -        P9_42   M25     H21     (not together with SEL10 on B)
+#10   SN74LVC1G3157  -        P9_27   P22     H21     (not together with SEL9 on B)
+#11   SN74LVC1G3157  -        P9_24   E15/B16 P24     (SEL12 selects E15 or B16)
+#12   TMUX121        1        P9_24   E15     B16     (E15 has a 3.3V pull-up)
+#12   TMUX121        2        P9_26   C15     A16
 
 #P8_01: GND
 pin P8_03        Y18
@@ -106,11 +112,13 @@ pin P8_10        AE22
 pin P8_12        R21
 pin P8_14        T24
 pin P8_16        R25
+#P8_18 is only connected to V25 with SEL4 on side A, side B is GND.
 pin P8_18        V25
 pin P8_20        AD22
 pin P8_22        AD23
 #TODO: AD24 is also MDIO0_MDC for the Ethernet PHY in the board .dts, same as P8_25.
 pin P8_24        AD24
+#HDMI pin, see above: B20 is HDMI_MCASP0_ACLKX. Also needs SEL4 on side A, side B is GND.
 pin P8_26        B20
 pin P8_28        AC24
 pin P8_30        Y20
