@@ -96,6 +96,41 @@ board_start
 #main_i2c0   P9_24 (B16)  P9_26 (A16)  SEL11=A, SEL12=B    UART5 and MCAN0 on P9_24/26
 #main_i2c0 is shared with the HDMI bridge at 0x4c, use the other two first.
 
+#UART pairs, RX and TX as seen from the SoC, UART2 to 6 can be used at the same time. Each has
+#a group with both pins. LCD16 is used by any LCD, LCD24 only by a 24 bit one.
+#Bus         RX            TX            Switches          Shared with
+#main_uart1  P9_17 (B17)   P9_18 (A17)   SEL8=B            I2C1, SPI0
+#main_uart1  P8_19 (E19)   P8_13 (A20)   SEL3=B            EHRPWM0, LCD24
+#main_uart2  P8_15 (R24)   P8_16 (R25)   -                 LCD24
+#main_uart2  P8_45 (U22)   P8_46 (V24)   -                 LCD16
+#main_uart3  P8_11 (T25)   P8_12 (R21)   -                 LCD24
+#main_uart3  P8_43 (W25)   P8_44 (W24)   -                 LCD16
+#main_uart4  P9_11 (A23)   P9_13 (B23)   -
+#main_uart4  P9_19 (K22)   P9_20 (K24)   SEL5=A            I2C2
+#main_uart4  P8_17 (T22)   P8_14 (T24)   -                 LCD24
+#main_uart4  P8_41 (Y25)   P8_42 (Y24)   -                 LCD16
+#main_uart5  P9_26 (C15)   P9_24 (E15)   SEL11=A, SEL12=A  MCAN0
+#main_uart5  P9_42 (H21)   P9_12 (E24)   SEL7=B, SEL9=B    SPI1
+#main_uart5  P9_27 (H21)   P9_12 (E24)   SEL7=B, SEL10=B   SPI1
+#main_uart5  P8_13 (U25)   P8_19 (U24)   SEL3=A            LCD24
+#main_uart5  P8_39 (Y23)   P8_40 (AA25)  -                 LCD16
+#main_uart6  P9_22 (B19)   P9_21 (A19)   SEL8=B            SPI0
+#main_uart6  P9_28 (J23)   P9_31 (J25)   SEL7=A            SPI1
+#main_uart6  P8_37 (V21)   P8_38 (W21)   SEL2=A            LCD16
+#main_uart6  P8_18 (V25)   P9_25 (K25)   SEL4=A            - (see the RC table)
+#wkup_uart0  P8_38 (B4)    P8_37 (C5)    SEL2=B            LCD16
+#main_uart1 is reserved for the TIFS firmware. wkup_uart0 is used by the Device Manager firmware
+#on PocketBeagle 2, check this before using it.
+
+#RC receiver inputs, for example for ArduPilot. The PocketBeagle 2 cape uses PR0_ECAP0, the PRU
+#firmware has to decode the pulses there. Do not connect a receiver with a 5V signal.
+#Input       Pin           Mode  Switches  Notes
+#main_uart6  P8_18 (V25)   3     SEL4=A    CRSF/ELRS, SBUS needs an inverter, TX is on P9_25
+#PR0_ECAP0   P8_07 (AD21)  5     SEL1=B    PPM, SBUS
+#PR0_ECAP0   P8_28 (AC24)  8     -         PPM, SBUS, shared with LCD16 (VOUT0_PCLK)
+#PR0_ECAP0   P9_16 (E18)   1     SEL13=B   PPM, SBUS, HDMI pin
+#TODO: PR0_ECAP0 has no nodes, there is no rule for it in lib/pinmux.sh.
+
 #P8_01: GND
 pin P8_03        Y18
 pin P8_05        AA18
@@ -244,5 +279,26 @@ pin P9_42_H21    H21
 pin_group P9_17_P9_18_i2c1 P9_17_B17_i2c P9_18_A17_i2c
 pin_group P9_19_P9_20_i2c2 P9_19_K22_i2c P9_20_K24_i2c
 pin_group P9_24_P9_26_i2c0 P9_24_B16_i2c P9_26_A16_i2c
+
+pin_group P9_17_P9_18_uart1 P9_17_B17_uart1_rxd P9_18_A17_uart1_txd
+pin_group P8_13_P8_19_uart1 P8_13_A20_uart1_txd P8_19_E19_uart1_rxd
+pin_group P8_15_P8_16_uart2 P8_15_uart2_rxd P8_16_uart2_txd
+pin_group P8_45_P8_46_uart2 P8_45_uart2_rxd P8_46_uart2_txd
+pin_group P8_11_P8_12_uart3 P8_11_uart3_rxd P8_12_uart3_txd
+pin_group P8_43_P8_44_uart3 P8_43_uart3_rxd P8_44_uart3_txd
+pin_group P9_11_P9_13_uart4 P9_11_uart4_rxd P9_13_uart4_txd
+pin_group P9_19_P9_20_uart4 P9_19_K22_uart4_rxd P9_20_K24_uart4_txd
+pin_group P8_14_P8_17_uart4 P8_14_uart4_txd P8_17_uart4_rxd
+pin_group P8_41_P8_42_uart4 P8_41_uart4_rxd P8_42_uart4_txd
+pin_group P9_24_P9_26_uart5 P9_24_E15_uart5_txd P9_26_C15_uart5_rxd
+pin_group P9_12_P9_42_uart5 P9_12_E24_uart5_txd P9_42_H21_uart5_rxd
+pin_group P9_12_P9_27_uart5 P9_12_E24_uart5_txd P9_27_H21_uart5_rxd
+pin_group P8_13_P8_19_uart5 P8_13_U25_uart5_rxd P8_19_U24_uart5_txd
+pin_group P8_39_P8_40_uart5 P8_39_uart5_rxd P8_40_uart5_txd
+pin_group P9_21_P9_22_uart6 P9_21_A19_uart6_txd P9_22_B19_uart6_rxd
+pin_group P9_28_P9_31_uart6 P9_28_J23_uart6_rxd P9_31_J25_uart6_txd
+pin_group P8_37_P8_38_uart6 P8_37_V21_uart6_rxd P8_38_W21_uart6_txd
+pin_group P8_18_P9_25_uart6 P8_18_uart6_rxd P9_25_uart6_txd
+pin_group P8_37_P8_38_wkup_uart0 P8_37_C5_wkup_uart0_txd P8_38_B4_wkup_uart0_rxd
 
 board_finish
