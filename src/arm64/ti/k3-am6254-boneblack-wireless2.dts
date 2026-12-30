@@ -455,10 +455,6 @@
 		reg = <0x21>;
 		gpio-controller;
 		#gpio-cells = <2>;
-		gpio-line-names = "EXP_SW_SEL1", "EXP_SW_SEL2", "EXP_SW_SEL3",
-				  "EXP_SW_SEL4", "EXP_SW_SEL5", "EXP_SW_SEL6", "EXP_SW_SEL7",
-				  "EXP_SW_SEL8", "EXP_SW_SEL9", "EXP_SW_SEL10", "EXP_SW_SEL11",
-				  "EXP_SW_SEL12", "EXP_SW_SEL13";
 	};
 };
 

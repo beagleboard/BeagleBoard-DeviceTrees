@@ -126,6 +126,20 @@
 			  "", "", "";	/* 21-23 */
 };
 
+/* External switches, named <side A>_<side B>_SELx for EXP_SW_SELx, see pinmux/bbbw2.sh */
+&mcu_i2c0 {
+	/* pca9535 */
+	gpio@21 {
+		gpio-line-names = "GPIO_PRU1_SEL1", "LCD16_WKUP_SEL2",
+				  "LCD24_PWM0_SEL3", "GPIO_GND_SEL4",
+				  "I2C2_CAN0_SEL5", "LCD16_PRU0_SEL6",
+				  "SPI1_PRU0_SEL7", "SPI0_I2C1_SEL8",
+				  "PRU_SPI1CS1_SEL9", "PRU_AFSR_SEL10",
+				  "SERIAL_PRU_SEL11", "UART5_I2C0_SEL12",
+				  "HDMI_HEADER_SEL13";
+	};
+};
+
 /* WiFi: waiting for the cc33xx driver and binding in mainline */
 &sdhci2 {
 	/* CC3301 Wi-Fi over SDIO */
