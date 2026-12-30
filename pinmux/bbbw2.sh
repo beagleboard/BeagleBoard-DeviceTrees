@@ -39,6 +39,26 @@ pin P8_11        T25
 pin P8_13_U25    U25
 pin P8_13_A20    A20
 pin P8_15        R24
-#TODO: P8_17 and up, the even pins, P9
+pin P8_17        T22
+pin P8_19_U24    U24
+pin P8_19_E19    E19
+pin P8_21        AA19
+pin P8_23        AE21
+#TODO: AB22 is P8_25 in the schematic, but the board .dts uses it as MDIO0_MDIO for the
+#Ethernet PHY (mdio0_pins_default), fix this before P8_25 is used.
+pin P8_25        AB22
+pin P8_27        AC25
+pin P8_29        AB24
+pin P8_31        Y22
+pin P8_33_AA24   AA24
+pin P8_33_P25    P25
+pin P8_35        AB25
+pin P8_37_V21    V21
+pin P8_37_C5     C5
+pin P8_39        Y23
+pin P8_41        Y25
+pin P8_43        W25
+pin P8_45        U22
+#TODO: the even pins of P8, P9
 
 board_finish
