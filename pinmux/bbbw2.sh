@@ -22,14 +22,49 @@ source "$(dirname "$0")/lib/board.sh"
 
 board_start
 
-#Header pins with two balls have an external switch (EXP_SW_SEL*), so only one of
+#Header pins with two or three balls have an external switch (EXP_SW_SEL*), so only one of
 #them is connected. The balls have no shared name here, to not get PIN_DISABLE.
 #
 #TODO: UART1 is used by the TIFS firmware, disable this or move it to another port
 #like on PocketBeagle 2, before UART1_TXD on P8_13 (A20) can be used.
 
 #Some header pins are shared with HDMI, these are marked "HDMI pin". They can only be used
-#with HDMI off. HDMI is on by default.
+#with HDMI off. HDMI is on by default. EXP_SW_SEL13 switches them all at once.
+
+#Switches (TMUX1574RSVR, EN is grounded), EXP_SW_SEL1 to 13 are P00 to P07 and P10 to P14 of
+#the PCA9535. "?" is not checked in the schematic yet.
+#
+#One ball, to HDMI or to the header:
+#SEL  Channel  Ball  Side A            Side B
+#13   1        ?     ?                 ?
+#13   2        D20   HDMI_MCASP0_AFSX  P9_23
+#13   3        E18   HDMI_MCASP0_AXR0  P9_16
+#13   4        B18   HDMI_MCASP0_AXR1  P9_14
+#
+#One header pin, to one of its balls (the sides are not checked, only the balls):
+#SEL  Channel  Header  Balls
+#?    ?        P8_07   AD21, B8
+#?    ?        P8_09   AC20, C6
+#?    ?        P8_13   U25, A20
+#?    ?        P8_19   U24, E19
+#?    ?        P8_33   AA24, P25
+#?    ?        P8_37   V21, C5
+#?    ?        P8_38   W21, B4
+#?    ?        P9_12   D4, E24
+#?    ?        P9_15   E5, C13
+#?    ?        P9_17   A13, B17
+#?    ?        P9_18   B14, A17
+#?    ?        P9_19   K22, B3
+#?    ?        P9_20   K24, D6
+#?    ?        P9_21   B13, A19
+#?    ?        P9_22   A14, B19
+#?    ?        P9_24   E15, B16, P24
+#?    ?        P9_26   C15, A16
+#?    ?        P9_27   P22, H21
+#?    ?        P9_28   J23, L23
+#?    ?        P9_30   H25, L25
+#?    ?        P9_31   J25, M24
+#?    ?        P9_42   M25, H21 (also on P9_27)
 
 #P8_01: GND
 pin P8_03        Y18
@@ -106,10 +141,10 @@ pin P9_19_K22    K22
 pin P9_19_B3     B3
 pin P9_21_B13    B13
 pin P9_21_A19    A19
-#D20 goes through a TMUX1574 (EXP_SW_SEL13), to the header or to the HDMI bridge (IT6263
-#WS_SPDIF, as HDMI_MCASP0_AFSX): HDMI pin, see above.
+#HDMI pin, see above: D20 is HDMI_MCASP0_AFSX, WS_SPDIF of the HDMI bridge (IT6263).
 pin P9_23        D20
 pin P9_25        K25
+#H21 is also on P9_42, only use it on one of them at a time.
 pin P9_27_P22    P22
 pin P9_27_H21    H21
 pin P9_29        J22
@@ -121,14 +156,57 @@ pin P9_31_M24    M24
 #TODO: the I2C address is not verified yet, and the .dts has no node for it.
 #
 #Header  Input  Schematic  MSPM0
-#P9_33:  AIN4   ADC_CH4    PA20 (A6)
-#P9_35:  AIN6   ADC_CH6    PA15 (A9)
-#P9_37:  AIN2   ADC_CH2    PA24 (A3)
 #P9_39:  AIN0   ADC_CH0    PA26 (A1)
+#P9_40:  AIN1   ADC_CH1    PA25 (A2)
+#P9_37:  AIN2   ADC_CH2    PA24 (A3)
+#P9_38:  AIN3   ADC_CH3    PA22 (A4)
+#P9_33:  AIN4   ADC_CH4    PA20 (A6)
+#P9_36:  AIN5   ADC_CH5    PA16 (A8)
+#P9_35:  AIN6   ADC_CH6    PA15 (A9)
+#P9_32:  AIN7   ADC_CH7    PA18 (A7), also BSL_invoke of its bootloader
 
 pin P9_41        A18
 #P9_43: GND
 #P9_45: GND
-#TODO: the even pins of P9
+
+#P9_02: GND
+#P9_04: VDD_3V3
+#P9_06: VDD_5V
+#P9_08: SYS_5V
+#P9_10: PMIC_RSTOUT, nRSTOUT of the PMIC (TPS6521903RHBR)
+pin P9_12_D4     D4
+pin P9_12_E24    E24
+#HDMI pin, see above: B18 is HDMI_MCASP0_AXR1.
+pin P9_14        B18
+#HDMI pin, see above: E18 is HDMI_MCASP0_AXR0.
+pin P9_16        E18
+pin P9_18_B14    B14
+pin P9_18_A17    A17
+pin P9_20_K24    K24
+pin P9_20_D6     D6
+pin P9_22_A14    A14
+pin P9_22_B19    B19
+#B16 is the I2C0_SCL of the HDMI bridge (main_i2c0 in the .dts), any other mode of it breaks
+#HDMI.
+pin P9_24_E15    E15
+pin P9_24_B16    B16
+pin P9_24_P24    P24
+#A16 is the I2C0_SDA of the HDMI bridge, same as B16 on P9_24.
+pin P9_26_C15    C15
+pin P9_26_A16    A16
+pin P9_28_J23    J23
+pin P9_28_L23    L23
+pin P9_30_H25    H25
+pin P9_30_L25    L25
+#P9_32: AIN7, see the MSPM0L1105 table above (VDD_ADC on the BeagleBone Black)
+#P9_34: GND
+#P9_36: AIN5, see the MSPM0L1105 table above
+#P9_38: AIN3, see the MSPM0L1105 table above
+#P9_40: AIN1, see the MSPM0L1105 table above
+#H21 goes to P9_27 and P9_42, only use it on one of them at a time.
+pin P9_42_M25    M25
+pin P9_42_H21    H21
+#P9_44: GND
+#P9_46: GND
 
 board_finish
