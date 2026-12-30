@@ -14,10 +14,20 @@
 / {
 	aliases {
 		mmc2 = &sdhci2;
+		/* ttyS0 to ttyS5 are on the same pins as on the BeagleBone Black */
+		serial0 = &main_uart0;	/* J7 debug console */
+		serial1 = &main_uart5;	/* P9_24, P9_26 */
+		serial2 = &main_uart6;	/* P9_21, P9_22 */
+		serial3 = &main_uart3;
+		serial4 = &main_uart4;	/* P9_11, P9_13 */
+		serial5 = &wkup_uart0;	/* P8_37, P8_38 */
+		serial6 = &mcu_uart0;	/* CC3301 Bluetooth */
+		serial7 = &main_uart2;
 	};
 
 	chosen {
 		base_dtb = "k3-am6254-boneblack-wireless2.dts";
+		stdout-path = "serial0:115200n8";
 	};
 
 	sdio_pwrseq: sdio-pwrseq {
