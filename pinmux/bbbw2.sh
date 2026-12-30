@@ -59,6 +59,32 @@ pin P8_39        Y23
 pin P8_41        Y25
 pin P8_43        W25
 pin P8_45        U22
-#TODO: the even pins of P8, P9
+
+#P8_02: GND
+pin P8_04        AE23
+pin P8_06        AB20
+pin P8_08        AC21
+pin P8_10        AE22
+pin P8_12        R21
+pin P8_14        T24
+pin P8_16        R25
+pin P8_18        V25
+pin P8_20        AD22
+pin P8_22        AD23
+#TODO: AD24 is also MDIO0_MDC for the Ethernet PHY in the board .dts, same as P8_25.
+pin P8_24        AD24
+pin P8_26        B20
+pin P8_28        AC24
+pin P8_30        Y20
+pin P8_32        AA21
+pin P8_34        AA23
+pin P8_36        V20
+pin P8_38_W21    W21
+pin P8_38_B4     B4
+pin P8_40        AA25
+pin P8_42        Y24
+pin P8_44        W24
+pin P8_46        V24
+#TODO: P9
 
 board_finish
