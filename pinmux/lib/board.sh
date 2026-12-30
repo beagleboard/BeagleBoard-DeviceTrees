@@ -66,6 +66,49 @@ pin () {
 	pin_names+=("${3:-$1}")
 }
 
+# pin_group <label> <node label>...
+#
+# One more node with the pads of other generated nodes, for pins which are always used
+# together. The pads have to be in the same domain (main or mcu).
+pin_group () {
+	if [[ ! "$1" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] ; then
+		echo "error: [$1] is not a valid device tree label" >&2
+		exit 1
+	fi
+
+	pin_groups+=("$*")
+}
+
+# generate one group, called when the nodes of all pins are written
+generate_group () {
+	local group="$1" core member pads all_pads
+	shift
+
+	for core in main mcu ; do
+		if grep -q "^	$1: " ${file}-${core}-pinmux.txt ; then
+			break
+		fi
+	done
+
+	for member in "$@" ; do
+		pads=$(sed -n "/^	${member}: /,/^	};/{/IOPAD(/p}" ${file}-${core}-pinmux.txt)
+		if [ "x${pads}" = "x" ] ; then
+			echo "error: ${group}: no node ${member} in the ${core} domain" >&2
+			exit 1
+		fi
+		all_pads+="${pads}"$'\n'
+	done
+
+	{
+		echo "	${group}: $(echo ${group,,} | sed 's/_/-/g')-pins {"
+		echo "		pinctrl-single,pins = <"
+		echo -n "${all_pads}"
+		echo "		>;"
+		echo "	};"
+		echo ""
+	} >> ${file}-${core}-pinmux.txt
+}
+
 # generate one pin, called when all pins are known, to find the shared ones
 generate_pin () {
 	label="${pin_labels[$1]}"
@@ -121,6 +164,9 @@ print_unknown_signals () {
 board_finish () {
 	for pin_index in "${!pin_labels[@]}" ; do
 		generate_pin ${pin_index}
+	done
+	for group in "${pin_groups[@]}" ; do
+		generate_group ${group}
 	done
 
 	repeated=$(grep -ohP '^\t\K\w+(?=: )' ${file}-main-pinmux.txt ${file}-mcu-pinmux.txt | sort | uniq -d)

@@ -2190,6 +2190,13 @@
 		>;
 	};
 
+	P9_17_P9_18_i2c1: p9-17-p9-18-i2c1-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01e8, PIN_INPUT_PULLUP, 0) /* (B17) I2C1_SCL */
+			AM62X_IOPAD(0x01ec, PIN_INPUT_PULLUP, 0) /* (A17) I2C1_SDA */
+		>;
+	};
+
 	P9_18_A17_gpio_pd: p9-18-a17-gpio-pd-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01ec, PIN_INPUT_PULLDOWN, 7) /* (A17) I2C1_SDA.GPIO1_29 */
@@ -2301,6 +2308,13 @@
 	P9_19_K22_uart4_rxd: p9-19-k22-uart4-rxd-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00b0, PIN_INPUT, 3) /* (K22) GPMC0_CSn2.UART4_RXD */
+		>;
+	};
+
+	P9_19_P9_20_i2c2: p9-19-p9-20-i2c2-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x00b0, PIN_INPUT_PULLUP, 1) /* (K22) GPMC0_CSn2.I2C2_SCL */
+			AM62X_IOPAD(0x00b4, PIN_INPUT_PULLUP, 1) /* (K24) GPMC0_CSn3.I2C2_SDA */
 		>;
 	};
 
@@ -2589,6 +2603,13 @@
 	P9_24_E15_uart5_txd: p9-24-e15-uart5-txd-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01dc, PIN_OUTPUT, 1) /* (E15) MCAN0_RX.UART5_TXD */
+		>;
+	};
+
+	P9_24_P9_26_i2c0: p9-24-p9-26-i2c0-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01e0, PIN_INPUT_PULLUP, 0) /* (B16) I2C0_SCL */
+			AM62X_IOPAD(0x01e4, PIN_INPUT_PULLUP, 0) /* (A16) I2C0_SDA */
 		>;
 	};
 

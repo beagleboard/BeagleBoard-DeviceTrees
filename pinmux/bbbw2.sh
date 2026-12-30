@@ -89,6 +89,13 @@ board_start
 #12   TMUX121        1        P9_24   E15     B16     (E15 has a 3.3V pull-up)
 #12   TMUX121        2        P9_26   C15     A16
 
+#I2C pairs, all three can be used at the same time. Each has a group with both pins.
+#Bus         SCL          SDA          Switches            Not usable then
+#main_i2c2   P9_19 (K22)  P9_20 (K24)  SEL5=A              MCU_MCAN0
+#main_i2c1   P9_17 (B17)  P9_18 (A17)  SEL8=B              SPI0, EHRPWM1 on P9_21/22
+#main_i2c0   P9_24 (B16)  P9_26 (A16)  SEL11=A, SEL12=B    UART5 and MCAN0 on P9_24/26
+#main_i2c0 is shared with the HDMI bridge at 0x4c, use the other two first.
+
 #P8_01: GND
 pin P8_03        Y18
 pin P8_05        AA18
@@ -233,5 +240,9 @@ pin P9_42_M25    M25
 pin P9_42_H21    H21
 #P9_44: GND
 #P9_46: GND
+
+pin_group P9_17_P9_18_i2c1 P9_17_B17_i2c P9_18_A17_i2c
+pin_group P9_19_P9_20_i2c2 P9_19_K22_i2c P9_20_K24_i2c
+pin_group P9_24_P9_26_i2c0 P9_24_B16_i2c P9_26_A16_i2c
 
 board_finish
