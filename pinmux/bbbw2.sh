@@ -28,6 +28,9 @@ board_start
 #TODO: UART1 is used by the TIFS firmware, disable this or move it to another port
 #like on PocketBeagle 2, before UART1_TXD on P8_13 (A20) can be used.
 
+#Some header pins are shared with HDMI, these are marked "HDMI pin". They can only be used
+#with HDMI off. HDMI is on by default.
+
 #P8_01: GND
 pin P8_03        Y18
 pin P8_05        AA18
@@ -85,6 +88,47 @@ pin P8_40        AA25
 pin P8_42        Y24
 pin P8_44        W24
 pin P8_46        V24
-#TODO: P9
+
+#P9_01: GND
+#P9_03: VDD_3V3
+#P9_05: VDD_5V
+#P9_07: SYS_5V
+#P9_09: PWR_BTN, EN/PB/VSENSE of the PMIC (TPS6521903RHBR)
+#A23 and B23 are 1.8V (VDDSHV6, shared with the WiFi), a PCA9306 shifts both to 3.3V on
+#the header.
+pin P9_11        A23
+pin P9_13        B23
+pin P9_15_E5     E5
+pin P9_15_C13    C13
+pin P9_17_A13    A13
+pin P9_17_B17    B17
+pin P9_19_K22    K22
+pin P9_19_B3     B3
+pin P9_21_B13    B13
+pin P9_21_A19    A19
+#D20 goes through a TMUX1574 (EXP_SW_SEL13), to the header or to the HDMI bridge (IT6263
+#WS_SPDIF, as HDMI_MCASP0_AFSX): HDMI pin, see above.
+pin P9_23        D20
+pin P9_25        K25
+pin P9_27_P22    P22
+pin P9_27_H21    H21
+pin P9_29        J22
+pin P9_31_J25    J25
+pin P9_31_M24    M24
+
+#The analog pins go to an MSPM0L1105, its Zephyr firmware emulates an I2C ADC for Linux. It
+#is on mcu_i2c0 (D10 SDA, A8 SCL), like the PCA9535 of the EXP_SW_SEL* switches.
+#TODO: the I2C address is not verified yet, and the .dts has no node for it.
+#
+#Header  Input  Schematic  MSPM0
+#P9_33:  AIN4   ADC_CH4    PA20 (A6)
+#P9_35:  AIN6   ADC_CH6    PA15 (A9)
+#P9_37:  AIN2   ADC_CH2    PA24 (A3)
+#P9_39:  AIN0   ADC_CH0    PA26 (A1)
+
+pin P9_41        A18
+#P9_43: GND
+#P9_45: GND
+#TODO: the even pins of P9
 
 board_finish
