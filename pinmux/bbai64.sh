@@ -47,6 +47,22 @@ board_start
 #main_uart4 on P9_37 and P9_38, and main_uart2 on P9_40 and P8_40 have no groups. P9_37, P9_38
 #and P9_40 are analog pins, their ADC balls are in the wkup domain and can not be disabled.
 
+#CAN pairs, all buses can be used at the same time. Each has a group with both pins, and needs a CAN
+#transceiver.
+#Bus          RX             TX             Notes
+#main_mcan0   P9_19A (W5)    P9_20A (W6)    shared with I2C2, this is on by default in the .dts
+#main_mcan2   P9_42A (AC2)   P9_27B (AB1)   shared with UART3 on P9_27
+#main_mcan3   P9_25A (AC4)   P9_41 (AD5)
+#main_mcan4   P8_38A (AJ20)  P8_36 (AE20)   shared with UART5 on P8_38
+#main_mcan4   P9_24B (AJ24)  P9_26B (AF24)  shared with UART2 and I2C4, I2C4 is on by default
+#main_mcan5   P8_07 (AD24)   P8_08 (AG24)   TX is also on P9_42B (AJ21)
+#main_mcan6   P8_09 (AE24)   P8_10 (AC24)   also RX on P8_32A (AG21) and TX on P8_03 (AH21)
+#main_mcan7   P8_06 (AG25)   P8_05 (AH25)   TX is also on P9_17A (AC21)
+#main_mcan8   P8_23 (AB23)   P8_21 (AF21)   TX is also on P8_25 (AH26)
+#main_mcan10  P9_29B (AB25)  P9_31B (AB26)  shared with UART6 on P9_31
+#main_mcan11  P8_27 (AA28)   P8_40 (AA24)   shared with UART2 on P8_40
+#main_mcan9 has no group, TX is only on the analog pin P9_33. main_mcan12 only has TX (P9_40).
+
 pin P8_03  AH21
 pin P8_04  AC29
 pin P8_05  AH25
@@ -174,5 +190,17 @@ pin_group P8_37_P8_38_uart5 P8_37A_uart5_txd P8_38B_uart5_rxd
 pin_group P9_14_P9_16_uart6 P9_14_uart6_rxd P9_16_uart6_txd
 pin_group P8_26_P9_31_uart6 P8_26_uart6_rxd P9_31B_uart6_txd
 pin_group P8_28_P8_29_uart8 P8_28_uart8_rxd P8_29_uart8_txd
+
+pin_group P9_19_P9_20_mcan0 P9_19A_mcan0_rx P9_20A_mcan0_tx
+pin_group P9_27_P9_42_mcan2 P9_27B_mcan2_tx P9_42A_mcan2_rx
+pin_group P9_25_P9_41_mcan3 P9_25A_mcan3_rx P9_41_mcan3_tx
+pin_group P8_36_P8_38_mcan4 P8_36_mcan4_tx P8_38A_mcan4_rx
+pin_group P9_24_P9_26_mcan4 P9_24B_mcan4_rx P9_26B_mcan4_tx
+pin_group P8_07_P8_08_mcan5 P8_07_mcan5_rx P8_08_mcan5_tx
+pin_group P8_09_P8_10_mcan6 P8_09_mcan6_rx P8_10_mcan6_tx
+pin_group P8_05_P8_06_mcan7 P8_05_mcan7_tx P8_06_mcan7_rx
+pin_group P8_21_P8_23_mcan8 P8_21_mcan8_tx P8_23_mcan8_rx
+pin_group P9_29_P9_31_mcan10 P9_29B_mcan10_rx P9_31B_mcan10_tx
+pin_group P8_27_P8_40_mcan11 P8_27_mcan11_rx P8_40_mcan11_tx
 
 board_finish
