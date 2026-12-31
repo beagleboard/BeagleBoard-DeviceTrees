@@ -231,6 +231,15 @@
 			J722S_IOPAD(0x19c, PIN_OUTPUT, 6) /* (B25) MCASP0_AXR1.EHRPWM1_A */
 		>;
 	};
+
+	hat_spi2: hat-spi2-pins {
+		pinctrl-single,pins = <
+			J722S_IOPAD(0x1b0, PIN_INPUT, 1) /* (F24) MCASP0_ACLKR.SPI2_CLK */
+			J722S_IOPAD(0x1ac, PIN_OUTPUT, 1) /* (C27) MCASP0_AFSR.SPI2_CS0 */
+			J722S_IOPAD(0x194, PIN_INPUT, 1) /* (A25) MCASP0_AXR3.SPI2_D0 */
+			J722S_IOPAD(0x198, PIN_INPUT, 1) /* (A26) MCASP0_AXR2.SPI2_D1 */
+		>;
+	};
 };
 
 &mcu_pmx0 {
@@ -305,6 +314,15 @@
 	hat_26_wkup_uart0_rxd: hat-26-wkup-uart0-rxd-pins {
 		pinctrl-single,pins = <
 			J722S_MCU_IOPAD(0x024, PIN_INPUT, 0) /* (B3) WKUP_UART0_RXD */
+		>;
+	};
+
+	hat_mcu_spi0: hat-mcu-spi0-pins {
+		pinctrl-single,pins = <
+			J722S_MCU_IOPAD(0x008, PIN_INPUT, 0) /* (A9) MCU_SPI0_CLK */
+			J722S_MCU_IOPAD(0x000, PIN_OUTPUT, 0) /* (C12) MCU_SPI0_CS0 */
+			J722S_MCU_IOPAD(0x00c, PIN_INPUT, 0) /* (B12) MCU_SPI0_D0 */
+			J722S_MCU_IOPAD(0x010, PIN_INPUT, 0) /* (C11) MCU_SPI0_D1 */
 		>;
 	};
 };

@@ -39,6 +39,15 @@ board_start
 #wkup_uart0 is reserved for the Device Manager firmware. The debug console is main_uart0, it is
 #not on the header.
 
+#SPI buses. Each has a group with CLK, one chip select, D0 and D1. The driver reads on D0 and
+#writes on D1, an overlay can swap this with ti,pindir-d0-out-d1-in.
+#Bus        CLK           CS            D0            D1            Shared with
+#mcu_spi0   hat_23 (A9)   hat_24 (C12)  hat_19 (B12)  hat_21 (C11)  -
+#main_spi2  hat_08 (F24)  hat_10 (C27)  hat_36 (A25)  hat_11 (A26)  UART1, UART6, EHRPWM0, ECAP1, ECAP2
+#mcu_spi0 is on the SPI0 pins of a Raspberry Pi, these need ti,pindir-d0-out-d1-in. Both use CS0.
+#More chip selects: mcu_spi0 CS2 on hat_26 (B3), but this is wkup_uart0, main_spi2 CS1 on
+#hat_12 (D25), CS2 on hat_40 (B25) and CS3 on hat_35 (C26).
+
 #1: 3v3
 #2: 5V power
 pin hat_03 E11  GPIO2
@@ -87,5 +96,8 @@ pin_group hat_08_hat_10_uart1 hat_08_uart1_txd hat_10_uart1_rxd
 pin_group hat_11_hat_36_uart6 hat_11_uart6_txd hat_36_uart6_rxd
 pin_group hat_07_hat_11_uart6 hat_07_uart6_rxd hat_11_uart6_txd
 pin_group hat_18_hat_26_wkup_uart0 hat_18_wkup_uart0_txd hat_26_wkup_uart0_rxd
+
+pin_group hat_mcu_spi0 hat_23_mcu_spi0_clk hat_24_mcu_spi0_cs0 hat_19_mcu_spi0_d0 hat_21_mcu_spi0_d1
+pin_group hat_spi2 hat_08_spi2_clk hat_10_spi2_cs0 hat_36_spi2_d0 hat_11_spi2_d1
 
 board_finish
