@@ -244,6 +244,13 @@ epwm2: &main_ehrpwm2 {
 	status = "okay";
 };
 
+/* only labels for the PWM overlays, these enable them */
+epwm4: &main_ehrpwm4 {
+};
+
+epwm5: &main_ehrpwm5 {
+};
+
 &pcie1_rc {
 	/*
 	 * There is no on-board or external reference clock generators,
