@@ -22,13 +22,14 @@
 	leds {
 		compatible = "gpio-leds";
 		pinctrl-names = "default";
-		pinctrl-0 = <&P1_02_E18_gpio>,
+		/* the USR LEDs of the board, then the header, without P1_13 (USB ID) */
+		pinctrl-0 = <&led_pins_default>,
+			    <&P1_02_E18_gpio>,
 			    <&P1_04_D20_gpio>,
 			    <&P1_06_E19_gpio>,
 			    <&P1_08_gpio>,
 			    <&P1_10_A18_gpio>,
 			    <&P1_12_A19_gpio>,
-			    <&P1_13_gpio>,
 			    <&P1_19_gpio>,
 			    <&P1_20_gpio>,
 			    <&P1_21_gpio>,
@@ -113,13 +114,6 @@
 			label = "P1_12";
 			linux,default-trigger = "heartbeat";
 			gpios = <&main_gpio1 8 GPIO_ACTIVE_HIGH>;
-			default-state = "on";
-		};
-
-		pin@113 {
-			label = "P1_13";
-			linux,default-trigger = "heartbeat";
-			gpios = <&main_gpio0 36 GPIO_ACTIVE_HIGH>;
 			default-state = "on";
 		};
 
