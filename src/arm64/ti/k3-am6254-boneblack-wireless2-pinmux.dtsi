@@ -71,7 +71,7 @@
 
 /* Header pins are named after the pin and the ball, see pinmux/bbbw2.sh */
 &main_gpio0 {
-	gpio-line-names = "", "HDMI_RSTN", "",	/* 0-2 */
+	gpio-line-names = "", "HDMI_RSTN", "PHY_INT",	/* 0-2 */
 			  "LED_USR0", "LED_USR1", "LED_USR2",	/* 3-5 */
 			  "LED_USR3", "P9_28(J23)", "P9_31(J25)",	/* 6-8 */
 			  "P9_30(H25)", "P9_29(J22)", "SD_PWR_EN",	/* 9-11 */

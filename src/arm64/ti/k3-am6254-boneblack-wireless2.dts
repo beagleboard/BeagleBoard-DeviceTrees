@@ -225,6 +225,7 @@
 			AM62X_IOPAD(0x0160, PIN_OUTPUT, 0) /* (AD24) MDIO0_MDC */
 			AM62X_IOPAD(0x015c, PIN_INPUT, 0) /* (AB22) MDIO0_MDIO */
 			AM62X_IOPAD(0x0030, PIN_OUTPUT, 7) /* (G21) PHY_RGMII_RST.GPIO0_12 */
+			AM62X_IOPAD(0x0008, PIN_INPUT_PULLUP, 7) /* (J24) OSPI0_DQS.GPIO0_2 PHY_INT */
 		>;
 	};
 
@@ -638,6 +639,8 @@
 
 	cpsw3g_phy0: ethernet-phy@0 {
 		reg = <0>;
+		interrupt-parent = <&main_gpio0>;
+		interrupts = <2 IRQ_TYPE_EDGE_FALLING>;
 		reset-gpios = <&main_gpio0 12 GPIO_ACTIVE_LOW>;
 		reset-assert-us = <10000>;
 		reset-deassert-us = <50000>;
