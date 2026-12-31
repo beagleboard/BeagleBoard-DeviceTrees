@@ -28,6 +28,26 @@ board_start
 #main_i2c3   P2_09 (A15)  P2_11 (B15)  MCU_MCAN1 (D4, E5)
 #The balls of MCU_MCAN0 and 1 are in the mcu domain, so the groups can not disable them.
 
+#UART pairs, RX and TX as seen from the SoC, UART0 and UART2 to 5 can be used at the same time.
+#Each has a group with both pins. All pins with an LCD signal are PRU0 and PRU1 pins too.
+#Bus         RX           TX           Shared with
+#main_uart0  P1_32 (D14)  P1_30 (E14)  SPI2, EHRPWM2, UART0 is on by default in the .dts
+#main_uart1  P1_06 (E19)  P1_08 (A20)  SPI2, EHRPWM0
+#main_uart1  P1_36 (B17)  P1_33 (A17)  I2C1, EHRPWM2, P1_36 is a PWM by default in the .dts
+#main_uart2  P2_02 (U22)  P2_04 (V24)  LCD
+#main_uart2  P2_09 (A15)  P2_11 (B15)  I2C3
+#main_uart3  P2_06 (W25)  P2_08 (W24)  LCD
+#main_uart4  P1_28 (K22)  P1_26 (K24)  I2C2, this is on by default in the .dts
+#main_uart4  P2_20 (Y25)  P1_20 (Y24)  LCD
+#main_uart5  P2_05 (C15)  P2_07 (E15)  MCAN0
+#main_uart5  P2_24 (Y23)  P2_33 (AA25) LCD
+#main_uart6  P1_10 (B19)  P1_12 (A19)  SPI2, UART1 CTSn and RTSn
+#main_uart6  P2_18 (V21)  P2_35 (W21)  LCD
+#main_uart1 is reserved for the TIFS firmware. main_uart6 is the debug console, on other balls
+#(J23, J25), move the console before using it here.
+#TODO: MCU_UART0 on P2_05 (B5) and P2_07 (A5) has no nodes, there is no rule for it in
+#lib/pinmux.sh.
+
 #P1_01: VIN_5V
 pin P1_02_E18    E18  P1_02
 pin P1_02_AA19   AA19 P1_02
@@ -121,5 +141,18 @@ pin P2_36        C13
 pin_group P1_26_P1_28_i2c2 P1_28_K22_i2c P1_26_K24_i2c
 pin_group P1_33_P1_36_i2c1 P1_36_B17_i2c P1_33_A17_i2c
 pin_group P2_09_P2_11_i2c3 P2_09_A15_i2c P2_11_B15_i2c
+
+pin_group P1_30_P1_32_uart0 P1_30_uart0_txd P1_32_uart0_rxd
+pin_group P1_06_P1_08_uart1 P1_06_E19_uart1_rxd P1_08_uart1_txd
+pin_group P1_33_P1_36_uart1 P1_33_A17_uart1_txd P1_36_B17_uart1_rxd
+pin_group P2_02_P2_04_uart2 P2_02_uart2_rxd P2_04_uart2_txd
+pin_group P2_09_P2_11_uart2 P2_09_A15_uart2_rxd P2_11_B15_uart2_txd
+pin_group P2_06_P2_08_uart3 P2_06_uart3_rxd P2_08_uart3_txd
+pin_group P1_26_P1_28_uart4 P1_26_K24_uart4_txd P1_28_K22_uart4_rxd
+pin_group P1_20_P2_20_uart4 P1_20_uart4_txd P2_20_uart4_rxd
+pin_group P2_05_P2_07_uart5 P2_05_C15_uart5_rxd P2_07_E15_uart5_txd
+pin_group P2_24_P2_33_uart5 P2_24_uart5_rxd P2_33_uart5_txd
+pin_group P1_10_P1_12_uart6 P1_10_B19_uart6_rxd P1_12_A19_uart6_txd
+pin_group P2_18_P2_35_uart6 P2_18_uart6_rxd P2_35_uart6_txd
 
 board_finish
