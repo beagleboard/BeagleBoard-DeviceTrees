@@ -236,7 +236,7 @@ find_pin () {
 			pwm_node="ecap${name_a:4:1}"
 			pwm_export="0"
 		;;
-		EHRPWM[0-2]_[AB])
+		EHRPWM[0-5]_[AB])
 			PIN_a="PIN_OUTPUT"
 			type="pwm"
 			pwm_node="epwm${name_a:6:1}"

@@ -14,7 +14,7 @@ mcu_iopad="J721E_WKUP_IOPAD"
 mcu_pmx="wkup_pmx0"
 
 pwm_nodes=""
-pwm_overlays="epwm0:3000000 epwm2:3020000"
+pwm_overlays="epwm0:3000000 epwm2:3020000 epwm4:3040000 epwm5:3050000"
 pin_disable="enable"
 
 source "$(dirname "$0")/lib/board.sh"
