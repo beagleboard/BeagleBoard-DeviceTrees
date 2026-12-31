@@ -179,7 +179,7 @@ find_pin () {
 		echo "pupdStateAfterHHV_a=${pupdStateAfterHHV_a}" >> ${file}-pins.txt
 	fi
 
-	#set by the board script, empty when the ball is alone on the header pin
+	#set by generate_pin, empty without ${pin_disable} or when the ball is alone
 	if ! shared_main=$(get_shared_pins main ${shared_balls}) || ! shared_mcu=$(get_shared_pins mcu ${shared_balls}) ; then
 		echo "error: ${label}: lookup of the shared balls [${shared_balls}] failed" >&2
 		exit 1

@@ -23,7 +23,7 @@ source "$(dirname "$0")/lib/board.sh"
 board_start
 
 #Header pins with two or three balls have an external switch (EXP_SW_SEL*), so only one of
-#them is connected. The balls have no shared name here, to not get PIN_DISABLE.
+#them is connected.
 #
 #TODO: UART1 is used by the TIFS firmware, disable this or move it to another port
 #like on PocketBeagle 2, before UART1_TXD on P8_13 (A20) can be used.
@@ -134,17 +134,17 @@ board_start
 #P8_01: GND
 pin P8_03        Y18
 pin P8_05        AA18
-pin P8_07_AD21   AD21
-pin P8_07_B8     B8
-pin P8_09_AC20   AC20
-pin P8_09_C6     C6
+pin P8_07_AD21   AD21 P8_07
+pin P8_07_B8     B8   P8_07
+pin P8_09_AC20   AC20 P8_09
+pin P8_09_C6     C6   P8_09
 pin P8_11        T25
-pin P8_13_U25    U25
-pin P8_13_A20    A20
+pin P8_13_U25    U25  P8_13
+pin P8_13_A20    A20  P8_13
 pin P8_15        R24
 pin P8_17        T22
-pin P8_19_U24    U24
-pin P8_19_E19    E19
+pin P8_19_U24    U24  P8_19
+pin P8_19_E19    E19  P8_19
 pin P8_21        AA19
 pin P8_23        AE21
 #TODO: AB22 is P8_25 in the schematic, but the board .dts uses it as MDIO0_MDIO for the
@@ -153,11 +153,11 @@ pin P8_25        AB22
 pin P8_27        AC25
 pin P8_29        AB24
 pin P8_31        Y22
-pin P8_33_AA24   AA24
-pin P8_33_P25    P25
+pin P8_33_AA24   AA24 P8_33
+pin P8_33_P25    P25  P8_33
 pin P8_35        AB25
-pin P8_37_V21    V21
-pin P8_37_C5     C5
+pin P8_37_V21    V21  P8_37
+pin P8_37_C5     C5   P8_37
 pin P8_39        Y23
 pin P8_41        Y25
 pin P8_43        W25
@@ -184,8 +184,8 @@ pin P8_30        Y20
 pin P8_32        AA21
 pin P8_34        AA23
 pin P8_36        V20
-pin P8_38_W21    W21
-pin P8_38_B4     B4
+pin P8_38_W21    W21  P8_38
+pin P8_38_B4     B4   P8_38
 pin P8_40        AA25
 pin P8_42        Y24
 pin P8_44        W24
@@ -200,23 +200,23 @@ pin P8_46        V24
 #the header.
 pin P9_11        A23
 pin P9_13        B23
-pin P9_15_E5     E5
-pin P9_15_C13    C13
-pin P9_17_A13    A13
-pin P9_17_B17    B17
-pin P9_19_K22    K22
-pin P9_19_B3     B3
-pin P9_21_B13    B13
-pin P9_21_A19    A19
+pin P9_15_E5     E5   P9_15
+pin P9_15_C13    C13  P9_15
+pin P9_17_A13    A13  P9_17
+pin P9_17_B17    B17  P9_17
+pin P9_19_K22    K22  P9_19
+pin P9_19_B3     B3   P9_19
+pin P9_21_B13    B13  P9_21
+pin P9_21_A19    A19  P9_21
 #HDMI pin, see above: D20 is HDMI_MCASP0_AFSX, WS_SPDIF of the HDMI bridge (IT6263).
 pin P9_23        D20
 pin P9_25        K25
 #H21 is also on P9_42, only use it on one of them at a time.
-pin P9_27_P22    P22
-pin P9_27_H21    H21
+pin P9_27_P22    P22  P9_27
+pin P9_27_H21    H21  P9_27
 pin P9_29        J22
-pin P9_31_J25    J25
-pin P9_31_M24    M24
+pin P9_31_J25    J25  P9_31
+pin P9_31_M24    M24  P9_31
 
 #The analog pins go to an MSPM0L1105, its Zephyr firmware emulates an I2C ADC for Linux. It
 #is on mcu_i2c0 (D10 SDA, A8 SCL), like the PCA9535 of the EXP_SW_SEL* switches.
@@ -241,38 +241,38 @@ pin P9_41        A18
 #P9_06: VDD_5V
 #P9_08: SYS_5V
 #P9_10: PMIC_RSTOUT, nRSTOUT of the PMIC (TPS6521903RHBR)
-pin P9_12_D4     D4
-pin P9_12_E24    E24
+pin P9_12_D4     D4   P9_12
+pin P9_12_E24    E24  P9_12
 #HDMI pin, see above: B18 is HDMI_MCASP0_AXR1.
 pin P9_14        B18
 #HDMI pin, see above: E18 is HDMI_MCASP0_AXR0.
 pin P9_16        E18
-pin P9_18_B14    B14
-pin P9_18_A17    A17
-pin P9_20_K24    K24
-pin P9_20_D6     D6
-pin P9_22_A14    A14
-pin P9_22_B19    B19
+pin P9_18_B14    B14  P9_18
+pin P9_18_A17    A17  P9_18
+pin P9_20_K24    K24  P9_20
+pin P9_20_D6     D6   P9_20
+pin P9_22_A14    A14  P9_22
+pin P9_22_B19    B19  P9_22
 #B16 is the I2C0_SCL of the HDMI bridge (main_i2c0 in the .dts), any other mode of it breaks
 #HDMI.
-pin P9_24_E15    E15
-pin P9_24_B16    B16
-pin P9_24_P24    P24
+pin P9_24_E15    E15  P9_24
+pin P9_24_B16    B16  P9_24
+pin P9_24_P24    P24  P9_24
 #A16 is the I2C0_SDA of the HDMI bridge, same as B16 on P9_24.
-pin P9_26_C15    C15
-pin P9_26_A16    A16
-pin P9_28_J23    J23
-pin P9_28_L23    L23
-pin P9_30_H25    H25
-pin P9_30_L25    L25
+pin P9_26_C15    C15  P9_26
+pin P9_26_A16    A16  P9_26
+pin P9_28_J23    J23  P9_28
+pin P9_28_L23    L23  P9_28
+pin P9_30_H25    H25  P9_30
+pin P9_30_L25    L25  P9_30
 #P9_32: AIN7, see the MSPM0L1105 table above (VDD_ADC on the BeagleBone Black)
 #P9_34: GND
 #P9_36: AIN5, see the MSPM0L1105 table above
 #P9_38: AIN3, see the MSPM0L1105 table above
 #P9_40: AIN1, see the MSPM0L1105 table above
 #H21 goes to P9_27 and P9_42, only use it on one of them at a time.
-pin P9_42_M25    M25
-pin P9_42_H21    H21
+pin P9_42_M25    M25  P9_42
+pin P9_42_H21    H21  P9_42
 #P9_44: GND
 #P9_46: GND
 

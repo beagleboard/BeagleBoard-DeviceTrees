@@ -19,6 +19,8 @@
 #   pwm_overlays "<label>:<address>" of each pwm to generate overlays for, the label
 #                has to exist in the device tree of the board
 #   gpio_pulls   "enable" adds pull-up (_pu) and pull-down (_pd) nodes for each gpio
+#   pin_disable  "enable" adds a PIN_DISABLE entry for the other balls on the same header
+#                pin to each node, not needed when the board has switches for them
 
 #the json file and ./board/ are next to the board script
 cd "$(dirname "$0")" || exit 1
@@ -53,8 +55,8 @@ board_start () {
 # label: prefix of the node labels, only letters, digits and "_", has to be unique,
 #        so a header pin with two balls needs the ball in it
 # name:  what the pin is called on the board, used for the overlays, default: label
-#        balls with the same name share a header pin, each node of one of them
-#        disables the others
+#        balls with the same name share a header pin, with ${pin_disable} each node
+#        of one of them disables the others
 pin () {
 	if [[ ! "$1" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] ; then
 		echo "error: [$1] is not a valid device tree label" >&2
@@ -116,11 +118,13 @@ generate_pin () {
 	sch="${pin_names[$1]}"
 
 	shared_balls=""
-	for other in "${!pin_labels[@]}" ; do
-		if [ ! "x${other}" = "x$1" ] && [ "x${pin_names[${other}]}" = "x${sch}" ] ; then
-			shared_balls="${shared_balls} ${pin_balls[${other}]}"
-		fi
-	done
+	if [ "x${pin_disable}" = "xenable" ] ; then
+		for other in "${!pin_labels[@]}" ; do
+			if [ ! "x${other}" = "x$1" ] && [ "x${pin_names[${other}]}" = "x${sch}" ] ; then
+				shared_balls="${shared_balls} ${pin_balls[${other}]}"
+			fi
+		done
+	fi
 
 	find_pin
 }

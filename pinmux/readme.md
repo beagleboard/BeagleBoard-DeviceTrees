@@ -43,7 +43,9 @@ device tree of the board (needs dtc and cpp):
        pin P1_02_AA19 AA19 P1_02
        pin P2_36 C13
 
-   Two balls on the same header pin need their own label, and the same name.
+   Two balls on the same header pin need their own label, and the same name. With
+   `pin_disable="enable"` each node of one ball disables the other one. Only leave
+   this off when the board has switches to select the ball, like `bbbw2.sh`.
 
 8. Run the script. Look at the list of signals without a rule, and add the ones you
    need to `find_pin` in `lib/pinmux.sh`.
