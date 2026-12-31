@@ -21,6 +21,14 @@ source "$(dirname "$0")/lib/board.sh"
 
 board_start
 
+#I2C pairs, all three can be used at the same time. Each has a group with both pins.
+#Bus         SCL           SDA           Notes
+#main_i2c2   P9_19A (W5)   P9_20A (W6)   on by default in the .dts
+#main_i2c4   P9_24A (Y5)   P9_26A (Y1)   on by default in the .dts, shared with UART2
+#main_i2c6   P9_17B (AA3)  P9_18B (Y2)   on by default in the .dts, SCL is also on P9_22B (U29)
+#main_i2c3 is on P8_13 (V27) and P9_21B (U28) too, but the .dts uses it on other balls (T26,
+#T25), so it has no group.
+
 pin P8_03  AH21
 pin P8_04  AC29
 pin P8_05  AH25
@@ -133,5 +141,9 @@ pin P9_40B AA26 P9_40
 pin P9_41  AD5
 pin P9_42A AC2  P9_42
 pin P9_42B AJ21 P9_42
+
+pin_group P9_19_P9_20_i2c2 P9_19A_i2c P9_20A_i2c
+pin_group P9_24_P9_26_i2c4 P9_24A_i2c P9_26A_i2c
+pin_group P9_17_P9_18_i2c6 P9_17B_i2c P9_18B_i2c
 
 board_finish
