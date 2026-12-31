@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
+/*
+ * DT Overlay for P8_37 connections within the expansion header.
+ *
+ * Copyright (C) 2026 OpenBeagle BeagleBoard.org Foundation
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include "ti/k3-pinctrl.h"
+
+/*
+ * Helper to show loaded overlays under: /proc/device-tree/chosen/overlays/
+*/
+&{/chosen} {
+	overlays {
+		k3-j721e-beagleboneai64-pwm-epwm5-p8_37.kernel = __TIMESTAMP__;
+		p8-37-3050000-pwm = "k3-j721e-beagleboneai64-pwm-epwm5-p8_37.3050000.0.P8_37";
+	};
+};
+
+&main_pmx0 {
+	P8_37A_pwm: p8-37a-pwm-pins {
+		pinctrl-single,pins = <
+			J721E_IOPAD(0x1ac, PIN_OUTPUT, 6) /* (Y27) RGMII6_RD2.EHRPWM5_A */
+			J721E_IOPAD(0x2c, PIN_DISABLE, 7) /* (AD21) PRG1_PRU0_GPO10.GPIO0_11 */
+		>;
+	};
+};
+
+&epwm5 {
+	pinctrl-0 = <&P8_37A_pwm>;
+	pinctrl-names = "default";
+
+	status = "okay";
+};
