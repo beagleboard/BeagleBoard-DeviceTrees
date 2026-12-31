@@ -98,8 +98,8 @@
 
 	vdd_3v3_sd: regulator-4 {
 		compatible = "regulator-fixed";
-		pinctrl-names = "default";
 		pinctrl-0 = <&vdd_3v3_sd_pins_default>;
+		pinctrl-names = "default";
 
 		/* Allow a full power cycle before the SD card is identified. */
 		startup-delay-us = <200000>;
@@ -115,8 +115,8 @@
 	vdd_sd_dv: regulator-5 {
 		compatible = "regulator-gpio";
 		regulator-name = "sd_hs200_switch";
-		pinctrl-names = "default";
 		pinctrl-0 = <&vdd_sd_dv_pins_default>;
+		pinctrl-names = "default";
 		regulator-min-microvolt = <1800000>;
 		regulator-max-microvolt = <3300000>;
 		regulator-boot-on;
@@ -128,8 +128,8 @@
 
 	leds {
 		compatible = "gpio-leds";
-		pinctrl-names = "default";
 		pinctrl-0 = <&led_pins_default>;
+		pinctrl-names = "default";
 
 		led-0 {
 			gpios = <&main_gpio0 3 GPIO_ACTIVE_HIGH>;
@@ -308,8 +308,8 @@
 };
 
 &wkup_i2c0 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&wkup_i2c0_pins_default>;
+	pinctrl-names = "default";
 	clock-frequency = <400000>;
 
 	status = "okay";
@@ -326,8 +326,8 @@
 		ldo3-supply = <&vdd_3v3>;
 		ldo4-supply = <&vdd_3v3>;
 
-		pinctrl-names = "default";
 		pinctrl-0 = <&pmic_irq_pins_default>;
+		pinctrl-names = "default";
 		interrupt-parent = <&gic500>;
 		interrupts = <GIC_SPI 224 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-controller;
@@ -399,8 +399,8 @@
 };
 
 &main_i2c0 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&main_i2c0_pins_default>;
+	pinctrl-names = "default";
 	clock-frequency = <400000>;
 
 	status = "okay";
@@ -409,8 +409,8 @@
 		compatible = "ite,it6263";
 		reg = <0x4c>;
 		data-mapping = "jeida-24";
-		pinctrl-names = "default";
 		pinctrl-0 = <&hdmi_rstn_pins_default>;
+		pinctrl-names = "default";
 		reset-gpios = <&main_gpio0 1 GPIO_ACTIVE_LOW>;
 		ivdd-supply = <&buck2_reg>;		/* CORE_VDD_1V8 */
 		ovdd-supply = <&vdd_3v3>;		/* OVDD_3V3 */
@@ -447,8 +447,8 @@
 
 /* P9_19 (SCL) and P9_20 (SDA), see exp_sw_sel5. */
 &main_i2c2 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&main_i2c2_pins_default>;
+	pinctrl-names = "default";
 	clock-frequency = <100000>;
 
 	status = "okay";
@@ -456,8 +456,8 @@
 
 /* The PCA9535 controls the P8/P9 expansion-header switches. */
 &mcu_i2c0 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&mcu_i2c0_pins_default>;
+	pinctrl-names = "default";
 	clock-frequency = <100000>;
 
 	status = "okay";
@@ -586,8 +586,8 @@
 
 /* CC3301 Bluetooth UART */
 &mcu_uart0 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&mcu_uart0_pins_default>;
+	pinctrl-names = "default";
 
 	status = "okay";
 };
@@ -610,13 +610,13 @@
 
 &usb1 {
 	dr_mode = "host";
-	pinctrl-names = "default";
 	pinctrl-0 = <&usb1_pins_default>;
+	pinctrl-names = "default";
 };
 
 &cpsw3g {
-	pinctrl-names = "default";
 	pinctrl-0 = <&rgmii1_pins_default>;
+	pinctrl-names = "default";
 	assigned-clocks = <&k3_clks 157 70>;
 	assigned-clock-parents = <&k3_clks 157 72>;
 };
@@ -632,8 +632,8 @@
 
 &cpsw3g_mdio {
 	status = "okay";
-	pinctrl-names = "default";
 	pinctrl-0 = <&mdio0_pins_default>;
+	pinctrl-names = "default";
 
 	cpsw3g_phy0: ethernet-phy@0 {
 		reg = <0>;
@@ -645,16 +645,16 @@
 
 &sdhci0 {
 	non-removable;
-	pinctrl-names = "default";
 	pinctrl-0 = <&emmc_pins_default>;
+	pinctrl-names = "default";
 
 	status = "okay";
 };
 
 &sdhci1 {
 	/* microSD */
-	pinctrl-names = "default";
 	pinctrl-0 = <&sd_pins_default>;
+	pinctrl-names = "default";
 
 	/* Limit the v1.0 board to 25 MHz and 3.3 V for reliable SD transfers. */
 	max-frequency = <25000000>;
@@ -672,8 +672,8 @@
 
 &main_uart0 {
 	/* J7 debug console */
-	pinctrl-names = "default";
 	pinctrl-0 = <&main_uart0_pins_default>;
+	pinctrl-names = "default";
 
 	status = "okay";
 };
