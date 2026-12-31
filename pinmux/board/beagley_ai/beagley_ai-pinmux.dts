@@ -25,12 +25,6 @@
 		>;
 	};
 
-	hat_08_audio: hat-08-audio-pins {
-		pinctrl-single,pins = <
-			J722S_IOPAD(0x1b0, PIN_INPUT, 0) /* (F24) MCASP0_ACLKR */
-		>;
-	};
-
 	hat_08_eqep: hat-08-eqep-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x1b0, PIN_INPUT, 8) /* (F24) MCASP0_ACLKR.EQEP1_I */
@@ -68,12 +62,6 @@
 		>;
 	};
 
-	hat_10_audio: hat-10-audio-pins {
-		pinctrl-single,pins = <
-			J722S_IOPAD(0x1ac, PIN_INPUT, 0) /* (C27) MCASP0_AFSR */
-		>;
-	};
-
 	hat_10_eqep: hat-10-eqep-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x1ac, PIN_INPUT, 8) /* (C27) MCASP0_AFSR.EQEP1_S */
@@ -101,12 +89,6 @@
 	hat_10_uart1_rxd: hat-10-uart1-rxd-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x1ac, PIN_INPUT, 2) /* (C27) MCASP0_AFSR.UART1_RXD */
-		>;
-	};
-
-	hat_11_audio: hat-11-audio-pins {
-		pinctrl-single,pins = <
-			J722S_IOPAD(0x198, PIN_INPUT, 0) /* (A26) MCASP0_AXR2 */
 		>;
 	};
 
@@ -147,12 +129,6 @@
 		>;
 	};
 
-	hat_12_audio: hat-12-audio-pins {
-		pinctrl-single,pins = <
-			J722S_IOPAD(0x1a4, PIN_INPUT, 0) /* (D25) MCASP0_ACLKX */
-		>;
-	};
-
 	hat_12_eqep: hat-12-eqep-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x1a4, PIN_INPUT, 8) /* (D25) MCASP0_ACLKX.EQEP1_A */
@@ -177,21 +153,9 @@
 		>;
 	};
 
-	hat_13_audio: hat-13-audio-pins {
-		pinctrl-single,pins = <
-			J722S_IOPAD(0x088, PIN_INPUT, 2) /* (N22) GPMC0_OEn_REn.MCASP1_AXR1 */
-		>;
-	};
-
 	hat_13_gpio: hat-13-gpio-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x088, PIN_INPUT, 7) /* (N22) GPMC0_OEn_REn.GPIO0_33 */
-		>;
-	};
-
-	hat_15_audio: hat-15-audio-pins {
-		pinctrl-single,pins = <
-			J722S_IOPAD(0x0a8, PIN_INPUT, 3) /* (R27) GPMC0_CSn0.MCASP2_AXR14 */
 		>;
 	};
 
@@ -211,12 +175,6 @@
 	hat_15_i2c: hat-15-i2c-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x0a8, PIN_INPUT_PULLUP, 1) /* (R27) GPMC0_CSn0.I2C4_SCL */
-		>;
-	};
-
-	hat_22_audio: hat-22-audio-pins {
-		pinctrl-single,pins = <
-			J722S_IOPAD(0x0ac, PIN_INPUT, 3) /* (P21) GPMC0_CSn1.MCASP2_AXR15 */
 		>;
 	};
 
@@ -286,12 +244,6 @@
 		>;
 	};
 
-	hat_35_audio: hat-35-audio-pins {
-		pinctrl-single,pins = <
-			J722S_IOPAD(0x1a8, PIN_INPUT, 0) /* (C26) MCASP0_AFSX */
-		>;
-	};
-
 	hat_35_eqep: hat-35-eqep-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x1a8, PIN_INPUT, 8) /* (C26) MCASP0_AFSX.EQEP1_B */
@@ -307,12 +259,6 @@
 	hat_35_spi: hat-35-spi-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x1a8, PIN_INPUT, 1) /* (C26) MCASP0_AFSX.SPI2_CS3 */
-		>;
-	};
-
-	hat_36_audio: hat-36-audio-pins {
-		pinctrl-single,pins = <
-			J722S_IOPAD(0x194, PIN_INPUT, 0) /* (A25) MCASP0_AXR3 */
 		>;
 	};
 
@@ -346,21 +292,9 @@
 		>;
 	};
 
-	hat_37_audio: hat-37-audio-pins {
-		pinctrl-single,pins = <
-			J722S_IOPAD(0x094, PIN_INPUT, 3) /* (P26) GPMC0_BE1n.MCASP2_AXR12 */
-		>;
-	};
-
 	hat_37_gpio: hat-37-gpio-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x094, PIN_INPUT, 7) /* (P26) GPMC0_BE1n.GPIO0_36 */
-		>;
-	};
-
-	hat_38_audio: hat-38-audio-pins {
-		pinctrl-single,pins = <
-			J722S_IOPAD(0x1a0, PIN_INPUT, 0) /* (F23) MCASP0_AXR0 */
 		>;
 	};
 
@@ -379,12 +313,6 @@
 	hat_38_pwm: hat-38-pwm-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x1a0, PIN_OUTPUT, 6) /* (F23) MCASP0_AXR0.EHRPWM1_B */
-		>;
-	};
-
-	hat_40_audio: hat-40-audio-pins {
-		pinctrl-single,pins = <
-			J722S_IOPAD(0x19c, PIN_INPUT, 0) /* (B25) MCASP0_AXR1 */
 		>;
 	};
 

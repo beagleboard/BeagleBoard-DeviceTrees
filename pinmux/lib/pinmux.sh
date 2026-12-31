@@ -203,7 +203,7 @@ find_pin () {
 
 		echo "Testing [${name_a}]"
 		case "${name_a}" in
-		AUDIO*|CP_*|EHRPWM_TZn_IN*|GPMC*|MAIN*|TRC*|VOUT0_EXTPCLKIN)
+		AUDIO*|CP_*|EHRPWM_TZn_IN*|GPMC*|MAIN*|MCASP*|TRC*|VOUT0_EXTPCLKIN)
 			unset print_dts
 		;;
 		I2C*)
@@ -234,13 +234,6 @@ find_pin () {
 		GPIO*)
 			type="gpio"
 			;;
-		MCASP*)
-			type="audio"
-			#some balls have two audio signals, add the name to get unique labels
-			if [ "$(grep -c $'\x1f''MCASP' <<< "${pin_data#*$'\n'}")" -gt 1 ] ; then
-				type="audio-$(echo ${name_a} | awk '{print tolower($0)}' | sed 's/_/-/g' || true)"
-			fi
-		;;
 		MCU_GPIO*)
 			iopad="${mcu_iopad}"
 			type="gpio"
