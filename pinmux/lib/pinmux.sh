@@ -240,6 +240,12 @@ find_pin () {
 			pwm_node="ecap${name_a:4:1}"
 			pwm_export="0"
 		;;
+		#PWM output of a main timer, with ti,omap-dmtimer-pwm, not tested yet. There is no
+		#pwm_node, an overlay has to add the pwm and select the timer
+		TIMER_IO[0-9])
+			PIN_a="PIN_OUTPUT"
+			type="pwm-timer"
+		;;
 		EHRPWM[0-5]_[AB])
 			PIN_a="PIN_OUTPUT"
 			type="pwm"

@@ -131,6 +131,13 @@
 		>;
 	};
 
+	P1_10_A18_pwm_timer: p1-10-a18-pwm-timer-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01f0, PIN_OUTPUT, 4) /* (A18) EXT_REFCLK1.TIMER_IO4 */
+			AM62X_IOPAD(0x0194, PIN_DISABLE, 7) /* (B19) MCASP0_AXR3.GPIO1_7 */
+		>;
+	};
+
 	P1_10_B19_gpio: p1-10-b19-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0194, PIN_INPUT, 7) /* (B19) MCASP0_AXR3.GPIO1_7 */
@@ -476,6 +483,13 @@
 		>;
 	};
 
+	P1_33_A17_pwm_timer: p1-33-a17-pwm-timer-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01ec, PIN_OUTPUT, 2) /* (A17) I2C1_SDA.TIMER_IO1 */
+			AM62X_IOPAD(0x00e4, PIN_DISABLE, 7) /* (AA23) VOUT0_DATA11.GPIO0_56 */
+		>;
+	};
+
 	P1_33_AA23_gpio: p1-33-aa23-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00e4, PIN_INPUT, 7) /* (AA23) VOUT0_DATA11.GPIO0_56 */
@@ -575,6 +589,13 @@
 	P1_36_B17_pwm: p1-36-b17-pwm-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01e8, PIN_OUTPUT, 8) /* (B17) I2C1_SCL.EHRPWM2_A */
+			AM62X_IOPAD(0x00e0, PIN_DISABLE, 7) /* (V20) VOUT0_DATA10.GPIO0_55 */
+		>;
+	};
+
+	P1_36_B17_pwm_timer: p1-36-b17-pwm-timer-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01e8, PIN_OUTPUT, 2) /* (B17) I2C1_SCL.TIMER_IO0 */
 			AM62X_IOPAD(0x00e0, PIN_DISABLE, 7) /* (V20) VOUT0_DATA10.GPIO0_55 */
 		>;
 	};
@@ -761,6 +782,12 @@
 		>;
 	};
 
+	P2_05_C15_pwm_timer: p2-05-c15-pwm-timer-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01d8, PIN_OUTPUT, 2) /* (C15) MCAN0_TX.TIMER_IO2 */
+		>;
+	};
+
 	P2_05_C15_uart5_rxd: p2-05-c15-uart5-rxd-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01d8, PIN_INPUT, 1) /* (C15) MCAN0_TX.UART5_RXD */
@@ -830,6 +857,12 @@
 		>;
 	};
 
+	P2_07_E15_pwm_timer: p2-07-e15-pwm-timer-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01dc, PIN_OUTPUT, 2) /* (E15) MCAN0_RX.TIMER_IO3 */
+		>;
+	};
+
 	P2_08_gpio: p2-08-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00c4, PIN_INPUT, 7) /* (W24) VOUT0_DATA3.GPIO0_48 */
@@ -863,6 +896,12 @@
 	P2_09_A15_gpio: p2-09-a15-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01d0, PIN_INPUT, 7) /* (A15) UART0_CTSn.GPIO1_22 */
+		>;
+	};
+
+	P2_09_A15_pwm_timer: p2-09-a15-pwm-timer-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01d0, PIN_OUTPUT, 4) /* (A15) UART0_CTSn.TIMER_IO6 */
 		>;
 	};
 
@@ -907,6 +946,12 @@
 	P2_11_B15_gpio: p2-11-b15-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01d4, PIN_INPUT, 7) /* (B15) UART0_RTSn.GPIO1_23 */
+		>;
+	};
+
+	P2_11_B15_pwm_timer: p2-11-b15-pwm-timer-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01d4, PIN_OUTPUT, 4) /* (B15) UART0_RTSn.TIMER_IO7 */
 		>;
 	};
 

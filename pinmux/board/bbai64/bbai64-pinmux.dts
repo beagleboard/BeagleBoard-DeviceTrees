@@ -677,6 +677,13 @@
 		>;
 	};
 
+	P8_32A_pwm_timer: p8-32a-pwm-timer-pins {
+		pinctrl-single,pins = <
+			J721E_IOPAD(0x6c, PIN_OUTPUT, 14) /* (AG21) PRG1_PRU1_GPO5.TIMER_IO4 */
+			J721E_IOPAD(0x104, PIN_DISABLE, 7) /* (AD28) PRG0_PRU1_GPO1.GPIO0_64 */
+		>;
+	};
+
 	P8_32B_gpio: p8-32b-gpio-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x104, PIN_INPUT, 7) /* (AD28) PRG0_PRU1_GPO1.GPIO0_64 */
@@ -715,6 +722,13 @@
 	P8_33A_pru1out: p8-33a-pru1out-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x68, PIN_OUTPUT, 0) /* (AH24) PRG1_PRU1_GPO4 */
+			J721E_IOPAD(0x1c0, PIN_DISABLE, 7) /* (AA2) SPI0_CS0.GPIO0_111 */
+		>;
+	};
+
+	P8_33A_pwm_timer: p8-33a-pwm-timer-pins {
+		pinctrl-single,pins = <
+			J721E_IOPAD(0x68, PIN_OUTPUT, 14) /* (AH24) PRG1_PRU1_GPO4.TIMER_IO3 */
 			J721E_IOPAD(0x1c0, PIN_DISABLE, 7) /* (AA2) SPI0_CS0.GPIO0_111 */
 		>;
 	};
@@ -761,6 +775,13 @@
 	P8_35A_pru1out: p8-35a-pru1out-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x64, PIN_OUTPUT, 0) /* (AD23) PRG1_PRU1_GPO3 */
+			J721E_IOPAD(0x1d4, PIN_DISABLE, 7) /* (Y3) SPI1_CS0.GPIO0_116 */
+		>;
+	};
+
+	P8_35A_pwm_timer: p8-35a-pwm-timer-pins {
+		pinctrl-single,pins = <
+			J721E_IOPAD(0x64, PIN_OUTPUT, 14) /* (AD23) PRG1_PRU1_GPO3.TIMER_IO2 */
 			J721E_IOPAD(0x1d4, PIN_DISABLE, 7) /* (Y3) SPI1_CS0.GPIO0_116 */
 		>;
 	};
@@ -1587,6 +1608,13 @@
 		>;
 	};
 
+	P9_27B_pwm_timer: p9-27b-pwm-timer-pins {
+		pinctrl-single,pins = <
+			J721E_IOPAD(0x1f4, PIN_OUTPUT, 1) /* (AB1) UART0_RTSn.TIMER_IO7 */
+			J721E_IOPAD(0xbc, PIN_DISABLE, 7) /* (AD26) PRG0_PRU0_GPO3.GPIO0_46 */
+		>;
+	};
+
 	P9_28A_gpio: p9-28a-gpio-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x230, PIN_INPUT, 7) /* (U2) ECAP0_IN_APWM_OUT.GPIO1_11 */
@@ -1645,6 +1673,13 @@
 		>;
 	};
 
+	P9_29A_pwm_timer: p9-29a-pwm-timer-pins {
+		pinctrl-single,pins = <
+			J721E_IOPAD(0x23c, PIN_OUTPUT, 0) /* (V5) TIMER_IO1 */
+			J721E_IOPAD(0xd8, PIN_DISABLE, 7) /* (AB25) PRG0_PRU0_GPO10.GPIO0_53 */
+		>;
+	};
+
 	P9_29B_gpio: p9-29b-gpio-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0xd8, PIN_INPUT, 7) /* (AB25) PRG0_PRU0_GPO10.GPIO0_53 */
@@ -1676,6 +1711,13 @@
 	P9_30A_pwm_ecap: p9-30a-pwm-ecap-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x238, PIN_OUTPUT, 1) /* (V6) TIMER_IO0.ECAP1_IN_APWM_OUT */
+			J721E_IOPAD(0xb4, PIN_DISABLE, 7) /* (AE28) PRG0_PRU0_GPO1.GPIO0_44 */
+		>;
+	};
+
+	P9_30A_pwm_timer: p9-30a-pwm-timer-pins {
+		pinctrl-single,pins = <
+			J721E_IOPAD(0x238, PIN_OUTPUT, 0) /* (V6) TIMER_IO0 */
 			J721E_IOPAD(0xb4, PIN_DISABLE, 7) /* (AE28) PRG0_PRU0_GPO1.GPIO0_44 */
 		>;
 	};
@@ -1882,6 +1924,13 @@
 	P9_42A_gpio: p9-42a-gpio-pins {
 		pinctrl-single,pins = <
 			J721E_IOPAD(0x1f0, PIN_INPUT, 7) /* (AC2) UART0_CTSn.GPIO0_123 */
+			J721E_IOPAD(0x4c, PIN_DISABLE, 7) /* (AJ21) PRG1_PRU0_GPO17.GPIO0_18 */
+		>;
+	};
+
+	P9_42A_pwm_timer: p9-42a-pwm-timer-pins {
+		pinctrl-single,pins = <
+			J721E_IOPAD(0x1f0, PIN_OUTPUT, 1) /* (AC2) UART0_CTSn.TIMER_IO6 */
 			J721E_IOPAD(0x4c, PIN_DISABLE, 7) /* (AJ21) PRG1_PRU0_GPO17.GPIO0_18 */
 		>;
 	};
