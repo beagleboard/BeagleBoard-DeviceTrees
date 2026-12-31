@@ -69,6 +69,9 @@ schema="$(run dtbs_check)" || { echo "${schema}" ; echo "Error: dtbs_check faile
 relaxed="$(run dt_check_style DT_STYLE_MODE=relaxed)" || ret=1
 strict="$(run dt_check_style DT_STYLE_MODE=strict)" || ret=1
 
+# The style tool also exits with 1 when Python fails, there is nothing to count then
+crash="$(printf '%s\n' "${relaxed}" "${strict}" | grep -A1000 -m1 '^Traceback')"
+
 if [ -n "${details}" ] ; then
 	echo "== dtbs_check"
 	echo "${schema}" | grep -v 'is up to date\.$'
@@ -79,12 +82,25 @@ if [ -n "${details}" ] ; then
 fi
 
 count () { echo "$1" | grep -c "^src/arm64/ti/${board}\.$2:" ; }
+style () { if [ -n "${crash}" ] ; then echo "-" ; else count "$1" dts ; fi ; }
 
 printf '%-32s %10s %14s %14s\n' "board" "dtbs_check" "style relaxed" "style strict"
 for board in ${boards} ; do
 	printf '%-32s %10s %14s %14s\n' "${board}" \
-		"$(count "${schema}" dtb)" "$(count "${relaxed}" dts)" "$(count "${strict}" dts)"
+		"$(count "${schema}" dtb)" "$(style "${relaxed}")" "$(style "${strict}")"
 done
+
+if [ -n "${crash}" ] ; then
+	{
+		echo
+		echo "Error: tools/dt-check-style did not run, the style was not checked:"
+		echo "${crash}" | grep -m1 -E '^[A-Za-z_.]+(Error|Exception)'
+		case "${crash}" in
+		*"No module named 'ruamel"*) echo "Install it with: sudo apt install python3-ruamel.yaml" ;;
+		esac
+	} >&2
+	exit 1
+fi
 
 [ ${ret} = 0 ] || echo "Error: dt_fix_style or dt_check_style failed" >&2
 exit ${ret}
