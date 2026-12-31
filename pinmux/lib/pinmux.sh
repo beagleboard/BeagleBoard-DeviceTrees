@@ -210,6 +210,10 @@ find_pin () {
 		MDIO*|MMC*|OSPI*|RGMII*|RMII*|VOUT*|VPFE*|PRG*_RGMII*)
 			unset print_dts
 		;;
+		#an overlay needs all pins of these together
+		EQEP*|SPI0*|SPI2*)
+			unset print_dts
+		;;
 		#internal functions of the PRU
 		PR*_ECAP*_SYNC*|PR*_IEP*|PRG*_PWM*|PR*_UART*)
 			unset print_dts
@@ -240,12 +244,6 @@ find_pin () {
 			if [ "x${name_a: -1}" = "xB" ] ; then
 				pwm_export="1"
 			fi
-		;;
-		EQEP0_*|EQEP1_*)
-			type="eqep"
-		;;
-		EQEP2*)
-			unset print_dts
 		;;
 		GPIO*)
 			type="gpio"
@@ -286,12 +284,6 @@ find_pin () {
 		PR*_PRU1_GPO*)
 			type="pru1out"
 			PIN_a="PIN_OUTPUT"
-		;;
-		SPI0*)
-			unset print_dts
-		;;
-		SPI2*)
-			type="spi"
 		;;
 		UART*_TXD)
 			PIN_a="PIN_OUTPUT"
