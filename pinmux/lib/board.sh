@@ -69,8 +69,10 @@ pin () {
 
 # pin_group <label> <node label>...
 #
-# One more node with the pads of other generated nodes, for pins which are always used
-# together. The pads have to be in the same domain (main or mcu).
+# One node with the pads of other generated nodes, for pins which are always used
+# together. It replaces these nodes, but they can be in more than one group. Only the
+# RX nodes of the UARTs are kept, for a receiver which does not need TX. The pads have
+# to be in the same domain (main or mcu).
 pin_group () {
 	if [[ ! "$1" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] ; then
 		echo "error: [$1] is not a valid device tree label" >&2
@@ -108,6 +110,18 @@ generate_group () {
 		echo "	};"
 		echo ""
 	} >> ${file}-${core}-pinmux.txt
+}
+
+# remove the nodes which are in a group, but not RX, called when all groups are written
+remove_grouped_nodes () {
+	local group member
+
+	for group in "${pin_groups[@]}" ; do
+		for member in ${group#* } ; do
+			[[ "${member}" == *_rxd ]] && continue
+			sed -i "/^	${member}: /,/^$/d" ${file}-main-pinmux.txt ${file}-mcu-pinmux.txt
+		done
+	done
 }
 
 # generate one pin, called when all pins are known, to find the shared ones
@@ -177,6 +191,8 @@ board_finish () {
 		echo "error: repeated labels:" ${repeated} >&2
 		exit 1
 	fi
+
+	remove_grouped_nodes
 
 	{
 		cat ${file}-pinmux.txt
