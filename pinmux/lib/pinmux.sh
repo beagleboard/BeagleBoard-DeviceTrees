@@ -248,6 +248,24 @@ find_pin () {
 		GPIO*)
 			type="gpio"
 			;;
+		MCAN*_TX)
+			PIN_a="PIN_OUTPUT"
+			type=$(echo ${name_a} | awk '{print tolower($0)}' | sed 's/_/-/g' || true)
+		;;
+		MCAN*_RX)
+			type=$(echo ${name_a} | awk '{print tolower($0)}' | sed 's/_/-/g' || true)
+		;;
+		MCU_MCAN*_TX)
+			iopad="${mcu_iopad}"
+			PIN_a="PIN_OUTPUT"
+			type=$(echo ${name_a} | awk '{print tolower($0)}' | sed 's/_/-/g' || true)
+			core="mcu"
+		;;
+		MCU_MCAN*_RX)
+			iopad="${mcu_iopad}"
+			type=$(echo ${name_a} | awk '{print tolower($0)}' | sed 's/_/-/g' || true)
+			core="mcu"
+		;;
 		MCU_GPIO*)
 			iopad="${mcu_iopad}"
 			type="gpio"
