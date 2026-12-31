@@ -128,6 +128,15 @@ board_start
 #mcu_mcan0   P9_19 (B3)   P9_20 (D6)   SEL5=B             I2C2, UART4 on P9_19/20
 #mcu_mcan1   P9_12 (D4)   P9_15 (E5)   SEL7=A, SEL3=B     UART5 on P9_12, LCD24
 
+#SPI buses. Each has a group with CLK, one chip select, D0 and D1. The driver reads on D0 and
+#writes on D1, an overlay can swap this with ti,pindir-d0-out-d1-in.
+#Bus        CLK          CS           D0           D1           Switches  Not usable then
+#main_spi0  P9_22 (A14)  P9_17 (A13)  P9_21 (B13)  P9_18 (B14)  SEL8=A    I2C1, SPI2, UART1 on P9_17/18
+#main_spi1  P9_31 (J25)  P9_28 (J23)  P9_30 (H25)  P9_29 (J22)  SEL7=A    UART6 on P9_28/31
+#main_spi2  P9_18 (A17)  P9_17 (B17)  P9_22 (B19)  P9_21 (A19)  SEL8=B    SPI0, I2C1, UART1 on P9_17/18
+#These use CS0, only main_spi2 uses CS1. More chip selects: main_spi0 CS1 on P9_15 (C13, SEL3=A),
+#main_spi1 CS1 on P9_42 (H21, SEL9=B) or P9_27 (H21, SEL10=B).
+
 #RC receiver inputs, for example for ArduPilot. The PocketBeagle 2 cape uses PR0_ECAP0, the PRU
 #firmware has to decode the pulses there. Do not connect a receiver with a 5V signal.
 #Input       Pin           Mode  Switches  Notes
@@ -310,5 +319,9 @@ pin_group P8_37_P8_38_wkup_uart0 P8_37_C5_wkup_uart0_txd P8_38_B4_wkup_uart0_rxd
 pin_group P9_24_P9_26_mcan0 P9_24_E15_mcan0_rx P9_26_C15_mcan0_tx
 pin_group P9_19_P9_20_mcu_mcan0 P9_19_B3_mcu_mcan0_rx P9_20_D6_mcu_mcan0_tx
 pin_group P9_12_P9_15_mcu_mcan1 P9_12_D4_mcu_mcan1_rx P9_15_E5_mcu_mcan1_tx
+
+pin_group P9_spi0 P9_22_A14_spi0_clk P9_17_A13_spi0_cs0 P9_21_B13_spi0_d0 P9_18_B14_spi0_d1
+pin_group P9_spi1 P9_31_J25_spi1_clk P9_28_J23_spi1_cs0 P9_30_H25_spi1_d0 P9_29_spi1_d1
+pin_group P9_spi2 P9_18_A17_spi2_clk P9_17_B17_spi2_cs1 P9_22_B19_spi2_d0 P9_21_A19_spi2_d1
 
 board_finish
