@@ -468,7 +468,16 @@
 		gpio-controller;
 		#gpio-cells = <2>;
 
-		/* The switches have no pull resistors, low is I2C2 on P9_19 and P9_20. */
+		/* EXP_SW_SEL* have no pull resistors, so set the important ones here. */
+
+		/* Low is GPIO on P8_18 and P8_26, high connects both pins to GND. */
+		exp_sw_sel4: exp-sw-sel4-hog {
+			gpio-hog;
+			gpios = <3 GPIO_ACTIVE_HIGH>;
+			output-low;
+		};
+
+		/* Low is I2C2 on P9_19 and P9_20, high is MCU_MCAN0. */
 		exp_sw_sel5: exp-sw-sel5-hog {
 			gpio-hog;
 			gpios = <4 GPIO_ACTIVE_HIGH>;
