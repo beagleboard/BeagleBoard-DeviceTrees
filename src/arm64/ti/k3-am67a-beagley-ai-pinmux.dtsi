@@ -653,31 +653,7 @@
 		>;
 	};
 
-	/* I2C PMIC and eeprom */
-	hat_27_i2c: hat-27-i2c-pins {
-		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x050, PIN_INPUT_PULLUP, 0) /* (D11) WKUP_I2C0_SDA */
-		>;
-	};
-
-	hat_27_gpio: hat-27-gpio-pins {
-		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x050, PIN_INPUT, 7) /* (D11) WKUP_I2C0_SDA.MCU_GPIO0_20 */
-		>;
-	};
-
-	/* I2C PMIC and eeprom */
-	hat_28_i2c: hat-28-i2c-pins {
-		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x04C, PIN_INPUT_PULLUP, 0) /* (B9) WKUP_I2C0_SCL */
-		>;
-	};
-
-	hat_28_gpio: hat-28-gpio-pins {
-		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x04C, PIN_INPUT, 7) /* (B9) WKUP_I2C0_SCL.MCU_GPIO0_19 */
-		>;
-	};
+	/* hat_27 and hat_28: wkup_i2c0 of the PMIC and eeprom, only set in the .dts */
 
 	wifi_32k_clk: mcu-clk-out-default-pins {
 		pinctrl-single,pins = <
