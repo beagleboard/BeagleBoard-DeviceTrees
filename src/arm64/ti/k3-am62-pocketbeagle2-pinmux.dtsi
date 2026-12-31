@@ -76,34 +76,6 @@
 		bootph-all;
 	};
 
-	main_gpio0_pins_default: main-gpio0-default-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00c8, PIN_INPUT, 7) /* (Y25) VOUT0_DATA4.GPIO0_49 */
-			AM62X_IOPAD(0x00cc, PIN_INPUT, 7) /* (Y24) VOUT0_DATA5.GPIO0_50 */
-			AM62X_IOPAD(0x00d0, PIN_INPUT, 7) /* (Y23) VOUT0_DATA6.GPIO0_51 */
-			AM62X_IOPAD(0x00d4, PIN_INPUT, 7) /* (AA25) VOUT0_DATA7.GPIO0_52 */
-			AM62X_IOPAD(0x00d8, PIN_INPUT, 7) /* (V21) VOUT0_DATA8.GPIO0_53 */
-			AM62X_IOPAD(0x0100, PIN_INPUT, 7) /* (AC25) VOUT0_VSYNC.GPIO0_63 */
-		>;
-	};
-
-	main_gpio1_pins_default: main-gpio1-default-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01a0, PIN_INPUT, 7) /* (E18) MCASP0_AXR0.GPIO1_10 */
-			AM62X_IOPAD(0x01a8, PIN_INPUT, 7) /* (D20) MCASP0_AFSX.GPIO1_12 */
-			AM62X_IOPAD(0x0180, PIN_INPUT, 7) /* (AD23) RGMII2_RXC.GPIO1_2 */
-		>;
-	};
-
-	main_spi2_pins_gpio: main-spi2-gpio-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0194, PIN_INPUT, 7) /* (B19) MCASP0_AXR3.GPIO1_7 */
-			AM62X_IOPAD(0x0198, PIN_INPUT, 7) /* (A19) MCASP0_AXR2.GPIO1_8 */
-			AM62X_IOPAD(0x01ac, PIN_INPUT, 7) /* (E19) MCASP0_AFSR.GPIO1_13 */
-			AM62X_IOPAD(0x01b0, PIN_INPUT, 7) /* (A20) MCASP0_ACLKR.GPIO1_14 */
-		>;
-	};
-
 
 	ecap2_pins_default: ecap2-default-pins {
 		pinctrl-single,pins = <
@@ -579,8 +551,6 @@
 };
 
 &main_gpio0 {
-	//pinctrl-names = "default";
-	//pinctrl-0 = <&main_gpio0_pins_default>;
 	gpio-line-names = "", "", "",	/* 0-2 */
 			  "USR_LED_4", "USR_LED_3", "USR_LED_2",	/* 3-5 */
 			  "USR_LED_1", "", "",	/* 6-8 */
@@ -616,8 +586,6 @@
 };
 
 &main_gpio1 {
-	//pinctrl-names = "default";
-	//pinctrl-0 = <&main_gpio1_pins_default>;
 	gpio-line-names = "P2.19", "P1.19/AIN0", "P1.34",	/* 0-2 */
 			  "P1.27/AIN4", "P1.25/AIN3", "P1.23/AIN2",	/* 3-5 */
 			  "P1.21/AIN1", "P1.10(B19)", "P1.12(A19)",	/* 6-8 */
