@@ -29,6 +29,15 @@ board_start
 #(0x68). Any other use of these pins breaks the board, so they have no nodes here. Only
 #wkup_i2c0_pins_default in the .dts sets them.
 
+#UART pairs, RX and TX as seen from the SoC. Each has a group with both pins.
+#Bus         RX            TX            Shared with
+#main_uart1  hat_10 (C27)  hat_08 (F24)  SPI2, EHRPWM0
+#main_uart6  hat_36 (A25)  hat_11 (A26)  SPI2, ECAP1, ECAP2, UART1 CTSn and RTSn
+#main_uart6  hat_07 (W26)  hat_11 (A26)  SPI2, ECAP2, UART1 RTSn
+#wkup_uart0  hat_26 (B3)   hat_18 (C8)   -
+#wkup_uart0 is reserved for the Device Manager firmware. The debug console is main_uart0, it is
+#not on the header.
+
 #1: 3v3
 #2: 5V power
 pin hat_03 E11  GPIO2
@@ -72,5 +81,10 @@ pin hat_40 B25  GPIO21
 
 pin_group hat_03_hat_05_mcu_i2c0 hat_05_i2c hat_03_i2c
 pin_group hat_15_hat_22_i2c4 hat_15_i2c hat_22_i2c
+
+pin_group hat_08_hat_10_uart1 hat_08_uart1_txd hat_10_uart1_rxd
+pin_group hat_11_hat_36_uart6 hat_11_uart6_txd hat_36_uart6_rxd
+pin_group hat_07_hat_11_uart6 hat_07_uart6_rxd hat_11_uart6_txd
+pin_group hat_18_hat_26_wkup_uart0 hat_18_wkup_uart0_txd hat_26_wkup_uart0_rxd
 
 board_finish
