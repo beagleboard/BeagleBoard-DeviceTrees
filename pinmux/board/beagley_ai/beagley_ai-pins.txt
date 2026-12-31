@@ -18,7 +18,7 @@ hat_05:MCU_GPIO0:B13:MCU_GPIO0_17:7::
 ##################
 hat_07
 debug-W26-W26-76
-devicePinID_a=ID_2071,ball_a=W26,powerDomainID_a=ID_1939
+devicePinID_a=ID_2080,ball_a=W26,powerDomainID_a=ID_1939
 name_a=GPMC0_WAIT1
 controlRegisterOffset_a=0x409C
 hat_07:GPMC0:W26:GPMC0_WAIT1:0::
@@ -28,10 +28,11 @@ hat_07:USART6:W26:UART6_RXD:3::
 hat_07:SYSTEM0:W26:AUDIO_EXT_REFCLK2:4::
 hat_07:GPIO0:W26:GPIO0_38:7::
 hat_07:EQEP2:W26:EQEP2_I:8::
+hat_07:DSS1:W26:VOUT1_EXTPCLKIN:17::
 ##################
 hat_08
 debug-F24-F24-132
-devicePinID_a=ID_2408,ball_a=F24,powerDomainID_a=ID_2361
+devicePinID_a=ID_2438,ball_a=F24,powerDomainID_a=ID_2391
 name_a=MCASP0_ACLKR
 controlRegisterOffset_a=0x41B0
 hat_08:MCASP0:F24:MCASP0_ACLKR:0::
@@ -43,7 +44,7 @@ hat_08:EQEP1:F24:EQEP1_I:8::
 ##################
 hat_10
 debug-C27-C27-131
-devicePinID_a=ID_2402,ball_a=C27,powerDomainID_a=ID_2361
+devicePinID_a=ID_2432,ball_a=C27,powerDomainID_a=ID_2391
 name_a=MCASP0_AFSR
 controlRegisterOffset_a=0x41AC
 hat_10:MCASP0:C27:MCASP0_AFSR:0::
@@ -55,7 +56,7 @@ hat_10:EQEP1:C27:EQEP1_S:8::
 ##################
 hat_11
 debug-A26-A26-126
-devicePinID_a=ID_2374,ball_a=A26,powerDomainID_a=ID_2361
+devicePinID_a=ID_2404,ball_a=A26,powerDomainID_a=ID_2391
 name_a=MCASP0_AXR2
 controlRegisterOffset_a=0x4198
 hat_11:MCASP0:A26:MCASP0_AXR2:0::
@@ -68,7 +69,7 @@ hat_11:EQEP0:A26:EQEP0_B:8::
 ##################
 hat_12
 debug-D25-D25-129
-devicePinID_a=ID_2391,ball_a=D25,powerDomainID_a=ID_2361
+devicePinID_a=ID_2421,ball_a=D25,powerDomainID_a=ID_2391
 name_a=MCASP0_ACLKX
 controlRegisterOffset_a=0x41A4
 hat_12:MCASP0:D25:MCASP0_ACLKX:0::
@@ -79,7 +80,7 @@ hat_12:EQEP1:D25:EQEP1_A:8::
 ##################
 hat_13
 debug-N22-N22-71
-devicePinID_a=ID_2050,ball_a=N22,powerDomainID_a=ID_1939
+devicePinID_a=ID_2059,ball_a=N22,powerDomainID_a=ID_1939
 name_a=GPMC0_OEn_REn
 controlRegisterOffset_a=0x4088
 hat_13:GPMC0:N22:GPMC0_OEn_REn:0::
@@ -89,7 +90,7 @@ hat_13:GPIO0:N22:GPIO0_33:7::
 ##################
 hat_15
 debug-R27-R27-79
-devicePinID_a=ID_2092,ball_a=R27,powerDomainID_a=ID_1939
+devicePinID_a=ID_2102,ball_a=R27,powerDomainID_a=ID_1939
 name_a=GPMC0_CSn0
 controlRegisterOffset_a=0x40A8
 hat_15:GPMC0:R27:GPMC0_CSn0:0::
@@ -135,7 +136,7 @@ hat_21:MCU_GPIO0:C11:MCU_GPIO0_4:7::
 ##################
 hat_22
 debug-P21-P21-80
-devicePinID_a=ID_2099,ball_a=P21,powerDomainID_a=ID_1939
+devicePinID_a=ID_2109,ball_a=P21,powerDomainID_a=ID_1939
 name_a=GPMC0_CSn1
 controlRegisterOffset_a=0x40AC
 hat_22:GPMC0:P21:GPMC0_CSn1:0::
@@ -188,7 +189,7 @@ hat_28:MCU_GPIO0:B9:MCU_GPIO0_19:7::
 ##################
 hat_29
 debug-B20-B20-133
-devicePinID_a=ID_2414,ball_a=B20,powerDomainID_a=ID_2361
+devicePinID_a=ID_2444,ball_a=B20,powerDomainID_a=ID_2391
 name_a=SPI0_CS0
 controlRegisterOffset_a=0x41B4
 hat_29:SPI0:B20:SPI0_CS0:0::
@@ -197,7 +198,7 @@ hat_29:GPIO1:B20:GPIO1_15:7::
 ##################
 hat_31
 debug-D20-D20-135
-devicePinID_a=ID_2426,ball_a=D20,powerDomainID_a=ID_2361
+devicePinID_a=ID_2456,ball_a=D20,powerDomainID_a=ID_2391
 name_a=SPI0_CLK
 controlRegisterOffset_a=0x41BC
 hat_31:SPI0:D20:SPI0_CLK:0::
@@ -207,7 +208,7 @@ hat_31:GPIO1:D20:GPIO1_17:7::
 ##################
 hat_32
 debug-C20-C20-134
-devicePinID_a=ID_2418,ball_a=C20,powerDomainID_a=ID_2361
+devicePinID_a=ID_2448,ball_a=C20,powerDomainID_a=ID_2391
 name_a=SPI0_CS1
 controlRegisterOffset_a=0x41B8
 hat_32:SPI0:C20:SPI0_CS1:0::
@@ -220,7 +221,7 @@ hat_32:EHRPWM:C20:EHRPWM_TZn_IN5:9::
 ##################
 hat_33
 debug-E19-E19-136
-devicePinID_a=ID_2430,ball_a=E19,powerDomainID_a=ID_2361
+devicePinID_a=ID_2460,ball_a=E19,powerDomainID_a=ID_2391
 name_a=SPI0_D0
 controlRegisterOffset_a=0x41C0
 hat_33:SPI0:E19:SPI0_D0:0::
@@ -230,7 +231,7 @@ hat_33:GPIO1:E19:GPIO1_18:7::
 ##################
 hat_35
 debug-C26-C26-130
-devicePinID_a=ID_2397,ball_a=C26,powerDomainID_a=ID_2361
+devicePinID_a=ID_2427,ball_a=C26,powerDomainID_a=ID_2391
 name_a=MCASP0_AFSX
 controlRegisterOffset_a=0x41A8
 hat_35:MCASP0:C26:MCASP0_AFSX:0::
@@ -241,7 +242,7 @@ hat_35:EQEP1:C26:EQEP1_B:8::
 ##################
 hat_36
 debug-A25-A25-125
-devicePinID_a=ID_2360,ball_a=A25,powerDomainID_a=ID_2361
+devicePinID_a=ID_2390,ball_a=A25,powerDomainID_a=ID_2391
 name_a=MCASP0_AXR3
 controlRegisterOffset_a=0x4194
 hat_36:MCASP0:A25:MCASP0_AXR3:0::
@@ -254,7 +255,7 @@ hat_36:EQEP0:A25:EQEP0_A:8::
 ##################
 hat_37
 debug-P26-P26-74
-devicePinID_a=ID_2062,ball_a=P26,powerDomainID_a=ID_1939
+devicePinID_a=ID_2071,ball_a=P26,powerDomainID_a=ID_1939
 name_a=GPMC0_BE1n
 controlRegisterOffset_a=0x4094
 hat_37:GPMC0:P26:GPMC0_BE1n:0::
@@ -264,7 +265,7 @@ hat_37:GPIO0:P26:GPIO0_36:7::
 ##################
 hat_38
 debug-F23-F23-128
-devicePinID_a=ID_2387,ball_a=F23,powerDomainID_a=ID_2361
+devicePinID_a=ID_2417,ball_a=F23,powerDomainID_a=ID_2391
 name_a=MCASP0_AXR0
 controlRegisterOffset_a=0x41A0
 hat_38:MCASP0:F23:MCASP0_AXR0:0::
@@ -275,7 +276,7 @@ hat_38:EQEP0:F23:EQEP0_I:8::
 ##################
 hat_40
 debug-B25-B25-127
-devicePinID_a=ID_2382,ball_a=B25,powerDomainID_a=ID_2361
+devicePinID_a=ID_2412,ball_a=B25,powerDomainID_a=ID_2391
 name_a=MCASP0_AXR1
 controlRegisterOffset_a=0x419C
 hat_40:MCASP0:B25:MCASP0_AXR1:0::

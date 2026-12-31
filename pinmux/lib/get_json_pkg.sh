@@ -19,13 +19,13 @@ fi
 json_dir="$1"
 json_file="$2"
 
-###Offline: https://www.ti.com/tool/download/SYSCONFIG/1.22.0.3893
-#dl_file="https://dr-download.ti.com/software-development/ide-configuration-compiler-or-debugger/MD-nsUM6f7Vvb/1.22.0.3893/sysconfig-1.22.0_3893-setup.run"
-#wfile="sysconfig-1.22.0_3893-setup.run"
-
 ###Offline: https://www.ti.com/tool/download/SYSCONFIG/1.23.2.4156
-dl_file="https://dr-download.ti.com/software-development/ide-configuration-compiler-or-debugger/MD-nsUM6f7Vvb/1.23.2.4156/sysconfig-1.23.2_4156-setup.run"
-wfile="sysconfig-1.23.2_4156-setup.run"
+#dl_file="https://dr-download.ti.com/software-development/ide-configuration-compiler-or-debugger/MD-nsUM6f7Vvb/1.23.2.4156/sysconfig-1.23.2_4156-setup.run"
+#wfile="sysconfig-1.23.2_4156-setup.run"
+
+###Offline: https://www.ti.com/tool/download/SYSCONFIG/1.24.2.4234
+dl_file="https://dr-download.ti.com/software-development/ide-configuration-compiler-or-debugger/MD-nsUM6f7Vvb/1.24.2.4234/sysconfig-1.24.2_4234-setup.run"
+wfile="sysconfig-1.24.2_4234-setup.run"
 
 if [ -d ./tmp/ ] ; then
 	rm -rf ./tmp/ || true
