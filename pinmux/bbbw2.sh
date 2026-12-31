@@ -121,6 +121,13 @@ board_start
 #main_uart1 is reserved for the TIFS firmware. wkup_uart0 is used by the Device Manager firmware
 #on PocketBeagle 2, check this before using it.
 
+#CAN pairs, all three can be used at the same time. Each has a group with both pins, and needs a
+#CAN transceiver.
+#Bus         RX           TX           Switches           Not usable then
+#main_mcan0  P9_24 (E15)  P9_26 (C15)  SEL11=A, SEL12=A   UART5 and I2C0 on P9_24/26
+#mcu_mcan0   P9_19 (B3)   P9_20 (D6)   SEL5=B             I2C2, UART4 on P9_19/20
+#mcu_mcan1   P9_12 (D4)   P9_15 (E5)   SEL7=A, SEL3=B     UART5 on P9_12, LCD24
+
 #RC receiver inputs, for example for ArduPilot. The PocketBeagle 2 cape uses PR0_ECAP0, the PRU
 #firmware has to decode the pulses there. Do not connect a receiver with a 5V signal.
 #Input       Pin           Mode  Switches  Notes
@@ -299,5 +306,9 @@ pin_group P9_28_P9_31_uart6 P9_28_J23_uart6_rxd P9_31_J25_uart6_txd
 pin_group P8_37_P8_38_uart6 P8_37_V21_uart6_rxd P8_38_W21_uart6_txd
 pin_group P8_18_P9_25_uart6 P8_18_uart6_rxd P9_25_uart6_txd
 pin_group P8_37_P8_38_wkup_uart0 P8_37_C5_wkup_uart0_txd P8_38_B4_wkup_uart0_rxd
+
+pin_group P9_24_P9_26_mcan0 P9_24_E15_mcan0_rx P9_26_C15_mcan0_tx
+pin_group P9_19_P9_20_mcu_mcan0 P9_19_B3_mcu_mcan0_rx P9_20_D6_mcu_mcan0_tx
+pin_group P9_12_P9_15_mcu_mcan1 P9_12_D4_mcu_mcan1_rx P9_15_E5_mcu_mcan1_tx
 
 board_finish
