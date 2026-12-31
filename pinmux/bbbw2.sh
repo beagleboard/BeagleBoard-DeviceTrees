@@ -162,9 +162,7 @@ pin P8_19_U24    U24  P8_19
 pin P8_19_E19    E19  P8_19
 pin P8_21        AA19
 pin P8_23        AE21
-#TODO: AB22 is P8_25 in the schematic, but the board .dts uses it as MDIO0_MDIO for the
-#Ethernet PHY (mdio0_pins_default), fix this before P8_25 is used.
-pin P8_25        AB22
+#P8_25: AB22, shared with PHY_MDIO, see P8_24
 pin P8_27        AC25
 pin P8_29        AB24
 pin P8_31        Y22
@@ -190,8 +188,8 @@ pin P8_16        R25
 pin P8_18        V25
 pin P8_20        AD22
 pin P8_22        AD23
-#TODO: AD24 is also MDIO0_MDC for the Ethernet PHY in the board .dts, same as P8_25.
-pin P8_24        AD24
+#P8_24: AD24, shared with PHY_MDC. The Ethernet PHY needs this and P8_25 (PHY_MDIO), these are
+#the only balls with MDIO0. Do not use them on the header, so there are no nodes for them.
 #HDMI pin, see above: B20 is HDMI_MCASP0_ACLKX. Also needs SEL4 on side A, side B is GND.
 pin P8_26        B20
 pin P8_28        AC24

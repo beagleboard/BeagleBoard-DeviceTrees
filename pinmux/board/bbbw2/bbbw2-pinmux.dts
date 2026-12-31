@@ -474,18 +474,6 @@
 		>;
 	};
 
-	P8_24_gpio: p8-24-gpio-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0160, PIN_INPUT, 7) /* (AD24) MDIO0_MDC.GPIO0_86 */
-		>;
-	};
-
-	P8_25_gpio: p8-25-gpio-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x015c, PIN_INPUT, 7) /* (AB22) MDIO0_MDIO.GPIO0_85 */
-		>;
-	};
-
 	P8_26_gpio: p8-26-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01a4, PIN_INPUT, 7) /* (B20) MCASP0_ACLKX.GPIO1_11 */
