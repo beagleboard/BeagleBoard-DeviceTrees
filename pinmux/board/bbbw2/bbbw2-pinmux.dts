@@ -12,21 +12,9 @@
 		>;
 	};
 
-	P8_03_gpio_pd: p8-03-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x016c, PIN_INPUT_PULLDOWN, 7) /* (Y18) RGMII2_TD0.GPIO0_89 */
-		>;
-	};
-
 	P8_03_gpio: p8-03-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x016c, PIN_INPUT, 7) /* (Y18) RGMII2_TD0.GPIO0_89 */
-		>;
-	};
-
-	P8_03_gpio_pu: p8-03-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x016c, PIN_INPUT_PULLUP, 7) /* (Y18) RGMII2_TD0.GPIO0_89 */
 		>;
 	};
 
@@ -48,21 +36,9 @@
 		>;
 	};
 
-	P8_04_gpio_pd: p8-04-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0184, PIN_INPUT_PULLDOWN, 7) /* (AE23) RGMII2_RD0.GPIO1_3 */
-		>;
-	};
-
 	P8_04_gpio: p8-04-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0184, PIN_INPUT, 7) /* (AE23) RGMII2_RD0.GPIO1_3 */
-		>;
-	};
-
-	P8_04_gpio_pu: p8-04-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0184, PIN_INPUT_PULLUP, 7) /* (AE23) RGMII2_RD0.GPIO1_3 */
 		>;
 	};
 
@@ -90,21 +66,9 @@
 		>;
 	};
 
-	P8_05_gpio_pd: p8-05-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0170, PIN_INPUT_PULLDOWN, 7) /* (AA18) RGMII2_TD1.GPIO0_90 */
-		>;
-	};
-
 	P8_05_gpio: p8-05-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0170, PIN_INPUT, 7) /* (AA18) RGMII2_TD1.GPIO0_90 */
-		>;
-	};
-
-	P8_05_gpio_pu: p8-05-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0170, PIN_INPUT_PULLUP, 7) /* (AA18) RGMII2_TD1.GPIO0_90 */
 		>;
 	};
 
@@ -132,21 +96,9 @@
 		>;
 	};
 
-	P8_06_gpio_pd: p8-06-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0188, PIN_INPUT_PULLDOWN, 7) /* (AB20) RGMII2_RD1.GPIO1_4 */
-		>;
-	};
-
 	P8_06_gpio: p8-06-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0188, PIN_INPUT, 7) /* (AB20) RGMII2_RD1.GPIO1_4 */
-		>;
-	};
-
-	P8_06_gpio_pu: p8-06-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0188, PIN_INPUT_PULLUP, 7) /* (AB20) RGMII2_RD1.GPIO1_4 */
 		>;
 	};
 
@@ -168,21 +120,9 @@
 		>;
 	};
 
-	P8_07_AD21_gpio_pd: p8-07-ad21-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0174, PIN_INPUT_PULLDOWN, 7) /* (AD21) RGMII2_TD2.GPIO0_91 */
-		>;
-	};
-
 	P8_07_AD21_gpio: p8-07-ad21-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0174, PIN_INPUT, 7) /* (AD21) RGMII2_TD2.GPIO0_91 */
-		>;
-	};
-
-	P8_07_AD21_gpio_pu: p8-07-ad21-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0174, PIN_INPUT_PULLUP, 7) /* (AD21) RGMII2_TD2.GPIO0_91 */
 		>;
 	};
 
@@ -204,21 +144,9 @@
 		>;
 	};
 
-	P8_08_gpio_pd: p8-08-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x018c, PIN_INPUT_PULLDOWN, 7) /* (AC21) RGMII2_RD2.GPIO1_5 */
-		>;
-	};
-
 	P8_08_gpio: p8-08-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x018c, PIN_INPUT, 7) /* (AC21) RGMII2_RD2.GPIO1_5 */
-		>;
-	};
-
-	P8_08_gpio_pu: p8-08-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x018c, PIN_INPUT_PULLUP, 7) /* (AC21) RGMII2_RD2.GPIO1_5 */
 		>;
 	};
 
@@ -240,21 +168,9 @@
 		>;
 	};
 
-	P8_09_AC20_gpio_pd: p8-09-ac20-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0178, PIN_INPUT_PULLDOWN, 7) /* (AC20) RGMII2_TD3.GPIO1_0 */
-		>;
-	};
-
 	P8_09_AC20_gpio: p8-09-ac20-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0178, PIN_INPUT, 7) /* (AC20) RGMII2_TD3.GPIO1_0 */
-		>;
-	};
-
-	P8_09_AC20_gpio_pu: p8-09-ac20-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0178, PIN_INPUT_PULLUP, 7) /* (AC20) RGMII2_TD3.GPIO1_0 */
 		>;
 	};
 
@@ -270,21 +186,9 @@
 		>;
 	};
 
-	P8_10_gpio_pd: p8-10-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0190, PIN_INPUT_PULLDOWN, 7) /* (AE22) RGMII2_RD3.GPIO1_6 */
-		>;
-	};
-
 	P8_10_gpio: p8-10-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0190, PIN_INPUT, 7) /* (AE22) RGMII2_RD3.GPIO1_6 */
-		>;
-	};
-
-	P8_10_gpio_pu: p8-10-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0190, PIN_INPUT_PULLUP, 7) /* (AE22) RGMII2_RD3.GPIO1_6 */
 		>;
 	};
 
@@ -306,21 +210,9 @@
 		>;
 	};
 
-	P8_11_gpio_pd: p8-11-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0064, PIN_INPUT_PULLDOWN, 7) /* (T25) GPMC0_AD10.GPIO0_25 */
-		>;
-	};
-
 	P8_11_gpio: p8-11-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0064, PIN_INPUT, 7) /* (T25) GPMC0_AD10.GPIO0_25 */
-		>;
-	};
-
-	P8_11_gpio_pu: p8-11-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0064, PIN_INPUT_PULLUP, 7) /* (T25) GPMC0_AD10.GPIO0_25 */
 		>;
 	};
 
@@ -355,21 +247,9 @@
 		>;
 	};
 
-	P8_12_gpio_pd: p8-12-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0068, PIN_INPUT_PULLDOWN, 7) /* (R21) GPMC0_AD11.GPIO0_26 */
-		>;
-	};
-
 	P8_12_gpio: p8-12-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0068, PIN_INPUT, 7) /* (R21) GPMC0_AD11.GPIO0_26 */
-		>;
-	};
-
-	P8_12_gpio_pu: p8-12-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0068, PIN_INPUT_PULLUP, 7) /* (R21) GPMC0_AD11.GPIO0_26 */
 		>;
 	};
 
@@ -403,21 +283,9 @@
 		>;
 	};
 
-	P8_13_A20_gpio_pd: p8-13-a20-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01b0, PIN_INPUT_PULLDOWN, 7) /* (A20) MCASP0_ACLKR.GPIO1_14 */
-		>;
-	};
-
 	P8_13_A20_gpio: p8-13-a20-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01b0, PIN_INPUT, 7) /* (A20) MCASP0_ACLKR.GPIO1_14 */
-		>;
-	};
-
-	P8_13_A20_gpio_pu: p8-13-a20-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01b0, PIN_INPUT_PULLUP, 7) /* (A20) MCASP0_ACLKR.GPIO1_14 */
 		>;
 	};
 
@@ -459,21 +327,9 @@
 		>;
 	};
 
-	P8_13_U25_gpio_pd: p8-13-u25-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0074, PIN_INPUT_PULLDOWN, 7) /* (U25) GPMC0_AD14.GPIO0_29 */
-		>;
-	};
-
 	P8_13_U25_gpio: p8-13-u25-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0074, PIN_INPUT, 7) /* (U25) GPMC0_AD14.GPIO0_29 */
-		>;
-	};
-
-	P8_13_U25_gpio_pu: p8-13-u25-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0074, PIN_INPUT_PULLUP, 7) /* (U25) GPMC0_AD14.GPIO0_29 */
 		>;
 	};
 
@@ -501,21 +357,9 @@
 		>;
 	};
 
-	P8_14_gpio_pd: p8-14-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0070, PIN_INPUT_PULLDOWN, 7) /* (T24) GPMC0_AD13.GPIO0_28 */
-		>;
-	};
-
 	P8_14_gpio: p8-14-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0070, PIN_INPUT, 7) /* (T24) GPMC0_AD13.GPIO0_28 */
-		>;
-	};
-
-	P8_14_gpio_pu: p8-14-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0070, PIN_INPUT_PULLUP, 7) /* (T24) GPMC0_AD13.GPIO0_28 */
 		>;
 	};
 
@@ -550,21 +394,9 @@
 		>;
 	};
 
-	P8_15_gpio_pd: p8-15-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x005c, PIN_INPUT_PULLDOWN, 7) /* (R24) GPMC0_AD8.GPIO0_23 */
-		>;
-	};
-
 	P8_15_gpio: p8-15-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x005c, PIN_INPUT, 7) /* (R24) GPMC0_AD8.GPIO0_23 */
-		>;
-	};
-
-	P8_15_gpio_pu: p8-15-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x005c, PIN_INPUT_PULLUP, 7) /* (R24) GPMC0_AD8.GPIO0_23 */
 		>;
 	};
 
@@ -599,21 +431,9 @@
 		>;
 	};
 
-	P8_16_gpio_pd: p8-16-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0060, PIN_INPUT_PULLDOWN, 7) /* (R25) GPMC0_AD9.GPIO0_24 */
-		>;
-	};
-
 	P8_16_gpio: p8-16-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0060, PIN_INPUT, 7) /* (R25) GPMC0_AD9.GPIO0_24 */
-		>;
-	};
-
-	P8_16_gpio_pu: p8-16-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0060, PIN_INPUT_PULLUP, 7) /* (R25) GPMC0_AD9.GPIO0_24 */
 		>;
 	};
 
@@ -641,21 +461,9 @@
 		>;
 	};
 
-	P8_17_gpio_pd: p8-17-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x006c, PIN_INPUT_PULLDOWN, 7) /* (T22) GPMC0_AD12.GPIO0_27 */
-		>;
-	};
-
 	P8_17_gpio: p8-17-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x006c, PIN_INPUT, 7) /* (T22) GPMC0_AD12.GPIO0_27 */
-		>;
-	};
-
-	P8_17_gpio_pu: p8-17-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x006c, PIN_INPUT_PULLUP, 7) /* (T22) GPMC0_AD12.GPIO0_27 */
 		>;
 	};
 
@@ -677,21 +485,9 @@
 		>;
 	};
 
-	P8_18_gpio_pd: p8-18-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x009c, PIN_INPUT_PULLDOWN, 7) /* (V25) GPMC0_WAIT1.GPIO0_38 */
-		>;
-	};
-
 	P8_18_gpio: p8-18-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x009c, PIN_INPUT, 7) /* (V25) GPMC0_WAIT1.GPIO0_38 */
-		>;
-	};
-
-	P8_18_gpio_pu: p8-18-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x009c, PIN_INPUT_PULLUP, 7) /* (V25) GPMC0_WAIT1.GPIO0_38 */
 		>;
 	};
 
@@ -720,21 +516,9 @@
 		>;
 	};
 
-	P8_19_E19_gpio_pd: p8-19-e19-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01ac, PIN_INPUT_PULLDOWN, 7) /* (E19) MCASP0_AFSR.GPIO1_13 */
-		>;
-	};
-
 	P8_19_E19_gpio: p8-19-e19-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01ac, PIN_INPUT, 7) /* (E19) MCASP0_AFSR.GPIO1_13 */
-		>;
-	};
-
-	P8_19_E19_gpio_pu: p8-19-e19-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01ac, PIN_INPUT_PULLUP, 7) /* (E19) MCASP0_AFSR.GPIO1_13 */
 		>;
 	};
 
@@ -762,21 +546,9 @@
 		>;
 	};
 
-	P8_19_U24_gpio_pd: p8-19-u24-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0078, PIN_INPUT_PULLDOWN, 7) /* (U24) GPMC0_AD15.GPIO0_30 */
-		>;
-	};
-
 	P8_19_U24_gpio: p8-19-u24-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0078, PIN_INPUT, 7) /* (U24) GPMC0_AD15.GPIO0_30 */
-		>;
-	};
-
-	P8_19_U24_gpio_pu: p8-19-u24-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0078, PIN_INPUT_PULLUP, 7) /* (U24) GPMC0_AD15.GPIO0_30 */
 		>;
 	};
 
@@ -804,21 +576,9 @@
 		>;
 	};
 
-	P8_20_gpio_pd: p8-20-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x017c, PIN_INPUT_PULLDOWN, 7) /* (AD22) RGMII2_RX_CTL.GPIO1_1 */
-		>;
-	};
-
 	P8_20_gpio: p8-20-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x017c, PIN_INPUT, 7) /* (AD22) RGMII2_RX_CTL.GPIO1_1 */
-		>;
-	};
-
-	P8_20_gpio_pu: p8-20-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x017c, PIN_INPUT_PULLUP, 7) /* (AD22) RGMII2_RX_CTL.GPIO1_1 */
 		>;
 	};
 
@@ -840,21 +600,9 @@
 		>;
 	};
 
-	P8_21_gpio_pd: p8-21-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0164, PIN_INPUT_PULLDOWN, 7) /* (AA19) RGMII2_TX_CTL.GPIO0_87 */
-		>;
-	};
-
 	P8_21_gpio: p8-21-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0164, PIN_INPUT, 7) /* (AA19) RGMII2_TX_CTL.GPIO0_87 */
-		>;
-	};
-
-	P8_21_gpio_pu: p8-21-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0164, PIN_INPUT_PULLUP, 7) /* (AA19) RGMII2_TX_CTL.GPIO0_87 */
 		>;
 	};
 
@@ -876,21 +624,9 @@
 		>;
 	};
 
-	P8_22_gpio_pd: p8-22-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0180, PIN_INPUT_PULLDOWN, 7) /* (AD23) RGMII2_RXC.GPIO1_2 */
-		>;
-	};
-
 	P8_22_gpio: p8-22-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0180, PIN_INPUT, 7) /* (AD23) RGMII2_RXC.GPIO1_2 */
-		>;
-	};
-
-	P8_22_gpio_pu: p8-22-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0180, PIN_INPUT_PULLUP, 7) /* (AD23) RGMII2_RXC.GPIO1_2 */
 		>;
 	};
 
@@ -912,21 +648,9 @@
 		>;
 	};
 
-	P8_23_gpio_pd: p8-23-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0168, PIN_INPUT_PULLDOWN, 7) /* (AE21) RGMII2_TXC.GPIO0_88 */
-		>;
-	};
-
 	P8_23_gpio: p8-23-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0168, PIN_INPUT, 7) /* (AE21) RGMII2_TXC.GPIO0_88 */
-		>;
-	};
-
-	P8_23_gpio_pu: p8-23-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0168, PIN_INPUT_PULLUP, 7) /* (AE21) RGMII2_TXC.GPIO0_88 */
 		>;
 	};
 
@@ -942,39 +666,15 @@
 		>;
 	};
 
-	P8_24_gpio_pd: p8-24-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0160, PIN_INPUT_PULLDOWN, 7) /* (AD24) MDIO0_MDC.GPIO0_86 */
-		>;
-	};
-
 	P8_24_gpio: p8-24-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0160, PIN_INPUT, 7) /* (AD24) MDIO0_MDC.GPIO0_86 */
 		>;
 	};
 
-	P8_24_gpio_pu: p8-24-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0160, PIN_INPUT_PULLUP, 7) /* (AD24) MDIO0_MDC.GPIO0_86 */
-		>;
-	};
-
-	P8_25_gpio_pd: p8-25-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x015c, PIN_INPUT_PULLDOWN, 7) /* (AB22) MDIO0_MDIO.GPIO0_85 */
-		>;
-	};
-
 	P8_25_gpio: p8-25-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x015c, PIN_INPUT, 7) /* (AB22) MDIO0_MDIO.GPIO0_85 */
-		>;
-	};
-
-	P8_25_gpio_pu: p8-25-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x015c, PIN_INPUT_PULLUP, 7) /* (AB22) MDIO0_MDIO.GPIO0_85 */
 		>;
 	};
 
@@ -990,21 +690,9 @@
 		>;
 	};
 
-	P8_26_gpio_pd: p8-26-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01a4, PIN_INPUT_PULLDOWN, 7) /* (B20) MCASP0_ACLKX.GPIO1_11 */
-		>;
-	};
-
 	P8_26_gpio: p8-26-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01a4, PIN_INPUT, 7) /* (B20) MCASP0_ACLKX.GPIO1_11 */
-		>;
-	};
-
-	P8_26_gpio_pu: p8-26-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01a4, PIN_INPUT_PULLUP, 7) /* (B20) MCASP0_ACLKX.GPIO1_11 */
 		>;
 	};
 
@@ -1020,21 +708,9 @@
 		>;
 	};
 
-	P8_27_gpio_pd: p8-27-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0100, PIN_INPUT_PULLDOWN, 7) /* (AC25) VOUT0_VSYNC.GPIO0_63 */
-		>;
-	};
-
 	P8_27_gpio: p8-27-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0100, PIN_INPUT, 7) /* (AC25) VOUT0_VSYNC.GPIO0_63 */
-		>;
-	};
-
-	P8_27_gpio_pu: p8-27-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0100, PIN_INPUT_PULLUP, 7) /* (AC25) VOUT0_VSYNC.GPIO0_63 */
 		>;
 	};
 
@@ -1062,21 +738,9 @@
 		>;
 	};
 
-	P8_28_gpio_pd: p8-28-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0104, PIN_INPUT_PULLDOWN, 7) /* (AC24) VOUT0_PCLK.GPIO0_64 */
-		>;
-	};
-
 	P8_28_gpio: p8-28-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0104, PIN_INPUT, 7) /* (AC24) VOUT0_PCLK.GPIO0_64 */
-		>;
-	};
-
-	P8_28_gpio_pu: p8-28-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0104, PIN_INPUT_PULLUP, 7) /* (AC24) VOUT0_PCLK.GPIO0_64 */
 		>;
 	};
 
@@ -1104,21 +768,9 @@
 		>;
 	};
 
-	P8_29_gpio_pd: p8-29-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00f8, PIN_INPUT_PULLDOWN, 7) /* (AB24) VOUT0_HSYNC.GPIO0_61 */
-		>;
-	};
-
 	P8_29_gpio: p8-29-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00f8, PIN_INPUT, 7) /* (AB24) VOUT0_HSYNC.GPIO0_61 */
-		>;
-	};
-
-	P8_29_gpio_pu: p8-29-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00f8, PIN_INPUT_PULLUP, 7) /* (AB24) VOUT0_HSYNC.GPIO0_61 */
 		>;
 	};
 
@@ -1146,21 +798,9 @@
 		>;
 	};
 
-	P8_30_gpio_pd: p8-30-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00fc, PIN_INPUT_PULLDOWN, 7) /* (Y20) VOUT0_DE.GPIO0_62 */
-		>;
-	};
-
 	P8_30_gpio: p8-30-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00fc, PIN_INPUT, 7) /* (Y20) VOUT0_DE.GPIO0_62 */
-		>;
-	};
-
-	P8_30_gpio_pu: p8-30-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00fc, PIN_INPUT_PULLUP, 7) /* (Y20) VOUT0_DE.GPIO0_62 */
 		>;
 	};
 
@@ -1188,21 +828,9 @@
 		>;
 	};
 
-	P8_31_gpio_pd: p8-31-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00f0, PIN_INPUT_PULLDOWN, 7) /* (Y22) VOUT0_DATA14.GPIO0_59 */
-		>;
-	};
-
 	P8_31_gpio: p8-31-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00f0, PIN_INPUT, 7) /* (Y22) VOUT0_DATA14.GPIO0_59 */
-		>;
-	};
-
-	P8_31_gpio_pu: p8-31-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00f0, PIN_INPUT_PULLUP, 7) /* (Y22) VOUT0_DATA14.GPIO0_59 */
 		>;
 	};
 
@@ -1230,21 +858,9 @@
 		>;
 	};
 
-	P8_32_gpio_pd: p8-32-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00f4, PIN_INPUT_PULLDOWN, 7) /* (AA21) VOUT0_DATA15.GPIO0_60 */
-		>;
-	};
-
 	P8_32_gpio: p8-32-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00f4, PIN_INPUT, 7) /* (AA21) VOUT0_DATA15.GPIO0_60 */
-		>;
-	};
-
-	P8_32_gpio_pu: p8-32-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00f4, PIN_INPUT_PULLUP, 7) /* (AA21) VOUT0_DATA15.GPIO0_60 */
 		>;
 	};
 
@@ -1272,21 +888,9 @@
 		>;
 	};
 
-	P8_33_AA24_gpio_pd: p8-33-aa24-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00ec, PIN_INPUT_PULLDOWN, 7) /* (AA24) VOUT0_DATA13.GPIO0_58 */
-		>;
-	};
-
 	P8_33_AA24_gpio: p8-33-aa24-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00ec, PIN_INPUT, 7) /* (AA24) VOUT0_DATA13.GPIO0_58 */
-		>;
-	};
-
-	P8_33_AA24_gpio_pu: p8-33-aa24-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00ec, PIN_INPUT_PULLUP, 7) /* (AA24) VOUT0_DATA13.GPIO0_58 */
 		>;
 	};
 
@@ -1320,21 +924,9 @@
 		>;
 	};
 
-	P8_33_P25_gpio_pd: p8-33-p25-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x007c, PIN_INPUT_PULLDOWN, 7) /* (P25) GPMC0_CLK.GPIO0_31 */
-		>;
-	};
-
 	P8_33_P25_gpio: p8-33-p25-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x007c, PIN_INPUT, 7) /* (P25) GPMC0_CLK.GPIO0_31 */
-		>;
-	};
-
-	P8_33_P25_gpio_pu: p8-33-p25-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x007c, PIN_INPUT_PULLUP, 7) /* (P25) GPMC0_CLK.GPIO0_31 */
 		>;
 	};
 
@@ -1350,21 +942,9 @@
 		>;
 	};
 
-	P8_34_gpio_pd: p8-34-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00e4, PIN_INPUT_PULLDOWN, 7) /* (AA23) VOUT0_DATA11.GPIO0_56 */
-		>;
-	};
-
 	P8_34_gpio: p8-34-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00e4, PIN_INPUT, 7) /* (AA23) VOUT0_DATA11.GPIO0_56 */
-		>;
-	};
-
-	P8_34_gpio_pu: p8-34-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00e4, PIN_INPUT_PULLUP, 7) /* (AA23) VOUT0_DATA11.GPIO0_56 */
 		>;
 	};
 
@@ -1392,21 +972,9 @@
 		>;
 	};
 
-	P8_35_gpio_pd: p8-35-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00e8, PIN_INPUT_PULLDOWN, 7) /* (AB25) VOUT0_DATA12.GPIO0_57 */
-		>;
-	};
-
 	P8_35_gpio: p8-35-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00e8, PIN_INPUT, 7) /* (AB25) VOUT0_DATA12.GPIO0_57 */
-		>;
-	};
-
-	P8_35_gpio_pu: p8-35-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00e8, PIN_INPUT_PULLUP, 7) /* (AB25) VOUT0_DATA12.GPIO0_57 */
 		>;
 	};
 
@@ -1434,21 +1002,9 @@
 		>;
 	};
 
-	P8_36_gpio_pd: p8-36-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00e0, PIN_INPUT_PULLDOWN, 7) /* (V20) VOUT0_DATA10.GPIO0_55 */
-		>;
-	};
-
 	P8_36_gpio: p8-36-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00e0, PIN_INPUT, 7) /* (V20) VOUT0_DATA10.GPIO0_55 */
-		>;
-	};
-
-	P8_36_gpio_pu: p8-36-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00e0, PIN_INPUT_PULLUP, 7) /* (V20) VOUT0_DATA10.GPIO0_55 */
 		>;
 	};
 
@@ -1483,21 +1039,9 @@
 		>;
 	};
 
-	P8_37_V21_gpio_pd: p8-37-v21-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00d8, PIN_INPUT_PULLDOWN, 7) /* (V21) VOUT0_DATA8.GPIO0_53 */
-		>;
-	};
-
 	P8_37_V21_gpio: p8-37-v21-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00d8, PIN_INPUT, 7) /* (V21) VOUT0_DATA8.GPIO0_53 */
-		>;
-	};
-
-	P8_37_V21_gpio_pu: p8-37-v21-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00d8, PIN_INPUT_PULLUP, 7) /* (V21) VOUT0_DATA8.GPIO0_53 */
 		>;
 	};
 
@@ -1531,21 +1075,9 @@
 		>;
 	};
 
-	P8_38_W21_gpio_pd: p8-38-w21-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00dc, PIN_INPUT_PULLDOWN, 7) /* (W21) VOUT0_DATA9.GPIO0_54 */
-		>;
-	};
-
 	P8_38_W21_gpio: p8-38-w21-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00dc, PIN_INPUT, 7) /* (W21) VOUT0_DATA9.GPIO0_54 */
-		>;
-	};
-
-	P8_38_W21_gpio_pu: p8-38-w21-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00dc, PIN_INPUT_PULLUP, 7) /* (W21) VOUT0_DATA9.GPIO0_54 */
 		>;
 	};
 
@@ -1579,21 +1111,9 @@
 		>;
 	};
 
-	P8_39_gpio_pd: p8-39-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00d0, PIN_INPUT_PULLDOWN, 7) /* (Y23) VOUT0_DATA6.GPIO0_51 */
-		>;
-	};
-
 	P8_39_gpio: p8-39-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00d0, PIN_INPUT, 7) /* (Y23) VOUT0_DATA6.GPIO0_51 */
-		>;
-	};
-
-	P8_39_gpio_pu: p8-39-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00d0, PIN_INPUT_PULLUP, 7) /* (Y23) VOUT0_DATA6.GPIO0_51 */
 		>;
 	};
 
@@ -1634,21 +1154,9 @@
 		>;
 	};
 
-	P8_40_gpio_pd: p8-40-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00d4, PIN_INPUT_PULLDOWN, 7) /* (AA25) VOUT0_DATA7.GPIO0_52 */
-		>;
-	};
-
 	P8_40_gpio: p8-40-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00d4, PIN_INPUT, 7) /* (AA25) VOUT0_DATA7.GPIO0_52 */
-		>;
-	};
-
-	P8_40_gpio_pu: p8-40-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00d4, PIN_INPUT_PULLUP, 7) /* (AA25) VOUT0_DATA7.GPIO0_52 */
 		>;
 	};
 
@@ -1682,21 +1190,9 @@
 		>;
 	};
 
-	P8_41_gpio_pd: p8-41-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00c8, PIN_INPUT_PULLDOWN, 7) /* (Y25) VOUT0_DATA4.GPIO0_49 */
-		>;
-	};
-
 	P8_41_gpio: p8-41-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00c8, PIN_INPUT, 7) /* (Y25) VOUT0_DATA4.GPIO0_49 */
-		>;
-	};
-
-	P8_41_gpio_pu: p8-41-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00c8, PIN_INPUT_PULLUP, 7) /* (Y25) VOUT0_DATA4.GPIO0_49 */
 		>;
 	};
 
@@ -1737,21 +1233,9 @@
 		>;
 	};
 
-	P8_42_gpio_pd: p8-42-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00cc, PIN_INPUT_PULLDOWN, 7) /* (Y24) VOUT0_DATA5.GPIO0_50 */
-		>;
-	};
-
 	P8_42_gpio: p8-42-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00cc, PIN_INPUT, 7) /* (Y24) VOUT0_DATA5.GPIO0_50 */
-		>;
-	};
-
-	P8_42_gpio_pu: p8-42-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00cc, PIN_INPUT_PULLUP, 7) /* (Y24) VOUT0_DATA5.GPIO0_50 */
 		>;
 	};
 
@@ -1785,21 +1269,9 @@
 		>;
 	};
 
-	P8_43_gpio_pd: p8-43-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00c0, PIN_INPUT_PULLDOWN, 7) /* (W25) VOUT0_DATA2.GPIO0_47 */
-		>;
-	};
-
 	P8_43_gpio: p8-43-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00c0, PIN_INPUT, 7) /* (W25) VOUT0_DATA2.GPIO0_47 */
-		>;
-	};
-
-	P8_43_gpio_pu: p8-43-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00c0, PIN_INPUT_PULLUP, 7) /* (W25) VOUT0_DATA2.GPIO0_47 */
 		>;
 	};
 
@@ -1840,21 +1312,9 @@
 		>;
 	};
 
-	P8_44_gpio_pd: p8-44-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00c4, PIN_INPUT_PULLDOWN, 7) /* (W24) VOUT0_DATA3.GPIO0_48 */
-		>;
-	};
-
 	P8_44_gpio: p8-44-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00c4, PIN_INPUT, 7) /* (W24) VOUT0_DATA3.GPIO0_48 */
-		>;
-	};
-
-	P8_44_gpio_pu: p8-44-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00c4, PIN_INPUT_PULLUP, 7) /* (W24) VOUT0_DATA3.GPIO0_48 */
 		>;
 	};
 
@@ -1888,21 +1348,9 @@
 		>;
 	};
 
-	P8_45_gpio_pd: p8-45-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00b8, PIN_INPUT_PULLDOWN, 7) /* (U22) VOUT0_DATA0.GPIO0_45 */
-		>;
-	};
-
 	P8_45_gpio: p8-45-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00b8, PIN_INPUT, 7) /* (U22) VOUT0_DATA0.GPIO0_45 */
-		>;
-	};
-
-	P8_45_gpio_pu: p8-45-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00b8, PIN_INPUT_PULLUP, 7) /* (U22) VOUT0_DATA0.GPIO0_45 */
 		>;
 	};
 
@@ -1943,21 +1391,9 @@
 		>;
 	};
 
-	P8_46_gpio_pd: p8-46-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00bc, PIN_INPUT_PULLDOWN, 7) /* (V24) VOUT0_DATA1.GPIO0_46 */
-		>;
-	};
-
 	P8_46_gpio: p8-46-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00bc, PIN_INPUT, 7) /* (V24) VOUT0_DATA1.GPIO0_46 */
-		>;
-	};
-
-	P8_46_gpio_pu: p8-46-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00bc, PIN_INPUT_PULLUP, 7) /* (V24) VOUT0_DATA1.GPIO0_46 */
 		>;
 	};
 
@@ -1997,21 +1433,9 @@
 		>;
 	};
 
-	P9_11_gpio_pd: p9-11-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0124, PIN_INPUT_PULLDOWN, 7) /* (A23) MMC2_SDCD.GPIO0_71 */
-		>;
-	};
-
 	P9_11_gpio: p9-11-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0124, PIN_INPUT, 7) /* (A23) MMC2_SDCD.GPIO0_71 */
-		>;
-	};
-
-	P9_11_gpio_pu: p9-11-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0124, PIN_INPUT_PULLUP, 7) /* (A23) MMC2_SDCD.GPIO0_71 */
 		>;
 	};
 
@@ -2040,21 +1464,9 @@
 		>;
 	};
 
-	P9_12_E24_gpio_pd: p9-12-e24-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0038, PIN_INPUT_PULLDOWN, 7) /* (E24) OSPI0_CSn3.GPIO0_14 */
-		>;
-	};
-
 	P9_12_E24_gpio: p9-12-e24-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0038, PIN_INPUT, 7) /* (E24) OSPI0_CSn3.GPIO0_14 */
-		>;
-	};
-
-	P9_12_E24_gpio_pu: p9-12-e24-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0038, PIN_INPUT_PULLUP, 7) /* (E24) OSPI0_CSn3.GPIO0_14 */
 		>;
 	};
 
@@ -2084,21 +1496,9 @@
 		>;
 	};
 
-	P9_13_gpio_pd: p9-13-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0128, PIN_INPUT_PULLDOWN, 7) /* (B23) MMC2_SDWP.GPIO0_72 */
-		>;
-	};
-
 	P9_13_gpio: p9-13-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0128, PIN_INPUT, 7) /* (B23) MMC2_SDWP.GPIO0_72 */
-		>;
-	};
-
-	P9_13_gpio_pu: p9-13-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0128, PIN_INPUT_PULLUP, 7) /* (B23) MMC2_SDWP.GPIO0_72 */
 		>;
 	};
 
@@ -2120,21 +1520,9 @@
 		>;
 	};
 
-	P9_14_gpio_pd: p9-14-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x019c, PIN_INPUT_PULLDOWN, 7) /* (B18) MCASP0_AXR1.GPIO1_9 */
-		>;
-	};
-
 	P9_14_gpio: p9-14-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x019c, PIN_INPUT, 7) /* (B18) MCASP0_AXR1.GPIO1_9 */
-		>;
-	};
-
-	P9_14_gpio_pu: p9-14-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x019c, PIN_INPUT_PULLUP, 7) /* (B18) MCASP0_AXR1.GPIO1_9 */
 		>;
 	};
 
@@ -2156,21 +1544,9 @@
 		>;
 	};
 
-	P9_15_C13_gpio_pd: p9-15-c13-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01b8, PIN_INPUT_PULLDOWN, 7) /* (C13) SPI0_CS1.GPIO1_16 */
-		>;
-	};
-
 	P9_15_C13_gpio: p9-15-c13-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01b8, PIN_INPUT, 7) /* (C13) SPI0_CS1.GPIO1_16 */
-		>;
-	};
-
-	P9_15_C13_gpio_pu: p9-15-c13-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01b8, PIN_INPUT_PULLUP, 7) /* (C13) SPI0_CS1.GPIO1_16 */
 		>;
 	};
 
@@ -2198,21 +1574,9 @@
 		>;
 	};
 
-	P9_16_gpio_pd: p9-16-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01a0, PIN_INPUT_PULLDOWN, 7) /* (E18) MCASP0_AXR0.GPIO1_10 */
-		>;
-	};
-
 	P9_16_gpio: p9-16-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01a0, PIN_INPUT, 7) /* (E18) MCASP0_AXR0.GPIO1_10 */
-		>;
-	};
-
-	P9_16_gpio_pu: p9-16-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01a0, PIN_INPUT_PULLUP, 7) /* (E18) MCASP0_AXR0.GPIO1_10 */
 		>;
 	};
 
@@ -2222,21 +1586,9 @@
 		>;
 	};
 
-	P9_17_A13_gpio_pd: p9-17-a13-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01b4, PIN_INPUT_PULLDOWN, 7) /* (A13) SPI0_CS0.GPIO1_15 */
-		>;
-	};
-
 	P9_17_A13_gpio: p9-17-a13-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01b4, PIN_INPUT, 7) /* (A13) SPI0_CS0.GPIO1_15 */
-		>;
-	};
-
-	P9_17_A13_gpio_pu: p9-17-a13-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01b4, PIN_INPUT_PULLUP, 7) /* (A13) SPI0_CS0.GPIO1_15 */
 		>;
 	};
 
@@ -2246,21 +1598,9 @@
 		>;
 	};
 
-	P9_17_B17_gpio_pd: p9-17-b17-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01e8, PIN_INPUT_PULLDOWN, 7) /* (B17) I2C1_SCL.GPIO1_28 */
-		>;
-	};
-
 	P9_17_B17_gpio: p9-17-b17-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01e8, PIN_INPUT, 7) /* (B17) I2C1_SCL.GPIO1_28 */
-		>;
-	};
-
-	P9_17_B17_gpio_pu: p9-17-b17-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01e8, PIN_INPUT_PULLUP, 7) /* (B17) I2C1_SCL.GPIO1_28 */
 		>;
 	};
 
@@ -2302,21 +1642,9 @@
 		>;
 	};
 
-	P9_18_A17_gpio_pd: p9-18-a17-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01ec, PIN_INPUT_PULLDOWN, 7) /* (A17) I2C1_SDA.GPIO1_29 */
-		>;
-	};
-
 	P9_18_A17_gpio: p9-18-a17-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01ec, PIN_INPUT, 7) /* (A17) I2C1_SDA.GPIO1_29 */
-		>;
-	};
-
-	P9_18_A17_gpio_pu: p9-18-a17-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01ec, PIN_INPUT_PULLUP, 7) /* (A17) I2C1_SDA.GPIO1_29 */
 		>;
 	};
 
@@ -2344,21 +1672,9 @@
 		>;
 	};
 
-	P9_18_B14_gpio_pd: p9-18-b14-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01c4, PIN_INPUT_PULLDOWN, 7) /* (B14) SPI0_D1.GPIO1_19 */
-		>;
-	};
-
 	P9_18_B14_gpio: p9-18-b14-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01c4, PIN_INPUT, 7) /* (B14) SPI0_D1.GPIO1_19 */
-		>;
-	};
-
-	P9_18_B14_gpio_pu: p9-18-b14-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01c4, PIN_INPUT_PULLUP, 7) /* (B14) SPI0_D1.GPIO1_19 */
 		>;
 	};
 
@@ -2374,21 +1690,9 @@
 		>;
 	};
 
-	P9_19_K22_gpio_pd: p9-19-k22-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00b0, PIN_INPUT_PULLDOWN, 7) /* (K22) GPMC0_CSn2.GPIO0_43 */
-		>;
-	};
-
 	P9_19_K22_gpio: p9-19-k22-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00b0, PIN_INPUT, 7) /* (K22) GPMC0_CSn2.GPIO0_43 */
-		>;
-	};
-
-	P9_19_K22_gpio_pu: p9-19-k22-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00b0, PIN_INPUT_PULLUP, 7) /* (K22) GPMC0_CSn2.GPIO0_43 */
 		>;
 	};
 
@@ -2442,21 +1746,9 @@
 		>;
 	};
 
-	P9_20_K24_gpio_pd: p9-20-k24-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00b4, PIN_INPUT_PULLDOWN, 7) /* (K24) GPMC0_CSn3.GPIO0_44 */
-		>;
-	};
-
 	P9_20_K24_gpio: p9-20-k24-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00b4, PIN_INPUT, 7) /* (K24) GPMC0_CSn3.GPIO0_44 */
-		>;
-	};
-
-	P9_20_K24_gpio_pu: p9-20-k24-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00b4, PIN_INPUT_PULLUP, 7) /* (K24) GPMC0_CSn3.GPIO0_44 */
 		>;
 	};
 
@@ -2484,21 +1776,9 @@
 		>;
 	};
 
-	P9_21_A19_gpio_pd: p9-21-a19-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0198, PIN_INPUT_PULLDOWN, 7) /* (A19) MCASP0_AXR2.GPIO1_8 */
-		>;
-	};
-
 	P9_21_A19_gpio: p9-21-a19-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0198, PIN_INPUT, 7) /* (A19) MCASP0_AXR2.GPIO1_8 */
-		>;
-	};
-
-	P9_21_A19_gpio_pu: p9-21-a19-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0198, PIN_INPUT_PULLUP, 7) /* (A19) MCASP0_AXR2.GPIO1_8 */
 		>;
 	};
 
@@ -2520,21 +1800,9 @@
 		>;
 	};
 
-	P9_21_B13_gpio_pd: p9-21-b13-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01c0, PIN_INPUT_PULLDOWN, 7) /* (B13) SPI0_D0.GPIO1_18 */
-		>;
-	};
-
 	P9_21_B13_gpio: p9-21-b13-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01c0, PIN_INPUT, 7) /* (B13) SPI0_D0.GPIO1_18 */
-		>;
-	};
-
-	P9_21_B13_gpio_pu: p9-21-b13-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01c0, PIN_INPUT_PULLUP, 7) /* (B13) SPI0_D0.GPIO1_18 */
 		>;
 	};
 
@@ -2551,21 +1819,9 @@
 		>;
 	};
 
-	P9_22_A14_gpio_pd: p9-22-a14-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01bc, PIN_INPUT_PULLDOWN, 7) /* (A14) SPI0_CLK.GPIO1_17 */
-		>;
-	};
-
 	P9_22_A14_gpio: p9-22-a14-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01bc, PIN_INPUT, 7) /* (A14) SPI0_CLK.GPIO1_17 */
-		>;
-	};
-
-	P9_22_A14_gpio_pu: p9-22-a14-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01bc, PIN_INPUT_PULLUP, 7) /* (A14) SPI0_CLK.GPIO1_17 */
 		>;
 	};
 
@@ -2587,21 +1843,9 @@
 		>;
 	};
 
-	P9_22_B19_gpio_pd: p9-22-b19-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0194, PIN_INPUT_PULLDOWN, 7) /* (B19) MCASP0_AXR3.GPIO1_7 */
-		>;
-	};
-
 	P9_22_B19_gpio: p9-22-b19-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0194, PIN_INPUT, 7) /* (B19) MCASP0_AXR3.GPIO1_7 */
-		>;
-	};
-
-	P9_22_B19_gpio_pu: p9-22-b19-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0194, PIN_INPUT_PULLUP, 7) /* (B19) MCASP0_AXR3.GPIO1_7 */
 		>;
 	};
 
@@ -2635,21 +1879,9 @@
 		>;
 	};
 
-	P9_23_gpio_pd: p9-23-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01a8, PIN_INPUT_PULLDOWN, 7) /* (D20) MCASP0_AFSX.GPIO1_12 */
-		>;
-	};
-
 	P9_23_gpio: p9-23-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01a8, PIN_INPUT, 7) /* (D20) MCASP0_AFSX.GPIO1_12 */
-		>;
-	};
-
-	P9_23_gpio_pu: p9-23-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01a8, PIN_INPUT_PULLUP, 7) /* (D20) MCASP0_AFSX.GPIO1_12 */
 		>;
 	};
 
@@ -2659,21 +1891,9 @@
 		>;
 	};
 
-	P9_24_B16_gpio_pd: p9-24-b16-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01e0, PIN_INPUT_PULLDOWN, 7) /* (B16) I2C0_SCL.GPIO1_26 */
-		>;
-	};
-
 	P9_24_B16_gpio: p9-24-b16-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01e0, PIN_INPUT, 7) /* (B16) I2C0_SCL.GPIO1_26 */
-		>;
-	};
-
-	P9_24_B16_gpio_pu: p9-24-b16-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01e0, PIN_INPUT_PULLUP, 7) /* (B16) I2C0_SCL.GPIO1_26 */
 		>;
 	};
 
@@ -2701,21 +1921,9 @@
 		>;
 	};
 
-	P9_24_E15_gpio_pd: p9-24-e15-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01dc, PIN_INPUT_PULLDOWN, 7) /* (E15) MCAN0_RX.GPIO1_25 */
-		>;
-	};
-
 	P9_24_E15_gpio: p9-24-e15-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01dc, PIN_INPUT, 7) /* (E15) MCAN0_RX.GPIO1_25 */
-		>;
-	};
-
-	P9_24_E15_gpio_pu: p9-24-e15-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01dc, PIN_INPUT_PULLUP, 7) /* (E15) MCAN0_RX.GPIO1_25 */
 		>;
 	};
 
@@ -2745,21 +1953,9 @@
 		>;
 	};
 
-	P9_24_P24_gpio_pd: p9-24-p24-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x004c, PIN_INPUT_PULLDOWN, 7) /* (P24) GPMC0_AD4.GPIO0_19 */
-		>;
-	};
-
 	P9_24_P24_gpio: p9-24-p24-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x004c, PIN_INPUT, 7) /* (P24) GPMC0_AD4.GPIO0_19 */
-		>;
-	};
-
-	P9_24_P24_gpio_pu: p9-24-p24-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x004c, PIN_INPUT_PULLUP, 7) /* (P24) GPMC0_AD4.GPIO0_19 */
 		>;
 	};
 
@@ -2787,21 +1983,9 @@
 		>;
 	};
 
-	P9_25_gpio_pd: p9-25-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00a0, PIN_INPUT_PULLDOWN, 7) /* (K25) GPMC0_WPn.GPIO0_39 */
-		>;
-	};
-
 	P9_25_gpio: p9-25-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00a0, PIN_INPUT, 7) /* (K25) GPMC0_WPn.GPIO0_39 */
-		>;
-	};
-
-	P9_25_gpio_pu: p9-25-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x00a0, PIN_INPUT_PULLUP, 7) /* (K25) GPMC0_WPn.GPIO0_39 */
 		>;
 	};
 
@@ -2823,21 +2007,9 @@
 		>;
 	};
 
-	P9_26_A16_gpio_pd: p9-26-a16-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01e4, PIN_INPUT_PULLDOWN, 7) /* (A16) I2C0_SDA.GPIO1_27 */
-		>;
-	};
-
 	P9_26_A16_gpio: p9-26-a16-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01e4, PIN_INPUT, 7) /* (A16) I2C0_SDA.GPIO1_27 */
-		>;
-	};
-
-	P9_26_A16_gpio_pu: p9-26-a16-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01e4, PIN_INPUT_PULLUP, 7) /* (A16) I2C0_SDA.GPIO1_27 */
 		>;
 	};
 
@@ -2865,21 +2037,9 @@
 		>;
 	};
 
-	P9_26_C15_gpio_pd: p9-26-c15-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01d8, PIN_INPUT_PULLDOWN, 7) /* (C15) MCAN0_TX.GPIO1_24 */
-		>;
-	};
-
 	P9_26_C15_gpio: p9-26-c15-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01d8, PIN_INPUT, 7) /* (C15) MCAN0_TX.GPIO1_24 */
-		>;
-	};
-
-	P9_26_C15_gpio_pu: p9-26-c15-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01d8, PIN_INPUT_PULLUP, 7) /* (C15) MCAN0_TX.GPIO1_24 */
 		>;
 	};
 
@@ -2901,21 +2061,9 @@
 		>;
 	};
 
-	P9_27_H21_gpio_pd: p9-27-h21-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0034, PIN_INPUT_PULLDOWN, 7) /* (H21) OSPI0_CSn2.GPIO0_13 */
-		>;
-	};
-
 	P9_27_H21_gpio: p9-27-h21-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0034, PIN_INPUT, 7) /* (H21) OSPI0_CSn2.GPIO0_13 */
-		>;
-	};
-
-	P9_27_H21_gpio_pu: p9-27-h21-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0034, PIN_INPUT_PULLUP, 7) /* (H21) OSPI0_CSn2.GPIO0_13 */
 		>;
 	};
 
@@ -2931,21 +2079,9 @@
 		>;
 	};
 
-	P9_27_P22_gpio_pd: p9-27-p22-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0050, PIN_INPUT_PULLDOWN, 7) /* (P22) GPMC0_AD5.GPIO0_20 */
-		>;
-	};
-
 	P9_27_P22_gpio: p9-27-p22-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0050, PIN_INPUT, 7) /* (P22) GPMC0_AD5.GPIO0_20 */
-		>;
-	};
-
-	P9_27_P22_gpio_pu: p9-27-p22-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0050, PIN_INPUT_PULLUP, 7) /* (P22) GPMC0_AD5.GPIO0_20 */
 		>;
 	};
 
@@ -2979,21 +2115,9 @@
 		>;
 	};
 
-	P9_28_J23_gpio_pd: p9-28-j23-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x001c, PIN_INPUT_PULLDOWN, 7) /* (J23) OSPI0_D4.GPIO0_7 */
-		>;
-	};
-
 	P9_28_J23_gpio: p9-28-j23-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x001c, PIN_INPUT, 7) /* (J23) OSPI0_D4.GPIO0_7 */
-		>;
-	};
-
-	P9_28_J23_gpio_pu: p9-28-j23-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x001c, PIN_INPUT_PULLUP, 7) /* (J23) OSPI0_D4.GPIO0_7 */
 		>;
 	};
 
@@ -3009,21 +2133,9 @@
 		>;
 	};
 
-	P9_28_L23_gpio_pd: p9-28-l23-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0084, PIN_INPUT_PULLDOWN, 7) /* (L23) GPMC0_ADVn_ALE.GPIO0_32 */
-		>;
-	};
-
 	P9_28_L23_gpio: p9-28-l23-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0084, PIN_INPUT, 7) /* (L23) GPMC0_ADVn_ALE.GPIO0_32 */
-		>;
-	};
-
-	P9_28_L23_gpio_pu: p9-28-l23-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0084, PIN_INPUT_PULLUP, 7) /* (L23) GPMC0_ADVn_ALE.GPIO0_32 */
 		>;
 	};
 
@@ -3052,21 +2164,9 @@
 		>;
 	};
 
-	P9_29_gpio_pd: p9-29-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0028, PIN_INPUT_PULLDOWN, 7) /* (J22) OSPI0_D7.GPIO0_10 */
-		>;
-	};
-
 	P9_29_gpio: p9-29-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0028, PIN_INPUT, 7) /* (J22) OSPI0_D7.GPIO0_10 */
-		>;
-	};
-
-	P9_29_gpio_pu: p9-29-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0028, PIN_INPUT_PULLUP, 7) /* (J22) OSPI0_D7.GPIO0_10 */
 		>;
 	};
 
@@ -3076,21 +2176,9 @@
 		>;
 	};
 
-	P9_30_H25_gpio_pd: p9-30-h25-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0024, PIN_INPUT_PULLDOWN, 7) /* (H25) OSPI0_D6.GPIO0_9 */
-		>;
-	};
-
 	P9_30_H25_gpio: p9-30-h25-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0024, PIN_INPUT, 7) /* (H25) OSPI0_D6.GPIO0_9 */
-		>;
-	};
-
-	P9_30_H25_gpio_pu: p9-30-h25-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0024, PIN_INPUT_PULLUP, 7) /* (H25) OSPI0_D6.GPIO0_9 */
 		>;
 	};
 
@@ -3100,21 +2188,9 @@
 		>;
 	};
 
-	P9_30_L25_gpio_pd: p9-30-l25-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x008c, PIN_INPUT_PULLDOWN, 7) /* (L25) GPMC0_WEn.GPIO0_34 */
-		>;
-	};
-
 	P9_30_L25_gpio: p9-30-l25-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x008c, PIN_INPUT, 7) /* (L25) GPMC0_WEn.GPIO0_34 */
-		>;
-	};
-
-	P9_30_L25_gpio_pu: p9-30-l25-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x008c, PIN_INPUT_PULLUP, 7) /* (L25) GPMC0_WEn.GPIO0_34 */
 		>;
 	};
 
@@ -3136,21 +2212,9 @@
 		>;
 	};
 
-	P9_31_J25_gpio_pd: p9-31-j25-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0020, PIN_INPUT_PULLDOWN, 7) /* (J25) OSPI0_D5.GPIO0_8 */
-		>;
-	};
-
 	P9_31_J25_gpio: p9-31-j25-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0020, PIN_INPUT, 7) /* (J25) OSPI0_D5.GPIO0_8 */
-		>;
-	};
-
-	P9_31_J25_gpio_pu: p9-31-j25-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0020, PIN_INPUT_PULLUP, 7) /* (J25) OSPI0_D5.GPIO0_8 */
 		>;
 	};
 
@@ -3166,21 +2230,9 @@
 		>;
 	};
 
-	P9_31_M24_gpio_pd: p9-31-m24-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0090, PIN_INPUT_PULLDOWN, 7) /* (M24) GPMC0_BE0n_CLE.GPIO0_35 */
-		>;
-	};
-
 	P9_31_M24_gpio: p9-31-m24-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0090, PIN_INPUT, 7) /* (M24) GPMC0_BE0n_CLE.GPIO0_35 */
-		>;
-	};
-
-	P9_31_M24_gpio_pu: p9-31-m24-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0090, PIN_INPUT_PULLUP, 7) /* (M24) GPMC0_BE0n_CLE.GPIO0_35 */
 		>;
 	};
 
@@ -3196,21 +2248,9 @@
 		>;
 	};
 
-	P9_41_gpio_pd: p9-41-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01f0, PIN_INPUT_PULLDOWN, 7) /* (A18) EXT_REFCLK1.GPIO1_30 */
-		>;
-	};
-
 	P9_41_gpio: p9-41-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01f0, PIN_INPUT, 7) /* (A18) EXT_REFCLK1.GPIO1_30 */
-		>;
-	};
-
-	P9_41_gpio_pu: p9-41-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x01f0, PIN_INPUT_PULLUP, 7) /* (A18) EXT_REFCLK1.GPIO1_30 */
 		>;
 	};
 
@@ -3238,21 +2278,9 @@
 		>;
 	};
 
-	P9_42_H21_gpio_pd: p9-42-h21-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0034, PIN_INPUT_PULLDOWN, 7) /* (H21) OSPI0_CSn2.GPIO0_13 */
-		>;
-	};
-
 	P9_42_H21_gpio: p9-42-h21-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0034, PIN_INPUT, 7) /* (H21) OSPI0_CSn2.GPIO0_13 */
-		>;
-	};
-
-	P9_42_H21_gpio_pu: p9-42-h21-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x0034, PIN_INPUT_PULLUP, 7) /* (H21) OSPI0_CSn2.GPIO0_13 */
 		>;
 	};
 
@@ -3268,21 +2296,9 @@
 		>;
 	};
 
-	P9_42_M25_gpio_pd: p9-42-m25-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x003c, PIN_INPUT_PULLDOWN, 7) /* (M25) GPMC0_AD0.GPIO0_15 */
-		>;
-	};
-
 	P9_42_M25_gpio: p9-42-m25-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x003c, PIN_INPUT, 7) /* (M25) GPMC0_AD0.GPIO0_15 */
-		>;
-	};
-
-	P9_42_M25_gpio_pu: p9-42-m25-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_IOPAD(0x003c, PIN_INPUT_PULLUP, 7) /* (M25) GPMC0_AD0.GPIO0_15 */
 		>;
 	};
 
@@ -3312,27 +2328,9 @@
 };
 
 &mcu_pmx0 {
-	P8_07_B8_gpio_pd: p8-07-b8-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0004, PIN_INPUT_PULLDOWN, 7) /* (B8) MCU_SPI0_CS1.MCU_GPIO0_1 */
-		>;
-	};
-
 	P8_07_B8_gpio: p8-07-b8-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_MCU_IOPAD(0x0004, PIN_INPUT, 7) /* (B8) MCU_SPI0_CS1.MCU_GPIO0_1 */
-		>;
-	};
-
-	P8_07_B8_gpio_pu: p8-07-b8-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0004, PIN_INPUT_PULLUP, 7) /* (B8) MCU_SPI0_CS1.MCU_GPIO0_1 */
-		>;
-	};
-
-	P8_09_C6_gpio_pd: p8-09-c6-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x002c, PIN_INPUT_PULLDOWN, 7) /* (C6) WKUP_UART0_CTSn.MCU_GPIO0_11 */
 		>;
 	};
 
@@ -3342,27 +2340,9 @@
 		>;
 	};
 
-	P8_09_C6_gpio_pu: p8-09-c6-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x002c, PIN_INPUT_PULLUP, 7) /* (C6) WKUP_UART0_CTSn.MCU_GPIO0_11 */
-		>;
-	};
-
-	P8_37_C5_gpio_pd: p8-37-c5-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0028, PIN_INPUT_PULLDOWN, 7) /* (C5) WKUP_UART0_TXD.MCU_GPIO0_10 */
-		>;
-	};
-
 	P8_37_C5_gpio: p8-37-c5-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_MCU_IOPAD(0x0028, PIN_INPUT, 7) /* (C5) WKUP_UART0_TXD.MCU_GPIO0_10 */
-		>;
-	};
-
-	P8_37_C5_gpio_pu: p8-37-c5-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0028, PIN_INPUT_PULLUP, 7) /* (C5) WKUP_UART0_TXD.MCU_GPIO0_10 */
 		>;
 	};
 
@@ -3379,21 +2359,9 @@
 		>;
 	};
 
-	P8_38_B4_gpio_pd: p8-38-b4-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0024, PIN_INPUT_PULLDOWN, 7) /* (B4) WKUP_UART0_RXD.MCU_GPIO0_9 */
-		>;
-	};
-
 	P8_38_B4_gpio: p8-38-b4-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_MCU_IOPAD(0x0024, PIN_INPUT, 7) /* (B4) WKUP_UART0_RXD.MCU_GPIO0_9 */
-		>;
-	};
-
-	P8_38_B4_gpio_pu: p8-38-b4-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0024, PIN_INPUT_PULLUP, 7) /* (B4) WKUP_UART0_RXD.MCU_GPIO0_9 */
 		>;
 	};
 
@@ -3403,27 +2371,9 @@
 		>;
 	};
 
-	P9_12_D4_gpio_pd: p9-12-d4-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0040, PIN_INPUT_PULLDOWN, 7) /* (D4) MCU_MCAN1_RX.MCU_GPIO0_16 */
-		>;
-	};
-
 	P9_12_D4_gpio: p9-12-d4-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_MCU_IOPAD(0x0040, PIN_INPUT, 7) /* (D4) MCU_MCAN1_RX.MCU_GPIO0_16 */
-		>;
-	};
-
-	P9_12_D4_gpio_pu: p9-12-d4-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0040, PIN_INPUT_PULLUP, 7) /* (D4) MCU_MCAN1_RX.MCU_GPIO0_16 */
-		>;
-	};
-
-	P9_15_E5_gpio_pd: p9-15-e5-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x003c, PIN_INPUT_PULLDOWN, 7) /* (E5) MCU_MCAN1_TX.MCU_GPIO0_15 */
 		>;
 	};
 
@@ -3433,45 +2383,15 @@
 		>;
 	};
 
-	P9_15_E5_gpio_pu: p9-15-e5-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x003c, PIN_INPUT_PULLUP, 7) /* (E5) MCU_MCAN1_TX.MCU_GPIO0_15 */
-		>;
-	};
-
-	P9_19_B3_gpio_pd: p9-19-b3-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0038, PIN_INPUT_PULLDOWN, 7) /* (B3) MCU_MCAN0_RX.MCU_GPIO0_14 */
-		>;
-	};
-
 	P9_19_B3_gpio: p9-19-b3-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_MCU_IOPAD(0x0038, PIN_INPUT, 7) /* (B3) MCU_MCAN0_RX.MCU_GPIO0_14 */
 		>;
 	};
 
-	P9_19_B3_gpio_pu: p9-19-b3-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0038, PIN_INPUT_PULLUP, 7) /* (B3) MCU_MCAN0_RX.MCU_GPIO0_14 */
-		>;
-	};
-
-	P9_20_D6_gpio_pd: p9-20-d6-gpio-pd-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0034, PIN_INPUT_PULLDOWN, 7) /* (D6) MCU_MCAN0_TX.MCU_GPIO0_13 */
-		>;
-	};
-
 	P9_20_D6_gpio: p9-20-d6-gpio-pins {
 		pinctrl-single,pins = <
 			AM62X_MCU_IOPAD(0x0034, PIN_INPUT, 7) /* (D6) MCU_MCAN0_TX.MCU_GPIO0_13 */
-		>;
-	};
-
-	P9_20_D6_gpio_pu: p9-20-d6-gpio-pu-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0034, PIN_INPUT_PULLUP, 7) /* (D6) MCU_MCAN0_TX.MCU_GPIO0_13 */
 		>;
 	};
 };

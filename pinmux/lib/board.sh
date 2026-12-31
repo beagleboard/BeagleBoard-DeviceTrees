@@ -18,7 +18,6 @@
 #   pwm_nodes    pwm nodes to enable at the end of the generated file
 #   pwm_overlays "<label>:<address>" of each pwm to generate overlays for, the label
 #                has to exist in the device tree of the board
-#   gpio_pulls   "enable" adds pull-up (_pu) and pull-down (_pd) nodes for each gpio
 #   pin_disable  "enable" adds a PIN_DISABLE entry for the other balls on the same header
 #                pin to each node, not needed when the board has switches for them
 

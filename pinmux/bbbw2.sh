@@ -16,7 +16,6 @@ mcu_pmx="mcu_pmx0"
 #no pwm overlays for now
 pwm_nodes=""
 pwm_overlays=""
-gpio_pulls="enable"
 
 source "$(dirname "$0")/lib/board.sh"
 

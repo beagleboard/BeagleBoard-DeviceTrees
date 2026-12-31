@@ -133,19 +133,16 @@ echo_shared_pins () {
 	fi
 }
 
-# echo_pinmux_node <suffix> <pin config>
-#
-# Write one pinctrl node for the current ball and mode of find_pin, the suffix is
-# for variants of the same mode (pu, pd) and can be empty.
+# write one pinctrl node for the current ball and mode of find_pin
 echo_pinmux_node () {
 	signal="${interface}"
 	if [ ! "x${mode_a}" = "x0" ] ; then
 		signal="${interface}.${name_a}"
 	fi
 
-	echo "	${label}_${typeu}${1:+_$1}: ${labela}-${type}${1:+-$1}-pins {" >> ${file}-${core}-pinmux.txt
+	echo "	${label}_${typeu}: ${labela}-${type}-pins {" >> ${file}-${core}-pinmux.txt
 	echo "		pinctrl-single,pins = <" >> ${file}-${core}-pinmux.txt
-	echo "			${iopad}(${cro_aa}, $2, ${mode_a}) /* (${found_ball_a}) ${signal} */" >> ${file}-${core}-pinmux.txt
+	echo "			${iopad}(${cro_aa}, ${PIN_a}, ${mode_a}) /* (${found_ball_a}) ${signal} */" >> ${file}-${core}-pinmux.txt
 	echo_shared_pins >> ${file}-${core}-pinmux.txt
 	echo "		>;" >> ${file}-${core}-pinmux.txt
 	echo "	};" >> ${file}-${core}-pinmux.txt
@@ -379,11 +376,7 @@ find_pin () {
 			fi
 
 			if [ ! "x${type}" = "x" ] ; then
-				echo_pinmux_node "" "${PIN_a}"
-				if [ "x${type}" = "xgpio" ] && [ "x${gpio_pulls}" = "xenable" ] ; then
-					echo_pinmux_node "pu" "PIN_INPUT_PULLUP"
-					echo_pinmux_node "pd" "PIN_INPUT_PULLDOWN"
-				fi
+				echo_pinmux_node
 			fi
 		fi
 	done
