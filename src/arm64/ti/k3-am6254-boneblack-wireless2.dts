@@ -468,19 +468,111 @@
 		gpio-controller;
 		#gpio-cells = <2>;
 
-		/* EXP_SW_SEL* have no pull resistors, so set the important ones here. */
+		/*
+		 * EXP_SW_SEL* have no pull resistors, so set all of them here. An
+		 * overlay that needs the other side has to disable the hog and add
+		 * its own. An LCD overlay needs EXP_SW_SEL2 and EXP_SW_SEL6 low, with
+		 * 24 bit also EXP_SW_SEL3.
+		 */
 
-		/* Low is GPIO on P8_18 and P8_26, high connects both pins to GND. */
+		/* P8_07 and P8_09: low is GPIO, high is PRU1. */
+		exp_sw_sel1: exp-sw-sel1-hog {
+			gpio-hog;
+			gpios = <0 GPIO_ACTIVE_HIGH>;
+			output-low;
+		};
+
+		/* P8_37 and P8_38: low is LCD and UART6, high is WKUP_UART0. */
+		exp_sw_sel2: exp-sw-sel2-hog {
+			gpio-hog;
+			gpios = <1 GPIO_ACTIVE_HIGH>;
+			output-high;
+		};
+
+		/* P8_13, P8_19 and P9_15: low is LCD, high is EHRPWM0 and MCU_MCAN1_TX. */
+		exp_sw_sel3: exp-sw-sel3-hog {
+			gpio-hog;
+			gpios = <2 GPIO_ACTIVE_HIGH>;
+			output-high;
+		};
+
+		/* P8_18 and P8_26: low is GPIO, high connects both pins to GND. */
 		exp_sw_sel4: exp-sw-sel4-hog {
 			gpio-hog;
 			gpios = <3 GPIO_ACTIVE_HIGH>;
 			output-low;
 		};
 
-		/* Low is I2C2 on P9_19 and P9_20, high is MCU_MCAN0. */
+		/* P9_19 and P9_20: low is I2C2, high is MCU_MCAN0. */
 		exp_sw_sel5: exp-sw-sel5-hog {
 			gpio-hog;
 			gpios = <4 GPIO_ACTIVE_HIGH>;
+			output-low;
+		};
+
+		/* P8_33: low is LCD, high is PRU0. */
+		exp_sw_sel6: exp-sw-sel6-hog {
+			gpio-hog;
+			gpios = <5 GPIO_ACTIVE_HIGH>;
+			output-high;
+		};
+
+		/*
+		 * P9_12, P9_28, P9_30 and P9_31: low is SPI1, high is PRU0 and McASP1.
+		 * Audio capes need it high, McASP1 is then on the same pins as McASP0
+		 * on the BeagleBone Black.
+		 */
+		exp_sw_sel7: exp-sw-sel7-hog {
+			gpio-hog;
+			gpios = <6 GPIO_ACTIVE_HIGH>;
+			output-low;
+		};
+
+		/* P9_17, P9_18, P9_21 and P9_22: low is SPI0, high is I2C1 and UART6. */
+		exp_sw_sel8: exp-sw-sel8-hog {
+			gpio-hog;
+			gpios = <7 GPIO_ACTIVE_HIGH>;
+			output-low;
+		};
+
+		/* P9_42: low is PRU, high is SPI1_CS1. */
+		exp_sw_sel9: exp-sw-sel9-hog {
+			gpio-hog;
+			gpios = <8 GPIO_ACTIVE_HIGH>;
+			output-low;
+		};
+
+		/*
+		 * P9_27: low is PRU, high is MCASP1_AFSR, for audio capes that use the
+		 * receive frame sync.
+		 */
+		exp_sw_sel10: exp-sw-sel10-hog {
+			gpio-hog;
+			gpios = <9 GPIO_ACTIVE_HIGH>;
+			output-low;
+		};
+
+		/* P9_24: low is UART5 or I2C0, see EXP_SW_SEL12, high is PRU. */
+		exp_sw_sel11: exp-sw-sel11-hog {
+			gpio-hog;
+			gpios = <10 GPIO_ACTIVE_HIGH>;
+			output-low;
+		};
+
+		/* P9_24 and P9_26: low is UART5, high is I2C0. */
+		exp_sw_sel12: exp-sw-sel12-hog {
+			gpio-hog;
+			gpios = <11 GPIO_ACTIVE_HIGH>;
+			output-low;
+		};
+
+		/*
+		 * P8_26, P9_14, P9_16 and P9_23: low is HDMI audio, the default. High
+		 * is the header, for example for EHRPWM1 on P9_14 and P9_16.
+		 */
+		exp_sw_sel13: exp-sw-sel13-hog {
+			gpio-hog;
+			gpios = <12 GPIO_ACTIVE_HIGH>;
 			output-low;
 		};
 	};
