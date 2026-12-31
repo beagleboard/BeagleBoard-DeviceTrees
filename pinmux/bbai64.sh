@@ -29,6 +29,24 @@ board_start
 #main_i2c3 is on P8_13 (V27) and P9_21B (U28) too, but the .dts uses it on other balls (T26,
 #T25), so it has no group.
 
+#UART pairs, RX and TX as seen from the SoC, UART1, 2, 3, 5, 6 and 8 can be used at the same
+#time. Each has a group with both pins.
+#Bus         RX             TX             Notes
+#main_uart0  P9_11 (AC23)   P9_13 (AG22)   debug console, see below
+#main_uart1  P8_17 (AF22)   P8_18 (AJ23)
+#main_uart2  P9_26A (Y1)    P9_24A (Y5)    shared with I2C4, this is on by default in the .dts
+#main_uart2  P8_22 (AH23)   P8_34 (AD22)
+#main_uart3  P9_12 (AE27)   P9_27A (AD26)  TX is also on P8_19 (V29) and P9_17A (AC21)
+#main_uart5  P8_31B (AE29)  P8_32B (AD28)  RX is also on P8_35B (Y3)
+#main_uart5  P8_38B (Y29)   P8_37A (Y27)   shared with EHRPWM5
+#main_uart6  P9_14 (U27)    P9_16 (U24)    shared with EHRPWM2
+#main_uart6  P8_26 (AC27)   P9_31B (AB26)
+#main_uart8  P8_28 (Y24)    P8_29 (AA25)
+#main_uart0 is the debug console on other balls (AB2, AB3), and shared with ATF. Move the console
+#before using it here.
+#main_uart4 on P9_37 and P9_38, and main_uart2 on P9_40 and P8_40 have no groups. P9_37, P9_38
+#and P9_40 are analog pins, their ADC balls are in the wkup domain and can not be disabled.
+
 pin P8_03  AH21
 pin P8_04  AC29
 pin P8_05  AH25
@@ -145,5 +163,16 @@ pin P9_42B AJ21 P9_42
 pin_group P9_19_P9_20_i2c2 P9_19A_i2c P9_20A_i2c
 pin_group P9_24_P9_26_i2c4 P9_24A_i2c P9_26A_i2c
 pin_group P9_17_P9_18_i2c6 P9_17B_i2c P9_18B_i2c
+
+pin_group P9_11_P9_13_uart0 P9_11_uart0_rxd P9_13_uart0_txd
+pin_group P8_17_P8_18_uart1 P8_17_uart1_rxd P8_18_uart1_txd
+pin_group P9_24_P9_26_uart2 P9_24A_uart2_txd P9_26A_uart2_rxd
+pin_group P8_22_P8_34_uart2 P8_22_uart2_rxd P8_34_uart2_txd
+pin_group P9_12_P9_27_uart3 P9_12_uart3_rxd P9_27A_uart3_txd
+pin_group P8_31_P8_32_uart5 P8_31B_uart5_rxd P8_32B_uart5_txd
+pin_group P8_37_P8_38_uart5 P8_37A_uart5_txd P8_38B_uart5_rxd
+pin_group P9_14_P9_16_uart6 P9_14_uart6_rxd P9_16_uart6_txd
+pin_group P8_26_P9_31_uart6 P8_26_uart6_rxd P9_31B_uart6_txd
+pin_group P8_28_P8_29_uart8 P8_28_uart8_rxd P8_29_uart8_txd
 
 board_finish
