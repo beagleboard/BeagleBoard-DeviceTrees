@@ -30,14 +30,20 @@
 		stdout-path = "serial0:115200n8";
 	};
 
-	sdio_pwrseq: sdio-pwrseq {
-		compatible = "mmc-pwrseq-simple";
-		pinctrl-names = "default";
+	/* A regulator and no mmc-pwrseq, the Bluetooth driver needs to know when it is on */
+	wlan_en: regulator-6 {
+		compatible = "regulator-fixed";
+		regulator-name = "wlan_en";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
 		pinctrl-0 = <&wlan_en_pins_default>;
-		post-power-on-delay-ms = <500>;
-		power-off-delay-us = <200>;
-		/* WL_EN drives the CC3301 reset through a level shifter. */
-		reset-gpios = <&main_gpio0 37 GPIO_ACTIVE_LOW>;
+		pinctrl-names = "default";
+		startup-delay-us = <500000>;
+		off-on-delay-us = <200>;
+		enable-active-high;
+		vin-supply = <&vdd_3v3>;
+		/* WL_EN drives the CC3301 reset (WL_RST) through a level shifter. */
+		gpios = <&main_gpio0 37 GPIO_ACTIVE_HIGH>;
 	};
 };
 
@@ -45,6 +51,12 @@
 	wlan_en_pins_default: wlan-en-default-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0098, PIN_OUTPUT_PULLDOWN, 7) /* (U23) WL_EN.GPIO0_37 */
+		>;
+	};
+
+	wlan_irq_pins_default: wlan-irq-default-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x0094, PIN_INPUT, 7) /* (N20) GPMC0_BE1n.GPIO0_36 WL_IRQ */
 		>;
 	};
 
@@ -83,7 +95,7 @@
 			  "P8_17(T22)", "P8_14(T24)", "P8_13(U25)",	/* 27-29 */
 			  "P8_19(U24)", "P8_33(P25)", "P9_28(L23)",	/* 30-32 */
 			  "", "P9_30(L25)", "P9_31(M24)",	/* 33-35 */
-			  "", "WL_EN", "P8_18(V25)",	/* 36-38 */
+			  "WL_IRQ", "WL_EN", "P8_18(V25)",	/* 36-38 */
 			  "P9_25(K25)", "", "",	/* 39-41 */
 			  "", "P9_19(K22)", "P9_20(K24)",	/* 42-44 */
 			  "P8_45(U22)", "P8_46(V24)", "P8_43(W25)",	/* 45-47 */
@@ -159,7 +171,7 @@
 	ti,fails-without-test-cd;
 	cap-power-off-card;
 	keep-power-in-suspend;
-	mmc-pwrseq = <&sdio_pwrseq>;
+	vmmc-supply = <&wlan_en>;
 	assigned-clocks = <&k3_clks 157 158>;
 	assigned-clock-parents = <&k3_clks 157 160>;
 	#address-cells = <1>;
@@ -168,8 +180,11 @@
 	status = "okay";
 
 	wifi: wifi@2 {
-		/* Use SDIO in-band interrupts. */
 		compatible = "ti,cc3301", "ti,cc3300";
 		reg = <2>;
+		pinctrl-0 = <&wlan_irq_pins_default>;
+		pinctrl-names = "default";
+		interrupt-parent = <&main_gpio0>;
+		interrupts = <36 IRQ_TYPE_EDGE_RISING>;
 	};
 };
