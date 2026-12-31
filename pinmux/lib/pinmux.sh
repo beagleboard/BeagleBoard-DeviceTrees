@@ -203,7 +203,23 @@ find_pin () {
 
 		echo "Testing [${name_a}]"
 		case "${name_a}" in
-		AUDIO*|CP_*|EHRPWM_TZn_IN*|GPMC*|MAIN*|MCASP*|TRC*|VOUT0_EXTPCLKIN)
+		AUDIO*|CP_*|EHRPWM_TZn_IN*|GPMC*|MAIN*|MCASP*|TRC*)
+			unset print_dts
+		;;
+		#only useful with many other pins and a driver: display, camera, ethernet, memory
+		MDIO*|MMC*|OSPI*|RGMII*|RMII*|VOUT*|VPFE*|PRG*_RGMII*)
+			unset print_dts
+		;;
+		#internal functions of the PRU
+		PR*_ECAP*_SYNC*|PR*_IEP*|PRG*_PWM*|PR*_UART*)
+			unset print_dts
+		;;
+		#clocks, sync and trigger signals
+		CLKOUT*|CPTS*|EHRPWM*_SOC*|EHRPWM*_SYNC*|EXT_REFCLK*|MCU_EXT_REFCLK*|MCU_OBSCLK*|MCU_SYSCLKOUT*|OBSCLK*|SYNC*_OUT|SYSCLKOUT*)
+			unset print_dts
+		;;
+		#other buses, and the modem lines of the UARTs
+		I3C*|MLB*|USB*|UART*_DCDn|UART*_DSRn|UART*_DTRn|UART*_RIn|WKUP_UART*_*TSn)
 			unset print_dts
 		;;
 		I2C*)
