@@ -188,9 +188,10 @@
 		>;
 	};
 
-	hat_08_uart1_txd: hat-08-uart1-txd-pins {
+	hat_08_hat_10_uart1: hat-08-hat-10-uart1-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x1B0, PIN_OUTPUT, 2) /* (F24) MCASP0_ACLKR.UART1_TXD */
+			J722S_IOPAD(0x1AC, PIN_INPUT, 2) /* (C27) MCASP0_AFSR.UART1_RXD */
 		>;
 	};
 
@@ -225,9 +226,18 @@
 	};
 
 	/* USED by BLE */
-	hat_11_uart6_txd: hat-11-uart6-txd-pins {
+	hat_07_hat_11_uart6: hat-07-hat-11-uart6-pins {
+		pinctrl-single,pins = <
+			J722S_IOPAD(0x09C, PIN_INPUT, 3) /* (W26) GPMC0_WAIT1.UART6_RXD */
+			J722S_IOPAD(0x198, PIN_OUTPUT, 3) /* (A26) MCASP0_AXR2.UART6_TXD */
+		>;
+	};
+
+	/* USED by BLE */
+	hat_11_hat_36_uart6: hat-11-hat-36-uart6-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x198, PIN_OUTPUT, 3) /* (A26) MCASP0_AXR2.UART6_TXD */
+			J722S_IOPAD(0x194, PIN_INPUT, 3) /* (A25) MCASP0_AXR3.UART6_RXD */
 		>;
 	};
 
@@ -261,21 +271,16 @@
 		>;
 	};
 
-	hat_15_i2c: hat-15-i2c-pins {
+	hat_15_hat_22_i2c4: hat-15-hat-22-i2c4-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x0A8, PIN_INPUT_PULLUP, 1) /* (R27) GPMC0_CSn0.I2C4_SCL */
+			J722S_IOPAD(0x0AC, PIN_INPUT_PULLUP, 1) /* (P21) GPMC0_CSn1.I2C4_SDA */
 		>;
 	};
 
 	hat_15_gpio: hat-15-gpio-pins {
 		pinctrl-single,pins = <
 			J722S_IOPAD(0x0A8, PIN_INPUT, 7) /* (R27) GPMC0_CSn0.GPIO0_41 */
-		>;
-	};
-
-	hat_22_i2c: hat-22-i2c-pins {
-		pinctrl-single,pins = <
-			J722S_IOPAD(0x0AC, PIN_INPUT_PULLUP, 1) /* (P21) GPMC0_CSn1.I2C4_SDA */
 		>;
 	};
 
@@ -412,8 +417,9 @@
 		#pinctrl-single,gpio-range-cells = <3>;
 	};
 
-	hat_03_i2c: hat-03-i2c-pins {
+	hat_03_hat_05_mcu_i2c0: hat-03-hat-05-mcu-i2c0-pins {
 		pinctrl-single,pins = <
+			J722S_MCU_IOPAD(0x044, PIN_INPUT_PULLUP, 0) /* (B13) MCU_I2C0_SCL */
 			J722S_MCU_IOPAD(0x048, PIN_INPUT_PULLUP, 0) /* (E11) MCU_I2C0_SDA */
 		>;
 	};
@@ -421,12 +427,6 @@
 	hat_03_gpio: hat-03-gpio-pins {
 		pinctrl-single,pins = <
 			J722S_MCU_IOPAD(0x048, PIN_INPUT, 7) /* (E11) MCU_I2C0_SDA.MCU_GPIO0_18 */
-		>;
-	};
-
-	hat_05_i2c: hat-05-i2c-pins {
-		pinctrl-single,pins = <
-			J722S_MCU_IOPAD(0x044, PIN_INPUT_PULLUP, 0) /* (B13) MCU_I2C0_SCL */
 		>;
 	};
 
@@ -443,9 +443,10 @@
 	};
 
 	/* Device Manager firmware */
-	hat_18_wkup_uart0_txd: hat-18-wkup-uart0-txd-pins {
+	hat_18_hat_26_wkup_uart0: hat-18-hat-26-wkup-uart0-pins {
 		pinctrl-single,pins = <
 			J722S_MCU_IOPAD(0x028, PIN_OUTPUT, 0) /* (C8) WKUP_UART0_TXD */
+			J722S_MCU_IOPAD(0x024, PIN_INPUT, 0) /* (B3) WKUP_UART0_RXD */
 		>;
 	};
 
