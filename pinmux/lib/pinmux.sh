@@ -211,7 +211,7 @@ find_pin () {
 			unset print_dts
 		;;
 		#an overlay needs all pins of these together
-		EQEP*|SPI0*|SPI2*)
+		EQEP*)
 			unset print_dts
 		;;
 		#internal functions of the PRU
@@ -277,8 +277,24 @@ find_pin () {
 			type="i2c"
 			core="mcu"
 		;;
+		#the direction of D0 and D1 is set in the driver, PIN_INPUT works for both
+		SPI*_CS*)
+			PIN_a="PIN_OUTPUT"
+			type=$(echo ${name_a} | awk '{print tolower($0)}' | sed 's/_/-/g' || true)
+		;;
+		SPI*)
+			type=$(echo ${name_a} | awk '{print tolower($0)}' | sed 's/_/-/g' || true)
+		;;
+		MCU_SPI*_CS*)
+			iopad="${mcu_iopad}"
+			PIN_a="PIN_OUTPUT"
+			type=$(echo ${name_a} | awk '{print tolower($0)}' | sed 's/_/-/g' || true)
+			core="mcu"
+		;;
 		MCU_SPI*)
-			unset print_dts
+			iopad="${mcu_iopad}"
+			type=$(echo ${name_a} | awk '{print tolower($0)}' | sed 's/_/-/g' || true)
+			core="mcu"
 		;;
 		MCU_TIMER*)
 			unset print_dts

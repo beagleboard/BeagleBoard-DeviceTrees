@@ -71,9 +71,9 @@ pin () {
 #
 # One node with the pads of other generated nodes, for pins which are always used
 # together. It replaces these nodes, but they can be in more than one group. Only the
-# RX nodes of the UARTs are kept, for a receiver which does not need TX. A CAN pin is
-# never useful alone, it only gets a node in a group. The pads have to be in the same
-# domain (main or mcu).
+# RX nodes of the UARTs are kept, for a receiver which does not need TX. A CAN or
+# SPI pin is never useful alone, it only gets a node in a group. The pads have to be in
+# the same domain (main or mcu).
 pin_group () {
 	if [[ ! "$1" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] ; then
 		echo "error: [$1] is not a valid device tree label" >&2
@@ -124,8 +124,9 @@ remove_grouped_nodes () {
 		done
 	done
 
-	#the CAN pins which are not in a group
+	#the CAN and SPI pins which are not in a group
 	sed -i "/^	[A-Za-z0-9_]*_mcan[0-9]*_[rt]x: /,/^$/d" ${file}-main-pinmux.txt ${file}-mcu-pinmux.txt
+	sed -i "/^	[A-Za-z0-9_]*_spi[0-9]*_\(clk\|cs[0-9]\|d[0-9]\): /,/^$/d" ${file}-main-pinmux.txt ${file}-mcu-pinmux.txt
 }
 
 # generate one pin, called when all pins are known, to find the shared ones
