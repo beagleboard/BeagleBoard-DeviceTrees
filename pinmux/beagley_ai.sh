@@ -21,6 +21,14 @@ source "$(dirname "$0")/lib/board.sh"
 
 board_start
 
+#I2C pairs, both can be used at the same time. Each has a group with both pins.
+#Bus         SCL           SDA           Notes
+#mcu_i2c0    hat_05 (B13)  hat_03 (E11)  on by default in the .dts, i2c1 in Linux
+#main_i2c4   hat_15 (R27)  hat_22 (P21)  off by default
+#hat_27 and hat_28 are wkup_i2c0, the bus of the PMIC (0x30), an EEPROM (0x50) and the RTC
+#(0x68). Any other use of these pins breaks the board, so they have no nodes here. Only
+#wkup_i2c0_pins_default in the .dts sets them.
+
 #1: 3v3
 #2: 5V power
 pin hat_03 E11  GPIO2
@@ -47,8 +55,8 @@ pin hat_23 A9   GPIO11
 pin hat_24 C12  GPIO8
 #25: GND
 pin hat_26 B3   GPIO7
-pin hat_27 D11  GPIO0
-pin hat_28 B9   GPIO1
+#hat_27: D11, WKUP_I2C0_SDA of the PMIC, do not add this, see above
+#hat_28: B9, WKUP_I2C0_SCL of the PMIC, do not add this, see above
 pin hat_29 B20  GPIO5
 #30: GND
 pin hat_31 D20  GPIO6
@@ -61,5 +69,8 @@ pin hat_37 P26  GPIO26
 pin hat_38 F23  GPIO20
 #39: GND
 pin hat_40 B25  GPIO21
+
+pin_group hat_03_hat_05_mcu_i2c0 hat_05_i2c hat_03_i2c
+pin_group hat_15_hat_22_i2c4 hat_15_i2c hat_22_i2c
 
 board_finish
