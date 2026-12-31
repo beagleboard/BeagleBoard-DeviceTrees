@@ -63,6 +63,17 @@ board_start
 #main_mcan11  P8_27 (AA28)   P8_40 (AA24)   shared with UART2 on P8_40
 #main_mcan9 has no group, TX is only on the analog pin P9_33. main_mcan12 only has TX (P9_40).
 
+#SPI buses. Each has a group with CLK, one chip select, D0 and D1. The driver reads on D0 and
+#writes on D1, an overlay can swap this with ti,pindir-d0-out-d1-in.
+#Bus        CLK           CS            D0            D1            Notes
+#main_spi1  P9_26A (Y1)   P8_35B (Y3)   P9_24A (Y5)   P9_18B (Y2)   CS0, I2C4 and I2C6 are on by default
+#main_spi2  P9_27B (AB1)  P9_42A (AC2)  P9_25A (AC4)  P9_41 (AD5)   CS0, shared with MCAN2 and MCAN3
+#main_spi6  P9_22A (AC22) P9_17A (AC21) P9_21A (AJ22) P9_18A (AH22) CS0, I2C6 is on by default
+#main_spi7  P9_31A (U3)   P9_28A (U2)   P9_30A (V6)   P9_29A (V5)   CS0
+#main_spi1 and main_spi6 both need P9_18. More chip selects: main_spi2 CS3 on P9_28A (U2),
+#main_spi6 CS1 on P9_23 (AG20), CS2 on P8_37B (AD21) and CS3 on P8_21 (AF21).
+#main_spi0 has no CLK on the header and main_spi3 has no D1, so these have no group.
+
 pin P8_03  AH21
 pin P8_04  AC29
 pin P8_05  AH25
@@ -202,5 +213,10 @@ pin_group P8_05_P8_06_mcan7 P8_05_mcan7_tx P8_06_mcan7_rx
 pin_group P8_21_P8_23_mcan8 P8_21_mcan8_tx P8_23_mcan8_rx
 pin_group P9_29_P9_31_mcan10 P9_29B_mcan10_rx P9_31B_mcan10_tx
 pin_group P8_27_P8_40_mcan11 P8_27_mcan11_rx P8_40_mcan11_tx
+
+pin_group P8_P9_spi1 P9_26A_spi1_clk P8_35B_spi1_cs0 P9_24A_spi1_d0 P9_18B_spi1_d1
+pin_group P9_spi2 P9_27B_spi2_clk P9_42A_spi2_cs0 P9_25A_spi2_d0 P9_41_spi2_d1
+pin_group P9_spi6 P9_22A_spi6_clk P9_17A_spi6_cs0 P9_21A_spi6_d0 P9_18A_spi6_d1
+pin_group P9_spi7 P9_31A_spi7_clk P9_28A_spi7_cs0 P9_30A_spi7_d0 P9_29A_spi7_d1
 
 board_finish
