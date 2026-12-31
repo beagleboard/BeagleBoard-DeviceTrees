@@ -57,6 +57,14 @@ board_start
 #The balls of I2C2, I2C3, UART2 and UART4 are in the main domain, so the groups of mcu_mcan0 and 1
 #can not disable them, turn these off first. The same goes for MCU_UART0 and main_mcan0.
 
+#SPI buses. Each has a group with CLK, one chip select, D0 and D1. The driver reads on D0 and
+#writes on D1, an overlay can swap this with ti,pindir-d0-out-d1-in.
+#Bus        CLK          CS           D0           D1           Notes
+#main_spi0  P2_29 (A14)  P2_31 (A13)  P2_27 (B13)  P2_25 (B14)  CS0, this is on by default in the .dts
+#main_spi2  P1_08 (A20)  P1_06 (E19)  P1_10 (B19)  P1_12 (A19)  CS0, shared with UART1 and UART6
+#More chip selects: main_spi0 CS1 on P2_36 (C13), CS2 on P2_09 (A15) and CS3 on P2_11 (B15),
+#main_spi2 CS1 on P1_36 (B17) or P2_01 (B20), CS2 on P2_03 (B18) and CS3 on P1_04 (D20).
+
 #P1_01: VIN_5V
 pin P1_02_E18    E18  P1_02
 pin P1_02_AA19   AA19 P1_02
@@ -167,5 +175,8 @@ pin_group P2_18_P2_35_uart6 P2_18_uart6_rxd P2_35_uart6_txd
 pin_group P2_05_P2_07_mcan0 P2_05_C15_mcan0_tx P2_07_E15_mcan0_rx
 pin_group P1_26_P1_28_mcu_mcan0 P1_26_D6_mcu_mcan0_tx P1_28_B3_mcu_mcan0_rx
 pin_group P2_09_P2_11_mcu_mcan1 P2_09_D4_mcu_mcan1_rx P2_11_E5_mcu_mcan1_tx
+
+pin_group P2_spi0 P2_29_A14_spi0_clk P2_31_A13_spi0_cs0 P2_27_spi0_d0 P2_25_spi0_d1
+pin_group P1_spi2 P1_08_spi2_clk P1_06_E19_spi2_cs0 P1_10_B19_spi2_d0 P1_12_A19_spi2_d1
 
 board_finish
