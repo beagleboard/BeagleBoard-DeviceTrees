@@ -48,6 +48,15 @@ board_start
 #TODO: MCU_UART0 on P2_05 (B5) and P2_07 (A5) has no nodes, there is no rule for it in
 #lib/pinmux.sh.
 
+#CAN pairs, all three can be used at the same time. Each has a group with both pins, and needs a
+#CAN transceiver.
+#Bus         RX           TX           Shared with
+#main_mcan0  P2_07 (E15)  P2_05 (C15)  UART5, MCU_UART0 (A5, B5)
+#mcu_mcan0   P1_28 (B3)   P1_26 (D6)   I2C2 (K22, K24), this is on by default in the .dts, UART4
+#mcu_mcan1   P2_09 (D4)   P2_11 (E5)   I2C3 and UART2 (A15, B15)
+#The balls of I2C2, I2C3, UART2 and UART4 are in the main domain, so the groups of mcu_mcan0 and 1
+#can not disable them, turn these off first. The same goes for MCU_UART0 and main_mcan0.
+
 #P1_01: VIN_5V
 pin P1_02_E18    E18  P1_02
 pin P1_02_AA19   AA19 P1_02
@@ -154,5 +163,9 @@ pin_group P2_05_P2_07_uart5 P2_05_C15_uart5_rxd P2_07_E15_uart5_txd
 pin_group P2_24_P2_33_uart5 P2_24_uart5_rxd P2_33_uart5_txd
 pin_group P1_10_P1_12_uart6 P1_10_B19_uart6_rxd P1_12_A19_uart6_txd
 pin_group P2_18_P2_35_uart6 P2_18_uart6_rxd P2_35_uart6_txd
+
+pin_group P2_05_P2_07_mcan0 P2_05_C15_mcan0_tx P2_07_E15_mcan0_rx
+pin_group P1_26_P1_28_mcu_mcan0 P1_26_D6_mcu_mcan0_tx P1_28_B3_mcu_mcan0_rx
+pin_group P2_09_P2_11_mcu_mcan1 P2_09_D4_mcu_mcan1_rx P2_11_E5_mcu_mcan1_tx
 
 board_finish
