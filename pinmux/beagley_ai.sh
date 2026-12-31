@@ -35,6 +35,7 @@ board_start
 #main_uart6  hat_36 (A25)  hat_11 (A26)  SPI2, ECAP1, ECAP2, UART1 CTSn and RTSn
 #main_uart6  hat_07 (W26)  hat_11 (A26)  SPI2, ECAP2, UART1 RTSn
 #wkup_uart0  hat_26 (B3)   hat_18 (C8)   -
+#main_uart6 is used by BLE, on other balls (L21, M26), it can only be used here without BLE.
 #wkup_uart0 is reserved for the Device Manager firmware. The debug console is main_uart0, it is
 #not on the header.
 
