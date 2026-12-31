@@ -15,8 +15,8 @@
 #include "k3-am6254-boneblack-wireless2-pinmux.dtsi"
 
 / {
-	compatible = "beagle,am6254-boneblack-wireless2", "ti,am625";
 	model = "BeagleBone Black Wireless 2";
+	compatible = "beagle,am6254-boneblack-wireless2", "ti,am625";
 
 	aliases {
 		ethernet0 = &cpsw_port1;
@@ -33,16 +33,16 @@
 	};
 
 	memory@80000000 {
+		device_type = "memory";
 		/* 512MB RAM */
 		reg = <0x00000000 0x80000000 0x00000000 0x20000000>;
-		device_type = "memory";
 		bootph-pre-ram;
 	};
 
 	reserved_memory: reserved-memory {
+		ranges;
 		#address-cells = <2>;
 		#size-cells = <2>;
-		ranges;
 
 		/* global cma region */
 		linux,cma {
@@ -631,9 +631,10 @@
 };
 
 &cpsw3g_mdio {
-	status = "okay";
 	pinctrl-0 = <&mdio0_pins_default>;
 	pinctrl-names = "default";
+
+	status = "okay";
 
 	cpsw3g_phy0: ethernet-phy@0 {
 		reg = <0>;
