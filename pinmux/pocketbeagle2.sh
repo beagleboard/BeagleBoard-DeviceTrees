@@ -21,6 +21,13 @@ source "$(dirname "$0")/lib/board.sh"
 
 board_start
 
+#I2C pairs, all three can be used at the same time. Each has a group with both pins.
+#Bus         SCL          SDA          Shared with
+#main_i2c2   P1_28 (K22)  P1_26 (K24)  MCU_MCAN0 (B3, D6), on by default in the .dts
+#main_i2c1   P1_36 (B17)  P1_33 (A17)  EHRPWM2, P1_36 is a PWM by default in the .dts
+#main_i2c3   P2_09 (A15)  P2_11 (B15)  MCU_MCAN1 (D4, E5)
+#The balls of MCU_MCAN0 and 1 are in the mcu domain, so the groups can not disable them.
+
 #P1_01: VIN_5V
 pin P1_02_E18    E18  P1_02
 pin P1_02_AA19   AA19 P1_02
@@ -110,5 +117,9 @@ pin P2_33        AA25
 pin P2_34        AA21
 pin P2_35        W21
 pin P2_36        C13
+
+pin_group P1_26_P1_28_i2c2 P1_28_K22_i2c P1_26_K24_i2c
+pin_group P1_33_P1_36_i2c1 P1_36_B17_i2c P1_33_A17_i2c
+pin_group P2_09_P2_11_i2c3 P2_09_A15_i2c P2_11_B15_i2c
 
 board_finish

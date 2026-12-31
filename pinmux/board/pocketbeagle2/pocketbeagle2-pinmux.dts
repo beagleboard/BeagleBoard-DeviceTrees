@@ -477,6 +477,13 @@
 		>;
 	};
 
+	P1_26_P1_28_i2c2: p1-26-p1-28-i2c2-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x00b0, PIN_INPUT_PULLUP, 1) /* (K22) GPMC0_CSn2.I2C2_SCL */
+			AM62X_IOPAD(0x00b4, PIN_INPUT_PULLUP, 1) /* (K24) GPMC0_CSn3.I2C2_SDA */
+		>;
+	};
+
 	P1_27_audio: p1-27-audio-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0184, PIN_INPUT, 2) /* (AE23) RGMII2_RD0.MCASP2_AXR2 */
@@ -730,6 +737,15 @@
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x00e4, PIN_OUTPUT, 2) /* (AA23) VOUT0_DATA11.PR0_PRU1_GPO10 */
 			AM62X_IOPAD(0x01ec, PIN_DISABLE, 7) /* (A17) I2C1_SDA.GPIO1_29 */
+		>;
+	};
+
+	P1_33_P1_36_i2c1: p1-33-p1-36-i2c1-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01e8, PIN_INPUT_PULLUP, 0) /* (B17) I2C1_SCL */
+			AM62X_IOPAD(0x00e0, PIN_DISABLE, 7) /* (V20) VOUT0_DATA10.GPIO0_55 */
+			AM62X_IOPAD(0x01ec, PIN_INPUT_PULLUP, 0) /* (A17) I2C1_SDA */
+			AM62X_IOPAD(0x00e4, PIN_DISABLE, 7) /* (AA23) VOUT0_DATA11.GPIO0_56 */
 		>;
 	};
 
@@ -1143,6 +1159,13 @@
 	P2_09_A15_uart2_rxd: p2-09-a15-uart2-rxd-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x01d0, PIN_INPUT, 3) /* (A15) UART0_CTSn.UART2_RXD */
+		>;
+	};
+
+	P2_09_P2_11_i2c3: p2-09-p2-11-i2c3-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x01d0, PIN_INPUT_PULLUP, 2) /* (A15) UART0_CTSn.I2C3_SCL */
+			AM62X_IOPAD(0x01d4, PIN_INPUT_PULLUP, 2) /* (B15) UART0_RTSn.I2C3_SDA */
 		>;
 	};
 
