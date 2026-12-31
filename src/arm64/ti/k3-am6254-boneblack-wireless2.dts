@@ -496,7 +496,10 @@
 			output-high;
 		};
 
-		/* P8_18 and P8_26: low is GPIO, high connects both pins to GND. */
+		/*
+		 * P8_18 and P8_26: low is GPIO, high connects both pins to GND. P8_26
+		 * also needs EXP_SW_SEL13 high.
+		 */
 		exp_sw_sel4: exp-sw-sel4-hog {
 			gpio-hog;
 			gpios = <3 GPIO_ACTIVE_HIGH>;
@@ -535,7 +538,10 @@
 			output-low;
 		};
 
-		/* P9_42: low is PRU, high is SPI1_CS1. */
+		/*
+		 * P9_42: low is PRU, high is SPI1_CS1. Never set this and EXP_SW_SEL10
+		 * high together, both use the same ball (H21).
+		 */
 		exp_sw_sel9: exp-sw-sel9-hog {
 			gpio-hog;
 			gpios = <8 GPIO_ACTIVE_HIGH>;
@@ -544,7 +550,7 @@
 
 		/*
 		 * P9_27: low is PRU, high is MCASP1_AFSR, for audio capes that use the
-		 * receive frame sync.
+		 * receive frame sync. Not together with EXP_SW_SEL9, see above.
 		 */
 		exp_sw_sel10: exp-sw-sel10-hog {
 			gpio-hog;
