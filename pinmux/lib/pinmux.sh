@@ -215,7 +215,7 @@ find_pin () {
 			unset print_dts
 		;;
 		#internal functions of the PRU
-		PR*_ECAP*_SYNC*|PR*_IEP*|PRG*_PWM*|PR*_UART*)
+		PR*_ECAP*|PR*_IEP*|PRG*_PWM*|PR*_UART*)
 			unset print_dts
 		;;
 		#clocks, sync and trigger signals
