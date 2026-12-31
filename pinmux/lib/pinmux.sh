@@ -214,6 +214,10 @@ find_pin () {
 		EQEP*)
 			unset print_dts
 		;;
+		#analog inputs, the .dts of the board already sets all of these in one node
+		MCU_ADC*)
+			unset print_dts
+		;;
 		#internal functions of the PRU
 		PR*_ECAP*|PR*_IEP*|PRG*_PWM*|PR*_UART*)
 			unset print_dts
