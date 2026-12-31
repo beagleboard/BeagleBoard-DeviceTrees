@@ -60,6 +60,12 @@
 		>;
 	};
 
+	ble_irq_pins_default: ble-irq-default-pins {
+		pinctrl-single,pins = <
+			AM62X_IOPAD(0x00a4, PIN_INPUT, 7) /* (M22) GPMC0_DIR.GPIO0_40 BLE_IRQ */
+		>;
+	};
+
 	mmc2_pins_default: mmc2-default-pins {
 		pinctrl-single,pins = <
 			AM62X_IOPAD(0x0120, PIN_INPUT, 0) /* (C24) MMC2_CMD */
@@ -74,6 +80,15 @@
 };
 
 &mcu_pmx0 {
+	mcu_uart0_pins_default: mcu-uart0-default-pins {
+		pinctrl-single,pins = <
+			AM62X_MCU_IOPAD(0x0014, PIN_INPUT, 0) /* (B5) MCU_UART0_RXD */
+			AM62X_MCU_IOPAD(0x0018, PIN_OUTPUT, 0) /* (A5) MCU_UART0_TXD */
+			AM62X_MCU_IOPAD(0x001c, PIN_INPUT, 0) /* (A6) MCU_UART0_CTSn */
+			AM62X_MCU_IOPAD(0x0020, PIN_OUTPUT, 0) /* (B6) MCU_UART0_RTSn */
+		>;
+	};
+
 	wlan_32k_clk: wlan-32k-clk-default-pins {
 		pinctrl-single,pins = <
 			AM62X_MCU_IOPAD(0x0084, PIN_OUTPUT, 0) /* (A12) WKUP_CLKOUT0 */
@@ -96,7 +111,7 @@
 			  "P8_19(U24)", "P8_33(P25)", "P9_28(L23)",	/* 30-32 */
 			  "", "P9_30(L25)", "P9_31(M24)",	/* 33-35 */
 			  "WL_IRQ", "WL_EN", "P8_18(V25)",	/* 36-38 */
-			  "P9_25(K25)", "", "",	/* 39-41 */
+			  "P9_25(K25)", "BLE_IRQ", "",	/* 39-41 */
 			  "", "P9_19(K22)", "P9_20(K24)",	/* 42-44 */
 			  "P8_45(U22)", "P8_46(V24)", "P8_43(W25)",	/* 45-47 */
 			  "P8_44(W24)", "P8_41(Y25)", "P8_42(Y24)",	/* 48-50 */
@@ -159,6 +174,23 @@
 				  "PRU_SPI1CS1_SEL9", "PRU_AFSR_SEL10",
 				  "SERIAL_PRU_SEL11", "UART5_I2C0_SEL12",
 				  "HDMI_HEADER_SEL13";
+	};
+};
+
+/* Bluetooth: waiting for a driver in mainline, needs the btti_uart driver of TI */
+&mcu_uart0 {
+	/* CC3301 Bluetooth UART */
+	pinctrl-0 = <&mcu_uart0_pins_default>;
+	pinctrl-names = "default";
+
+	status = "okay";
+
+	bluetooth {
+		compatible = "ti,cc33xx-bt";
+		/* BLE_IRQ is not used by the UART driver, only set up the pin */
+		pinctrl-0 = <&ble_irq_pins_default>;
+		pinctrl-names = "default";
+		cc33xx-supply = <&wlan_en>;
 	};
 };
 

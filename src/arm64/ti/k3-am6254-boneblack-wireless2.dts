@@ -291,15 +291,6 @@
 		>;
 	};
 
-	mcu_uart0_pins_default: mcu-uart0-default-pins {
-		pinctrl-single,pins = <
-			AM62X_MCU_IOPAD(0x0014, PIN_INPUT, 0) /* (B5) MCU_UART0_RXD */
-			AM62X_MCU_IOPAD(0x0018, PIN_OUTPUT, 0) /* (A5) MCU_UART0_TXD */
-			AM62X_MCU_IOPAD(0x001c, PIN_INPUT, 0) /* (A6) MCU_UART0_CTSn */
-			AM62X_MCU_IOPAD(0x0020, PIN_OUTPUT, 0) /* (B6) MCU_UART0_RTSn */
-		>;
-	};
-
 	wkup_i2c0_pins_default: wkup-i2c0-default-pins {
 		pinctrl-single,pins = <
 			AM62X_MCU_IOPAD(0x004c, PIN_INPUT_PULLUP, 0) /* (B9) WKUP_I2C0_SCL */
@@ -583,14 +574,6 @@
 			output-low;
 		};
 	};
-};
-
-/* CC3301 Bluetooth UART */
-&mcu_uart0 {
-	pinctrl-0 = <&mcu_uart0_pins_default>;
-	pinctrl-names = "default";
-
-	status = "okay";
 };
 
 &usbss0 {
